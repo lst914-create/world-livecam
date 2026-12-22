@@ -52,7 +52,7 @@
   const wmo = (code, day = 1) => { const w = WMO.find(x => x[0] === code) || [code, '🌡️', '']; return [!day && code <= 1 ? '🌙' : w[1], w[2]]; };
   const wxKey = ci => Number.isFinite(ci.lat) && Number.isFinite(ci.lon) ? `${ci.lat.toFixed(2)},${ci.lon.toFixed(2)}` : '';
   const WX_TTL = 30 * 60e3;
-  const wxGet = k => { try { const o = JSON.parse(sessionStorage.getItem('wx:' + k)); return o && Date.now() - o.t < WX_TTL ? o.d : null; } catch { return null; } };
+  const wxGet = k => { try { const o = JSON.parse(sessionStorage.getItem('wx2:' + k)); return o && Date.now() - o.t < WX_TTL ? o.d : null; } catch { return null; } };
   async function loadWx(cities) {
     const need = [...new Set(cities.map(wxKey).filter(k => k && !wxGet(k)))];
     for (let i = 0; i < need.length; i += 50) {
@@ -60,10 +60,10 @@
       const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + part.map(k => k.split(',')[0]).join(',') +
         '&longitude=' + part.map(k => k.split(',')[1]).join(',') +
         '&current=temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m,precipitation' +
-        '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=4&timezone=auto&wind_speed_unit=ms';
+        '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&forecast_days=4&timezone=auto&wind_speed_unit=ms';
       try {
         const j = await (await fetch(u)).json();
-        [].concat(j).forEach((d, n) => d && d.current && sessionStorage.setItem('wx:' + part[n], JSON.stringify({ t: Date.now(), d })));
+        [].concat(j).forEach((d, n) => d && d.current && sessionStorage.setItem('wx2:' + part[n], JSON.stringify({ t: Date.now(), d })));
       } catch {}
     }
   }
@@ -84,7 +84,8 @@
     }).join('');
     return `<div class="wx-now"><span class="wx-ic">${ic}</span><div><b>${deg(c.temperature_2m)}</b><span>${esc(tx)}</span></div>
       <dl><div><dt>체감</dt><dd>${deg(c.apparent_temperature)}</dd></div><div><dt>바람</dt><dd>${Math.round(c.wind_speed_10m)}m/s</dd></div>
-      <div><dt>습도</dt><dd>${c.relative_humidity_2m}%</dd></div><div><dt>강수</dt><dd>${c.precipitation}mm</dd></div></dl></div>
+      <div><dt>습도</dt><dd>${c.relative_humidity_2m}%</dd></div><div><dt>강수</dt><dd>${c.precipitation}mm</dd></div>
+      ${d.daily.sunrise ? `<div><dt>일출</dt><dd>${d.daily.sunrise[0].slice(11, 16)}</dd></div><div><dt>일몰</dt><dd>${d.daily.sunset[0].slice(11, 16)}</dd></div>` : ''}</dl></div>
       <ul class="wx-days">${days}</ul>`;
   }
   // 화면의 자리표시(data-wx: 짧은 표시, data-wxp: 자세한 표시)를 채운다
@@ -95,6 +96,19 @@
   }
   const wxSlot = ci => wxKey(ci) ? `<span class="wx-slot" data-wx="${wxKey(ci)}"></span>` : '';
   const WX_CREDIT = '날씨: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)';
+
+  /* ---------- 즐겨찾기 (이 브라우저에만 저장, 어디에도 전송하지 않음) ---------- */
+  const sid = s => s.type === 'windy' ? 'w:' + s.windy : s.video;
+  const favs = () => { try { return JSON.parse(localStorage.getItem('fav') || '[]'); } catch { return []; } };
+  const isFav = s => favs().includes(sid(s));
+  function toggleFav(s) {
+    const f = favs(), id = sid(s);
+    const next = f.includes(id) ? f.filter(x => x !== id) : [id, ...f].slice(0, 50);
+    try { localStorage.setItem('fav', JSON.stringify(next)); } catch {}
+    return next.includes(id);
+  }
+  const favBtn = s => `<button type="button" id="fav" aria-pressed="${isFav(s)}">${isFav(s) ? '★ 즐겨찾기됨' : '☆ 즐겨찾기'}</button>`;
+  const shareBtn = '<button type="button" id="share">공유</button>';
 
   /* ---------- 공통 조각 ---------- */
   const badge = s => s.type === 'windy' ? '<span class="live snap">타임랩스</span>' : '<span class="live">LIVE</span>';
@@ -123,11 +137,18 @@
       </div>
       <div class="mosaic">${feat.slice(0, 6).map(s => `<a href="${link(s)}">${tile(s)}</a>`).join('')}</div>
     </div></section>
+    ${favSection()}
     <section class="wrap sec" id="explore">
       <div class="sec-h"><div><h2>나라별로 둘러보기</h2><p>대륙을 고르고 나라를 누르면 도시별 카메라가 나옵니다.</p></div></div>
       <div class="tabs" role="group" aria-label="대륙">${REGIONS.map(r => `<button data-region="${r}" aria-pressed="${r === region}">${r}</button>`).join('')}</div>
       <div class="countries" id="countries" style="margin-top:18px">${countryCards()}</div>
     </section>`;
+  }
+  function favSection() {
+    const list = favs().map(id => all.find(s => sid(s) === id)).filter(Boolean);
+    if (!list.length) return '';
+    return `<section class="wrap sec"><div class="sec-h"><div><h2>내 즐겨찾기</h2><p>이 브라우저에만 저장됩니다.</p></div></div>
+      <div class="cams">${list.map(camCard).join('')}</div></section>`;
   }
   // world.svg는 tools/build-map.mjs가 feeds.json으로 만든다(npm run map)
   let mapSvg = null;
@@ -263,7 +284,8 @@
       <div class="watch"><div>
         <div class="stage" id="stage"><div id="player"></div></div>
         <div class="ctrl"><button type="button" id="sound" aria-pressed="false">소리 켜기</button>
-          <button type="button" id="fs">전체 화면</button><span>YouTube 라이브 영상 · 음소거로 자동 재생됩니다</span></div>
+          <button type="button" id="fs">전체 화면</button>${favBtn(s)}${shareBtn}<span>YouTube 라이브 영상 · 음소거로 자동 재생됩니다</span></div>
+        <p class="livewarn" id="livewarn" hidden>지금은 생방송이 아니라 지난 방송을 다시 보여 주고 있을 수 있습니다. 화면 속 시각과 날씨가 현재와 다를 수 있어요.</p>
         <div class="w-title"><div><h1>${esc(s.name)}</h1><p>${s.country.flag} ${esc(s.city.name)}, ${esc(s.country.name)}</p></div>
           <div class="w-time"><b data-tz="${esc(s.city.tz)}" data-big="1">${l.t}</b><span>현지 시각</span></div></div>
         ${wxKey(s.city) ? `<section class="wxbox" aria-label="${esc(s.city.name)} 날씨"><h2>${esc(s.city.name)} 날씨</h2><div data-wxp="${wxKey(s.city)}"><p class="wx-off">날씨를 불러오는 중…</p></div><p class="credit">${WX_CREDIT}</p></section>` : ''}
@@ -290,7 +312,7 @@
       ${crumb([[s.country.name, '#' + s.country.id], [s.city.name, `#${s.country.id}/${s.city.id}`], [s.name]])}
       <div class="watch"><div>
         <div class="stage"><iframe src="${esc(s.player)}" title="${esc(s.name)} 타임랩스 (Windy)" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="ctrl"><span class="snap-note">실시간 영상이 아닌 타임랩스입니다 · 몇 분~몇 시간 간격으로 찍힌 사진</span></div>
+        <div class="ctrl">${favBtn(s)}${shareBtn}<span class="snap-note">실시간 영상이 아닌 타임랩스입니다 · 몇 분~몇 시간 간격으로 찍힌 사진</span></div>
         <div class="w-title"><div><h1>${esc(s.name)}</h1><p>${s.country.flag} ${esc(s.city.name)}, ${esc(s.country.name)}</p></div>
           <div class="w-time"><b data-tz="${esc(s.city.tz)}" data-big="1">${l.t}</b><span>현지 시각</span></div></div>
         ${wxKey(s.city) ? `<section class="wxbox" aria-label="${esc(s.city.name)} 날씨"><h2>${esc(s.city.name)} 날씨</h2><div data-wxp="${wxKey(s.city)}"><p class="wx-off">날씨를 불러오는 중…</p></div><p class="credit">${WX_CREDIT}</p></section>` : ''}
@@ -319,6 +341,13 @@
         playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, origin: location.origin },
         events: {
           onReady: e => { e.target.mute(); e.target.playVideo(); soundLabel(); },
+          // 방송이 끝나 녹화본이 재생되는 경우를 알린다 (공식 플레이어가 주는 영상 정보만 읽음)
+          onStateChange: e => {
+            if (e.data !== 1) return;
+            const vd = e.target.getVideoData ? e.target.getVideoData() : null;
+            const w = $('livewarn');
+            if (w && vd && 'isLive' in vd) w.hidden = vd.isLive !== false;
+          },
           onError: () => fail(s)
         }
       });
@@ -367,12 +396,23 @@
     scrollTo(0, 0);
   }
 
+  function currentSpot() {
+    const [cid, ciid, n] = decodeURIComponent(location.hash.slice(1)).split('/');
+    const c = data && data.countries.find(x => x.id === cid);
+    const ci = c && c.cities.find(x => x.id === ciid);
+    return ci && ci.spots[+n];
+  }
+
   /* ---------- 검색 ---------- */
   function search(q) {
     const box = $('results');
     q = q.trim().toLowerCase();
     if (!q) { box.hidden = true; return; }
-    const hit = all.filter(s => [s.name, s.city.name, s.country.name, s.channel].some(t => t.toLowerCase().includes(q))).slice(0, 10);
+    // 한국어 이름 + 영문(지도 이름, 주소 id) + 채널로 찾고, 여러 단어는 모두 들어 있어야 함 (예: "교토 신사", "new york")
+    const words = q.split(/\s+/);
+    const hay = s => s._hay || (s._hay = [s.name, s.city.name, s.country.name, s.channel, s.handle || '', s.country.geo || '',
+      s.city.id.replace(/-/g, ' '), s.country.id.replace(/-/g, ' ')].join(' ').toLowerCase());
+    const hit = all.filter(s => words.every(w => hay(s).includes(w))).slice(0, 10);
     box.innerHTML = hit.length ? hit.map(s => `<a href="${link(s)}"><b>${esc(s.name)}</b><span>${s.country.flag} ${esc(s.city.name)}</span></a>`).join('')
       : '<p>찾는 곳의 카메라가 아직 없습니다.</p>';
     box.hidden = false;
@@ -380,6 +420,16 @@
 
   /* ---------- 이벤트 ---------- */
   document.addEventListener('click', e => {
+    const cur = currentSpot();
+    if (e.target.closest('#fav') && cur) {
+      const on = toggleFav(cur), b = $('fav');
+      b.setAttribute('aria-pressed', on); b.textContent = on ? '★ 즐겨찾기됨' : '☆ 즐겨찾기';
+    }
+    if (e.target.closest('#share') && cur) {
+      const b = $('share'), url = location.href, title = `${cur.name} — 거기어때`;
+      if (navigator.share) navigator.share({ title, url }).catch(() => {});
+      else navigator.clipboard?.writeText(url).then(() => { b.textContent = '링크 복사됨'; setTimeout(() => (b.textContent = '공유'), 1800); });
+    }
     const z = e.target.closest('[data-zoom]');
     if (z && zoomTo) zoomTo(z.dataset.zoom);
     const mp = e.target.closest('#map [data-c]');

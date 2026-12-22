@@ -215,4 +215,9 @@ h1,h2,h3{letter-spacing:-.025em;margin:0}
 .wx-days i{font-style:normal;color:var(--mute)}
 .wx-days small{color:var(--mute);font-size:12px}
 .wx-off{color:var(--mute);font-size:14px;margin:0}
-@media(max-width:600px){.wx-now dl{margin:4px 0 0;width:100%;justify-content:space-between}.wx-days li{padding:8px 4px}.city-h .wx small{display:none}}
+@media(max-width:600px){.wx-now dl{margin:4px 0 0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 6px}.wx-days li{padding:8px 4px}.city-h .wx small{display:none}}
+
+/* 즐겨찾기·공유, 생방송 아님 안내 */
+.ctrl #fav[aria-pressed=true]{border-color:var(--sun);color:var(--sun)}
+.livewarn{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:rgba(255,196,107,.1);border:1px solid rgba(255,196,107,.35);color:var(--sun);font-size:14px}
+@media(max-width:600px){.ctrl span{margin-left:0;width:100%}}
