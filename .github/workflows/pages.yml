@@ -27,7 +27,7 @@ jobs:
       - name: 웹 파일만 모으기
         run: |
           mkdir _site
-          cp index.html about.html 404.html app.js style.css feeds.json favicon.svg og.png robots.txt .nojekyll _site/
+          cp index.html about.html 404.html app.js style.css feeds.json favicon.svg world.svg og.png robots.txt .nojekyll _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

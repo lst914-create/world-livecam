@@ -1,4 +1,4 @@
-# 지금 그곳 — 세계 관광지 라이브 (프로토타입)
+# 거기어때 — 세계 관광지 라이브 (프로토타입)
 
 나라 → 도시 → 관광지를 고르면 그 장소의 공식 라이브 카메라를 보여주는 정적 웹사이트.
 
@@ -20,6 +20,16 @@ python -m http.server 5180 --directory C:\Users\PC\Desktop\world-livecam
 | `feeds.json` | 나라·도시·관광지와 영상 ID, 채널, 채널 유형 목록 |
 | `index.html`, `style.css`, `app.js` | 화면: 메인(대표 카메라·대륙별 나라), 나라·도시별 카메라 목록, 재생 화면, 검색, 현지 시각. YouTube IFrame Player API로 재생하고 오류 시 원 채널 링크로 대체 |
 | `verify-feeds.mjs` | 피드 점검 스크립트 |
+| `tools/build-map.mjs` → `world.svg` | 메인 화면 세계지도. feeds.json의 나라(`geo`)와 도시 좌표(`lat`, `lon`)로 만든다 |
+
+## 세계지도 다시 만들기
+
+나라나 도시를 추가·삭제하면 지도도 다시 만든다. 지도 데이터는 Natural Earth(world-atlas).
+
+```powershell
+npm install
+npm run map
+```
 
 ## 피드 점검
 

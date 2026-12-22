@@ -2,233 +2,1193 @@
   "updated": "2026-12-22",
   "rules": "공식 채널(방송사·언론사·관광청·지자체·시설 공식·캠 운영사)의 YouTube 라이브만, YouTube 공식 임베드 플레이어로만 재생. 저장·캡처·재송출·플레이어 가림 금지.",
   "countries": [
-    { "id": "japan", "name": "일본", "flag": "🇯🇵", "region": "아시아", "tz": "Asia/Tokyo", "cities": [
-      { "id": "osaka", "name": "오사카", "spots": [
-        { "name": "도톤보리 글리코 간판", "video": "6OgYfTMOmhY", "channel": "MBS NEWS", "handle": "@mbsnews", "kind": "방송사" },
-        { "name": "덴마바시~오사카성", "video": "dOKOq-jU1b8", "channel": "테레비 오사카 뉴스", "handle": "@tvosakanews", "kind": "방송사" },
-        { "name": "신사이바시", "video": "YZMZSqz9fx8", "channel": "F.S.T. NET 大阪", "handle": "@FSTNET-ro9cc", "kind": "캠 운영사" }
-      ]},
-      { "id": "tokyo", "name": "도쿄", "spots": [
-        { "name": "시부야 스크램블 교차로", "video": "dfVK7ld38Ys", "channel": "FNN 프라임 온라인", "handle": "@FNNnewsCH", "kind": "방송사" },
-        { "name": "시부야 스크램블 교차로 (ANN)", "video": "5B4LmH4JbnY", "channel": "ANNnewsCH", "handle": "@ANNnewsCH", "kind": "방송사" },
-        { "name": "신주쿠역 앞", "video": "u7kCTaCX_J4", "channel": "TBS NEWS DIG", "handle": "@tbsnewsdig", "kind": "방송사" },
-        { "name": "아사쿠사 센소지 경내", "video": "HjRZNBm1kms", "channel": "센소지 공식", "handle": "@sensojitemple1078", "kind": "시설 공식" }
-      ]},
-      { "id": "kyoto", "name": "교토", "spots": [
-        { "name": "기온 하나미코지", "video": "J3xHBUgWRqc", "channel": "교토시 관광협회", "handle": "@DMOKYOTO_Live", "kind": "관광청" },
-        { "name": "철학의 길", "video": "vR7q44PEhrM", "channel": "교토시 관광협회", "handle": "@DMOKYOTO_Live", "kind": "관광청" },
-        { "name": "교토역 버스 터미널", "video": "ABJKHT5ZrF4", "channel": "교토시 관광협회", "handle": "@DMOKYOTO_Live", "kind": "관광청" }
-      ]},
-      { "id": "nara", "name": "나라", "spots": [
-        { "name": "단잔 신사", "video": "zppA64fWxfE", "channel": "나라TV", "handle": "@naratv9", "kind": "방송사" }
-      ]},
-      { "id": "miyajima", "name": "히로시마·미야지마", "spots": [
-        { "name": "미야지마", "video": "ihLs7YihtSM", "channel": "HOME 히로시마 뉴스", "handle": "@home-news", "kind": "방송사" },
-        { "name": "이쓰쿠시마 신사 입구", "video": "Pk8Q-69MWSU", "channel": "미야지마 관광협회", "handle": "@公式宮島観光協会", "kind": "관광청" }
-      ]},
-      { "id": "fuji", "name": "후지산", "spots": [
-        { "name": "가와구치코에서 본 후지산", "video": "1cnReFAU04k", "channel": "케이블TV 가와구치코", "handle": "@KawaguchikoTV", "kind": "방송사" },
-        { "name": "후지산역 옥상 테라스", "video": "0KMeH_vh0Bk", "channel": "후지큐 후지야마NAVI", "handle": "@fujiyamanavi", "kind": "시설 공식" },
-        { "name": "시즈오카 후지시에서 본 후지산 (4K)", "video": "ViHMZfmURiw", "channel": "교도통신 LiveCamera", "handle": "@fl5vf9kr5b", "kind": "언론사" }
-      ]},
-      { "id": "sapporo", "name": "삿포로", "spots": [
-        { "name": "JR 삿포로역", "video": "I1kJB1jdGo0", "channel": "STV 삿포로TV", "handle": "@STVhokkaido", "kind": "방송사" },
-        { "name": "모이와산 정상 전망대", "video": "0W-sxbJ-6AM", "channel": "모이와산 로프웨이 공식", "handle": "@mt.moiwa.official", "kind": "시설 공식" }
-      ]},
-      { "id": "okinawa", "name": "오키나와", "spots": [
-        { "name": "나하 국제거리·현청 앞", "video": "Vq_jei3SjHU", "channel": "류큐신보", "handle": "@RyukyushimpoJp", "kind": "언론사" }
-      ]}
-    ]},
-    { "id": "korea", "name": "한국", "flag": "🇰🇷", "region": "아시아", "tz": "Asia/Seoul", "cities": [
-      { "id": "seoul", "name": "서울", "spots": [
-        { "name": "경복궁·광화문", "video": "IcTMxC_k57A", "channel": "GiGAeyes Live TV (KT)", "handle": "@GiGAeyesLiveTV", "kind": "캠 운영사" },
-        { "name": "서울역 광장", "video": "C3hW1VrwmNc", "channel": "GiGAeyes Live TV (KT)", "handle": "@GiGAeyesLiveTV", "kind": "캠 운영사" }
-      ]},
-      { "id": "busan", "name": "부산", "spots": [
-        { "name": "광안대교", "video": "UYUDqPD8uCM", "channel": "GiGAeyes Live TV (KT)", "handle": "@GiGAeyesLiveTV", "kind": "캠 운영사" }
-      ]},
-      { "id": "pohang", "name": "포항", "spots": [
-        { "name": "호미곶 해맞이광장", "video": "r06QHbh05qM", "channel": "GiGAeyes Live TV (KT)", "handle": "@GiGAeyesLiveTV", "kind": "캠 운영사" }
-      ]}
-    ]},
-    { "id": "taiwan", "name": "대만", "flag": "🇹🇼", "region": "아시아", "tz": "Asia/Taipei", "cities": [
-      { "id": "taipei", "name": "타이베이", "spots": [
-        { "name": "샹산에서 본 타이베이 101", "video": "z_fY1pj1VBw", "channel": "타이베이시 관광국", "handle": "@taipeitravelofficial", "kind": "관광청" },
-        { "name": "다다오청 부두", "video": "Ndo_8RuefH4", "channel": "타이베이시 관광국", "handle": "@taipeitravelofficial", "kind": "관광청" }
-      ]},
-      { "id": "taoyuan", "name": "타오위안", "spots": [
-        { "name": "다시 옛거리", "video": "XUWjAsajKXg", "channel": "타오위안시 관광", "handle": "@TaoyuanTravel", "kind": "관광청" }
-      ]}
-    ]},
-    { "id": "hong-kong", "name": "홍콩", "flag": "🇭🇰", "region": "아시아", "tz": "Asia/Hong_Kong", "cities": [
-      { "id": "hong-kong-city", "name": "홍콩", "spots": [
-        { "name": "빅토리아 피크에서 본 항구", "video": "tn07-5zWlug", "channel": "HK360VR", "handle": "@hk360vr", "kind": "캠 운영사" }
-      ]}
-    ]},
-    { "id": "thailand", "name": "태국", "flag": "🇹🇭", "region": "아시아", "tz": "Asia/Bangkok", "cities": [
-      { "id": "koh-samui", "name": "코사무이", "spots": [
-        { "name": "라마이 크리스탈 베이", "video": "3N3ZwIB_X4Y", "channel": "The Real Samui Webcam", "handle": "@TheRealSamuiWebcam", "kind": "캠 운영사" }
-      ]}
-    ]},
-    { "id": "indonesia", "name": "인도네시아", "flag": "🇮🇩", "region": "아시아", "tz": "Asia/Makassar", "cities": [
-      { "id": "bali", "name": "발리", "spots": [
-        { "name": "부킷 반도 파노라마", "video": "L1duJDAqbJY", "channel": "Bali Weather Live", "handle": "@Bali_Weather", "kind": "캠 운영사" }
-      ]}
-    ]},
-    { "id": "turkey", "name": "튀르키예", "flag": "🇹🇷", "region": "유럽", "tz": "Europe/Istanbul", "cities": [
-      { "id": "istanbul", "name": "이스탄불", "spots": [
-        { "name": "골든혼·갈라타·크즈 탑", "video": "mrSFjdir0cM", "channel": "Tower to Tower Live", "handle": "@Towertotowerlive", "kind": "캠 운영사" }
-      ]}
-    ]},
-    { "id": "uk", "name": "영국", "flag": "🇬🇧", "region": "유럽", "tz": "Europe/London", "cities": [
-      { "id": "london", "name": "런던", "spots": [
-        { "name": "애비로드 횡단보도", "video": "zMCea32gpmg", "channel": "EarthCam", "handle": "@earthcam", "kind": "캠 운영사" },
-        { "name": "타워브리지", "video": "83sCcioKwWk", "channel": "Beach Life Cams", "handle": "@BeachLifeCams", "kind": "캠 운영사" }
-      ]}
-    ]},
-    { "id": "ireland", "name": "아일랜드", "flag": "🇮🇪", "region": "유럽", "tz": "Europe/Dublin", "cities": [
-      { "id": "dublin", "name": "더블린", "spots": [
-        { "name": "더블린 시내", "video": "3nyPER2kzqk", "channel": "EarthCam", "handle": "@earthcam", "kind": "캠 운영사" }
-      ]}
-    ]},
-    { "id": "france", "name": "프랑스", "flag": "🇫🇷", "region": "유럽", "tz": "Europe/Paris", "cities": [
-      { "id": "paris", "name": "파리", "spots": [
-        { "name": "에펠탑·몽파르나스 전경", "video": "QI-PPEW2Bgc", "channel": "Paris75Webcam", "handle": "@Paris75Webcam", "kind": "캠 운영사" }
-      ]},
-      { "id": "cannes", "name": "칸", "spots": [
-        { "name": "불바르 뒤 미디 해변", "video": "z6BNMoj9Pyo", "channel": "Cannes webcams", "handle": "@canneswebcamboulevarddumid3987", "kind": "캠 운영사" }
-      ]},
-      { "id": "saint-malo", "name": "생말로", "spots": [
-        { "name": "생말로 해변", "video": "VNOV8KgGR0c", "channel": "Les Thermes Marins de Saint-Malo", "handle": "@WebcamSaint-Malo-LesThermesMar", "kind": "시설 공식" }
-      ]},
-      { "id": "lourdes", "name": "루르드", "spots": [
-        { "name": "루르드 성모 성지 동굴", "video": "ESNa1vdHcYY", "channel": "루르드 성모 성지 공식", "handle": "@LeSanctuaireNotreDamedeLourdes", "kind": "시설 공식" }
-      ]}
-    ]},
-    { "id": "italy", "name": "이탈리아", "flag": "🇮🇹", "region": "유럽", "tz": "Europe/Rome", "cities": [
-      { "id": "venice", "name": "베네치아", "spots": [
-        { "name": "리알토 다리", "video": "nviU2HYj-Jc", "channel": "I Love You Venice", "handle": "@iloveyouvenice", "kind": "캠 운영사" },
-        { "name": "산마르코 만", "video": "7-XBRpKSv4Q", "channel": "I Love You Venice", "handle": "@iloveyouvenice", "kind": "캠 운영사" }
-      ]},
-      { "id": "rome", "name": "로마", "spots": [
-        { "name": "성 베드로 대성당 돔", "video": "gXm3PGF4z0s", "channel": "Webcam Italia", "handle": "@Webcam-Italia", "kind": "캠 운영사" }
-      ]},
-      { "id": "florence", "name": "피렌체", "spots": [
-        { "name": "피렌체 시내", "video": "n3dsS2bCPcY", "channel": "Webcam Firenze", "handle": "@webcamfirenze369", "kind": "캠 운영사" }
-      ]}
-    ]},
-    { "id": "germany", "name": "독일", "flag": "🇩🇪", "region": "유럽", "tz": "Europe/Berlin", "cities": [
-      { "id": "munich", "name": "뮌헨", "spots": [
-        { "name": "마리엔 광장", "video": "VAS9A0LRGHA", "channel": "루트비히 벡 백화점", "handle": "@LUDWIGBECKMÜNCHEN", "kind": "시설 공식" }
-      ]}
-    ]},
-    { "id": "switzerland", "name": "스위스", "flag": "🇨🇭", "region": "유럽", "tz": "Europe/Zurich", "cities": [
-      { "id": "lucerne", "name": "루체른", "spots": [
-        { "name": "루체른 호수와 구시가지", "video": "QIt1FaDMnQc", "channel": "Tele1 중앙스위스 방송", "handle": "@Tele1AG", "kind": "방송사" }
-      ]}
-    ]},
-    { "id": "netherlands", "name": "네덜란드", "flag": "🇳🇱", "region": "유럽", "tz": "Europe/Amsterdam", "cities": [
-      { "id": "amsterdam", "name": "암스테르담", "spots": [
-        { "name": "담 광장", "video": "Gd9d4q6WvUY", "channel": "Now4Rent", "handle": "@Now4Rent", "kind": "캠 운영사" }
-      ]}
-    ]},
-    { "id": "czechia", "name": "체코", "flag": "🇨🇿", "region": "유럽", "tz": "Europe/Prague", "cities": [
-      { "id": "prague", "name": "프라하", "spots": [
-        { "name": "프라하 시내 전경", "video": "kvYMIaXclIE", "channel": "CamStreamer", "handle": "@Camstreamer_com", "kind": "캠 운영사" }
-      ]}
-    ]},
-    { "id": "croatia", "name": "크로아티아", "flag": "🇭🇷", "region": "유럽", "tz": "Europe/Zagreb", "cities": [
-      { "id": "hvar", "name": "흐바르", "spots": [
-        { "name": "흐바르 항구", "video": "jH43yXDmclA", "channel": "Hvar Live", "handle": "@HvarLive", "kind": "캠 운영사" }
-      ]}
-    ]},
-    { "id": "slovenia", "name": "슬로베니아", "flag": "🇸🇮", "region": "유럽", "tz": "Europe/Ljubljana", "cities": [
-      { "id": "kranjska-gora", "name": "크란스카 고라", "spots": [
-        { "name": "크란스카 고라 마을 중심", "video": "-Huu1iNTpfk", "channel": "크란스카 고라 관광", "handle": "@KranjskaGoraSi", "kind": "관광청" }
-      ]}
-    ]},
-    { "id": "portugal", "name": "포르투갈", "flag": "🇵🇹", "region": "유럽", "tz": "Atlantic/Madeira", "cities": [
-      { "id": "madeira", "name": "마데이라", "spots": [
-        { "name": "푼샬 마리나", "video": "pl2bOOZe5S4", "channel": "Madeira-Web", "handle": "@MadeiraWebLive", "kind": "캠 운영사" }
-      ]}
-    ]},
-    { "id": "sweden", "name": "스웨덴", "flag": "🇸🇪", "region": "유럽", "tz": "Europe/Stockholm", "cities": [
-      { "id": "stockholm", "name": "스톡홀름", "spots": [
-        { "name": "스톡홀름 시내 전경", "video": "agY6ZaM1G_o", "channel": "MED Mediateknik", "handle": "@MEDMediateknik", "kind": "캠 운영사" }
-      ]}
-    ]},
-    { "id": "norway", "name": "노르웨이", "flag": "🇳🇴", "region": "유럽", "tz": "Europe/Oslo", "cities": [
-      { "id": "geiranger", "name": "게이랑에르", "spots": [
-        { "name": "게이랑에르 피오르", "video": "yMSc-qqW3To", "channel": "게이랑에르 피오르 크루즈항", "handle": "@geirangerfjordcruiseport8768", "kind": "시설 공식" }
-      ]}
-    ]},
-    { "id": "iceland", "name": "아이슬란드", "flag": "🇮🇸", "region": "유럽", "tz": "Atlantic/Reykjavik", "cities": [
-      { "id": "reykjavik", "name": "레이캬비크", "spots": [
-        { "name": "레이캬비크 오로라 하늘", "video": "exshoGpNXZk", "channel": "오로라 레이캬비크 센터", "handle": "@aurorareykjavik", "kind": "시설 공식" }
-      ]}
-    ]},
-    { "id": "usa", "name": "미국", "flag": "🇺🇸", "region": "북미", "tz": "America/New_York", "cities": [
-      { "id": "new-york", "name": "뉴욕", "spots": [
-        { "name": "타임스스퀘어 북쪽 (4K)", "video": "ZxCeWQ3Lcig", "channel": "EarthCam", "handle": "@earthcam", "kind": "캠 운영사" },
-        { "name": "타임스스퀘어 교차로", "video": "KHy_n-EMWY8", "channel": "EarthCam", "handle": "@earthcam", "kind": "캠 운영사" },
-        { "name": "자유의 여신상", "video": "o5Ie_LpZ9uk", "channel": "EarthCam", "handle": "@earthcam", "kind": "캠 운영사" },
-        { "name": "뉴욕 시내 순환", "video": "VGnFLdQW39A", "channel": "FOX 5 New York", "handle": "@fox5ny", "kind": "방송사" }
-      ]},
-      { "id": "washington", "name": "워싱턴 D.C.", "spots": [
-        { "name": "워싱턴 기념탑", "video": "mG2gAWY_Guw", "channel": "EarthCam", "handle": "@earthcam", "kind": "캠 운영사" }
-      ]},
-      { "id": "chicago", "name": "시카고", "tz": "America/Chicago", "spots": [
-        { "name": "윌리스 타워 스카이덱", "video": "W9ghgZD6Ugw", "channel": "EarthCam", "handle": "@earthcam", "kind": "캠 운영사" }
-      ]},
-      { "id": "niagara", "name": "나이아가라", "spots": [
-        { "name": "나이아가라 폭포", "video": "qx7gry390YA", "channel": "EarthCam", "handle": "@earthcam", "kind": "캠 운영사" }
-      ]},
-      { "id": "miami", "name": "마이애미", "spots": [
-        { "name": "비스케인 만·맥아더 코즈웨이", "video": "NGkc-2iuhCw", "channel": "Ozolio", "handle": "@ozolio_live", "kind": "캠 운영사" },
-        { "name": "할리우드 비치 보드워크", "video": "cmkAbDUEoyA", "channel": "플로리다주 할리우드시", "handle": "@HollywoodFLCH78", "kind": "지자체" }
-      ]},
-      { "id": "las-vegas", "name": "라스베이거스", "tz": "America/Los_Angeles", "spots": [
-        { "name": "라스베이거스 스트립", "video": "TKFGGr8UpaU", "channel": "AE Signage", "handle": "@AESignage", "kind": "캠 운영사" }
-      ]},
-      { "id": "los-angeles", "name": "로스앤젤레스", "tz": "America/Los_Angeles", "spots": [
-        { "name": "베니스 비치", "video": "EO_1LWqsCNE", "channel": "Teleport.camera", "handle": "@Teleport.camera", "kind": "캠 운영사" },
-        { "name": "할리우드", "video": "YHWJd_DNgKY", "channel": "LA Times Studios", "handle": "@LATimesStudios", "kind": "언론사" }
-      ]},
-      { "id": "san-francisco", "name": "샌프란시스코", "tz": "America/Los_Angeles", "spots": [
-        { "name": "베이브리지", "video": "CXYr04BWvmc", "channel": "ABC7 News Bay Area", "handle": "@abc7news", "kind": "방송사" }
-      ]},
-      { "id": "honolulu", "name": "호놀룰루", "tz": "Pacific/Honolulu", "spots": [
-        { "name": "와이키키 해변", "video": "YN_hKunSIg0", "channel": "Ozolio", "handle": "@ozolio_live", "kind": "캠 운영사" }
-      ]}
-    ]},
-    { "id": "canada", "name": "캐나다", "flag": "🇨🇦", "region": "북미", "tz": "America/Edmonton", "cities": [
-      { "id": "banff", "name": "밴프·캔모어", "spots": [
-        { "name": "밴프 센터 스프레이 밸리", "video": "HghxOQ12dy4", "channel": "밴프 센터", "handle": "@thebanffcentre", "kind": "시설 공식" },
-        { "name": "캔모어 메인 스트리트", "video": "_0wPODlF9wU", "channel": "CanmoreAlberta.com", "handle": "@canmorealbertavideos", "kind": "캠 운영사" }
-      ]}
-    ]},
-    { "id": "mexico", "name": "멕시코", "flag": "🇲🇽", "region": "중남미", "tz": "America/Mexico_City", "cities": [
-      { "id": "cancun", "name": "칸쿤", "tz": "America/Cancun", "spots": [
-        { "name": "칸쿤 호텔존 전경", "video": "NeHO46kDJ20", "channel": "Webcams de México", "handle": "@WebcamsMXCanal4", "kind": "캠 운영사" }
-      ]},
-      { "id": "mexico-city", "name": "멕시코시티", "spots": [
-        { "name": "과달루페 성모 대성당", "video": "dNy02FTUQIE", "channel": "Webcams de México", "handle": "@webcamsdemexico", "kind": "캠 운영사" }
-      ]}
-    ]},
-    { "id": "brazil", "name": "브라질", "flag": "🇧🇷", "region": "중남미", "tz": "America/Sao_Paulo", "cities": [
-      { "id": "rio", "name": "리우데자네이루", "spots": [
-        { "name": "코파카바나 해변", "video": "A9Ztonz1Lgs", "channel": "Homes in Rio", "handle": "@homesinrio3840", "kind": "캠 운영사" }
-      ]}
-    ]},
-    { "id": "south-africa", "name": "남아프리카공화국", "flag": "🇿🇦", "region": "아프리카", "tz": "Africa/Johannesburg", "cities": [
-      { "id": "cape-town", "name": "케이프타운", "spots": [
-        { "name": "시포인트와 라이언스 헤드", "video": "4Zu64CmAjMo", "channel": "Vanilla", "handle": "@VanillaISP", "kind": "캠 운영사" }
-      ]}
-    ]},
-    { "id": "australia", "name": "호주", "flag": "🇦🇺", "region": "오세아니아", "tz": "Australia/Sydney", "cities": [
-      { "id": "sydney", "name": "시드니", "spots": [
-        { "name": "시드니 하버", "video": "5uZa3-RMFos", "channel": "WebcamSydney", "handle": "@webcamsydney", "kind": "캠 운영사" }
-      ]}
-    ]}
+    {
+      "id": "japan",
+      "name": "일본",
+      "flag": "🇯🇵",
+      "region": "아시아",
+      "tz": "Asia/Tokyo",
+      "geo": "Japan",
+      "cities": [
+        {
+          "id": "osaka",
+          "name": "오사카",
+          "lat": 34.69,
+          "lon": 135.5,
+          "spots": [
+            {
+              "name": "도톤보리 글리코 간판",
+              "video": "6OgYfTMOmhY",
+              "channel": "MBS NEWS",
+              "handle": "@mbsnews",
+              "kind": "방송사"
+            },
+            {
+              "name": "덴마바시~오사카성",
+              "video": "dOKOq-jU1b8",
+              "channel": "테레비 오사카 뉴스",
+              "handle": "@tvosakanews",
+              "kind": "방송사"
+            },
+            {
+              "name": "신사이바시",
+              "video": "YZMZSqz9fx8",
+              "channel": "F.S.T. NET 大阪",
+              "handle": "@FSTNET-ro9cc",
+              "kind": "캠 운영사"
+            }
+          ]
+        },
+        {
+          "id": "tokyo",
+          "name": "도쿄",
+          "lat": 35.68,
+          "lon": 139.69,
+          "spots": [
+            {
+              "name": "시부야 스크램블 교차로",
+              "video": "dfVK7ld38Ys",
+              "channel": "FNN 프라임 온라인",
+              "handle": "@FNNnewsCH",
+              "kind": "방송사"
+            },
+            {
+              "name": "시부야 스크램블 교차로 (ANN)",
+              "video": "5B4LmH4JbnY",
+              "channel": "ANNnewsCH",
+              "handle": "@ANNnewsCH",
+              "kind": "방송사"
+            },
+            {
+              "name": "신주쿠역 앞",
+              "video": "u7kCTaCX_J4",
+              "channel": "TBS NEWS DIG",
+              "handle": "@tbsnewsdig",
+              "kind": "방송사"
+            },
+            {
+              "name": "아사쿠사 센소지 경내",
+              "video": "HjRZNBm1kms",
+              "channel": "센소지 공식",
+              "handle": "@sensojitemple1078",
+              "kind": "시설 공식"
+            }
+          ]
+        },
+        {
+          "id": "kyoto",
+          "name": "교토",
+          "lat": 35.01,
+          "lon": 135.77,
+          "spots": [
+            {
+              "name": "기온 하나미코지",
+              "video": "J3xHBUgWRqc",
+              "channel": "교토시 관광협회",
+              "handle": "@DMOKYOTO_Live",
+              "kind": "관광청"
+            },
+            {
+              "name": "철학의 길",
+              "video": "vR7q44PEhrM",
+              "channel": "교토시 관광협회",
+              "handle": "@DMOKYOTO_Live",
+              "kind": "관광청"
+            },
+            {
+              "name": "교토역 버스 터미널",
+              "video": "ABJKHT5ZrF4",
+              "channel": "교토시 관광협회",
+              "handle": "@DMOKYOTO_Live",
+              "kind": "관광청"
+            }
+          ]
+        },
+        {
+          "id": "nara",
+          "name": "나라",
+          "lat": 34.68,
+          "lon": 135.8,
+          "spots": [
+            {
+              "name": "단잔 신사",
+              "video": "zppA64fWxfE",
+              "channel": "나라TV",
+              "handle": "@naratv9",
+              "kind": "방송사"
+            }
+          ]
+        },
+        {
+          "id": "miyajima",
+          "name": "히로시마·미야지마",
+          "lat": 34.3,
+          "lon": 132.32,
+          "spots": [
+            {
+              "name": "미야지마",
+              "video": "ihLs7YihtSM",
+              "channel": "HOME 히로시마 뉴스",
+              "handle": "@home-news",
+              "kind": "방송사"
+            },
+            {
+              "name": "이쓰쿠시마 신사 입구",
+              "video": "Pk8Q-69MWSU",
+              "channel": "미야지마 관광협회",
+              "handle": "@公式宮島観光協会",
+              "kind": "관광청"
+            }
+          ]
+        },
+        {
+          "id": "fuji",
+          "name": "후지산",
+          "lat": 35.36,
+          "lon": 138.73,
+          "spots": [
+            {
+              "name": "가와구치코에서 본 후지산",
+              "video": "1cnReFAU04k",
+              "channel": "케이블TV 가와구치코",
+              "handle": "@KawaguchikoTV",
+              "kind": "방송사"
+            },
+            {
+              "name": "후지산역 옥상 테라스",
+              "video": "0KMeH_vh0Bk",
+              "channel": "후지큐 후지야마NAVI",
+              "handle": "@fujiyamanavi",
+              "kind": "시설 공식"
+            },
+            {
+              "name": "시즈오카 후지시에서 본 후지산 (4K)",
+              "video": "ViHMZfmURiw",
+              "channel": "교도통신 LiveCamera",
+              "handle": "@fl5vf9kr5b",
+              "kind": "언론사"
+            }
+          ]
+        },
+        {
+          "id": "sapporo",
+          "name": "삿포로",
+          "lat": 43.06,
+          "lon": 141.35,
+          "spots": [
+            {
+              "name": "JR 삿포로역",
+              "video": "I1kJB1jdGo0",
+              "channel": "STV 삿포로TV",
+              "handle": "@STVhokkaido",
+              "kind": "방송사"
+            },
+            {
+              "name": "모이와산 정상 전망대",
+              "video": "0W-sxbJ-6AM",
+              "channel": "모이와산 로프웨이 공식",
+              "handle": "@mt.moiwa.official",
+              "kind": "시설 공식"
+            }
+          ]
+        },
+        {
+          "id": "okinawa",
+          "name": "오키나와",
+          "lat": 26.21,
+          "lon": 127.68,
+          "spots": [
+            {
+              "name": "나하 국제거리·현청 앞",
+              "video": "Vq_jei3SjHU",
+              "channel": "류큐신보",
+              "handle": "@RyukyushimpoJp",
+              "kind": "언론사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "korea",
+      "name": "한국",
+      "flag": "🇰🇷",
+      "region": "아시아",
+      "tz": "Asia/Seoul",
+      "geo": "South Korea",
+      "cities": [
+        {
+          "id": "seoul",
+          "name": "서울",
+          "lat": 37.57,
+          "lon": 126.98,
+          "spots": [
+            {
+              "name": "경복궁·광화문",
+              "video": "IcTMxC_k57A",
+              "channel": "GiGAeyes Live TV (KT)",
+              "handle": "@GiGAeyesLiveTV",
+              "kind": "캠 운영사"
+            },
+            {
+              "name": "서울역 광장",
+              "video": "C3hW1VrwmNc",
+              "channel": "GiGAeyes Live TV (KT)",
+              "handle": "@GiGAeyesLiveTV",
+              "kind": "캠 운영사"
+            }
+          ]
+        },
+        {
+          "id": "busan",
+          "name": "부산",
+          "lat": 35.18,
+          "lon": 129.08,
+          "spots": [
+            {
+              "name": "광안대교",
+              "video": "UYUDqPD8uCM",
+              "channel": "GiGAeyes Live TV (KT)",
+              "handle": "@GiGAeyesLiveTV",
+              "kind": "캠 운영사"
+            }
+          ]
+        },
+        {
+          "id": "pohang",
+          "name": "포항",
+          "lat": 36.08,
+          "lon": 129.57,
+          "spots": [
+            {
+              "name": "호미곶 해맞이광장",
+              "video": "r06QHbh05qM",
+              "channel": "GiGAeyes Live TV (KT)",
+              "handle": "@GiGAeyesLiveTV",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taiwan",
+      "name": "대만",
+      "flag": "🇹🇼",
+      "region": "아시아",
+      "tz": "Asia/Taipei",
+      "geo": "Taiwan",
+      "cities": [
+        {
+          "id": "taipei",
+          "name": "타이베이",
+          "lat": 25.03,
+          "lon": 121.56,
+          "spots": [
+            {
+              "name": "샹산에서 본 타이베이 101",
+              "video": "z_fY1pj1VBw",
+              "channel": "타이베이시 관광국",
+              "handle": "@taipeitravelofficial",
+              "kind": "관광청"
+            },
+            {
+              "name": "다다오청 부두",
+              "video": "Ndo_8RuefH4",
+              "channel": "타이베이시 관광국",
+              "handle": "@taipeitravelofficial",
+              "kind": "관광청"
+            }
+          ]
+        },
+        {
+          "id": "taoyuan",
+          "name": "타오위안",
+          "lat": 24.88,
+          "lon": 121.29,
+          "spots": [
+            {
+              "name": "다시 옛거리",
+              "video": "XUWjAsajKXg",
+              "channel": "타오위안시 관광",
+              "handle": "@TaoyuanTravel",
+              "kind": "관광청"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hong-kong",
+      "name": "홍콩",
+      "flag": "🇭🇰",
+      "region": "아시아",
+      "tz": "Asia/Hong_Kong",
+      "geo": "Hong Kong",
+      "cities": [
+        {
+          "id": "hong-kong-city",
+          "name": "홍콩",
+          "lat": 22.28,
+          "lon": 114.16,
+          "spots": [
+            {
+              "name": "빅토리아 피크에서 본 항구",
+              "video": "tn07-5zWlug",
+              "channel": "HK360VR",
+              "handle": "@hk360vr",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thailand",
+      "name": "태국",
+      "flag": "🇹🇭",
+      "region": "아시아",
+      "tz": "Asia/Bangkok",
+      "geo": "Thailand",
+      "cities": [
+        {
+          "id": "koh-samui",
+          "name": "코사무이",
+          "lat": 9.51,
+          "lon": 100.01,
+          "spots": [
+            {
+              "name": "라마이 크리스탈 베이",
+              "video": "3N3ZwIB_X4Y",
+              "channel": "The Real Samui Webcam",
+              "handle": "@TheRealSamuiWebcam",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indonesia",
+      "name": "인도네시아",
+      "flag": "🇮🇩",
+      "region": "아시아",
+      "tz": "Asia/Makassar",
+      "geo": "Indonesia",
+      "cities": [
+        {
+          "id": "bali",
+          "name": "발리",
+          "lat": -8.65,
+          "lon": 115.22,
+          "spots": [
+            {
+              "name": "부킷 반도 파노라마",
+              "video": "L1duJDAqbJY",
+              "channel": "Bali Weather Live",
+              "handle": "@Bali_Weather",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turkey",
+      "name": "튀르키예",
+      "flag": "🇹🇷",
+      "region": "유럽",
+      "tz": "Europe/Istanbul",
+      "geo": "Turkey",
+      "cities": [
+        {
+          "id": "istanbul",
+          "name": "이스탄불",
+          "lat": 41.01,
+          "lon": 28.98,
+          "spots": [
+            {
+              "name": "골든혼·갈라타·크즈 탑",
+              "video": "mrSFjdir0cM",
+              "channel": "Tower to Tower Live",
+              "handle": "@Towertotowerlive",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk",
+      "name": "영국",
+      "flag": "🇬🇧",
+      "region": "유럽",
+      "tz": "Europe/London",
+      "geo": "United Kingdom",
+      "cities": [
+        {
+          "id": "london",
+          "name": "런던",
+          "lat": 51.51,
+          "lon": -0.13,
+          "spots": [
+            {
+              "name": "애비로드 횡단보도",
+              "video": "zMCea32gpmg",
+              "channel": "EarthCam",
+              "handle": "@earthcam",
+              "kind": "캠 운영사"
+            },
+            {
+              "name": "타워브리지",
+              "video": "83sCcioKwWk",
+              "channel": "Beach Life Cams",
+              "handle": "@BeachLifeCams",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ireland",
+      "name": "아일랜드",
+      "flag": "🇮🇪",
+      "region": "유럽",
+      "tz": "Europe/Dublin",
+      "geo": "Ireland",
+      "cities": [
+        {
+          "id": "dublin",
+          "name": "더블린",
+          "lat": 53.35,
+          "lon": -6.26,
+          "spots": [
+            {
+              "name": "더블린 시내",
+              "video": "3nyPER2kzqk",
+              "channel": "EarthCam",
+              "handle": "@earthcam",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "france",
+      "name": "프랑스",
+      "flag": "🇫🇷",
+      "region": "유럽",
+      "tz": "Europe/Paris",
+      "geo": "France",
+      "cities": [
+        {
+          "id": "paris",
+          "name": "파리",
+          "lat": 48.86,
+          "lon": 2.35,
+          "spots": [
+            {
+              "name": "에펠탑·몽파르나스 전경",
+              "video": "QI-PPEW2Bgc",
+              "channel": "Paris75Webcam",
+              "handle": "@Paris75Webcam",
+              "kind": "캠 운영사"
+            }
+          ]
+        },
+        {
+          "id": "cannes",
+          "name": "칸",
+          "lat": 43.55,
+          "lon": 7.02,
+          "spots": [
+            {
+              "name": "불바르 뒤 미디 해변",
+              "video": "z6BNMoj9Pyo",
+              "channel": "Cannes webcams",
+              "handle": "@canneswebcamboulevarddumid3987",
+              "kind": "캠 운영사"
+            }
+          ]
+        },
+        {
+          "id": "saint-malo",
+          "name": "생말로",
+          "lat": 48.65,
+          "lon": -2.01,
+          "spots": [
+            {
+              "name": "생말로 해변",
+              "video": "VNOV8KgGR0c",
+              "channel": "Les Thermes Marins de Saint-Malo",
+              "handle": "@WebcamSaint-Malo-LesThermesMar",
+              "kind": "시설 공식"
+            }
+          ]
+        },
+        {
+          "id": "lourdes",
+          "name": "루르드",
+          "lat": 43.09,
+          "lon": -0.05,
+          "spots": [
+            {
+              "name": "루르드 성모 성지 동굴",
+              "video": "ESNa1vdHcYY",
+              "channel": "루르드 성모 성지 공식",
+              "handle": "@LeSanctuaireNotreDamedeLourdes",
+              "kind": "시설 공식"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "italy",
+      "name": "이탈리아",
+      "flag": "🇮🇹",
+      "region": "유럽",
+      "tz": "Europe/Rome",
+      "geo": "Italy",
+      "cities": [
+        {
+          "id": "venice",
+          "name": "베네치아",
+          "lat": 45.44,
+          "lon": 12.32,
+          "spots": [
+            {
+              "name": "리알토 다리",
+              "video": "nviU2HYj-Jc",
+              "channel": "I Love You Venice",
+              "handle": "@iloveyouvenice",
+              "kind": "캠 운영사"
+            },
+            {
+              "name": "산마르코 만",
+              "video": "7-XBRpKSv4Q",
+              "channel": "I Love You Venice",
+              "handle": "@iloveyouvenice",
+              "kind": "캠 운영사"
+            }
+          ]
+        },
+        {
+          "id": "rome",
+          "name": "로마",
+          "lat": 41.9,
+          "lon": 12.5,
+          "spots": [
+            {
+              "name": "성 베드로 대성당 돔",
+              "video": "gXm3PGF4z0s",
+              "channel": "Webcam Italia",
+              "handle": "@Webcam-Italia",
+              "kind": "캠 운영사"
+            }
+          ]
+        },
+        {
+          "id": "florence",
+          "name": "피렌체",
+          "lat": 43.77,
+          "lon": 11.26,
+          "spots": [
+            {
+              "name": "피렌체 시내",
+              "video": "n3dsS2bCPcY",
+              "channel": "Webcam Firenze",
+              "handle": "@webcamfirenze369",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "germany",
+      "name": "독일",
+      "flag": "🇩🇪",
+      "region": "유럽",
+      "tz": "Europe/Berlin",
+      "geo": "Germany",
+      "cities": [
+        {
+          "id": "munich",
+          "name": "뮌헨",
+          "lat": 48.14,
+          "lon": 11.58,
+          "spots": [
+            {
+              "name": "마리엔 광장",
+              "video": "VAS9A0LRGHA",
+              "channel": "루트비히 벡 백화점",
+              "handle": "@LUDWIGBECKMÜNCHEN",
+              "kind": "시설 공식"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "switzerland",
+      "name": "스위스",
+      "flag": "🇨🇭",
+      "region": "유럽",
+      "tz": "Europe/Zurich",
+      "geo": "Switzerland",
+      "cities": [
+        {
+          "id": "lucerne",
+          "name": "루체른",
+          "lat": 47.05,
+          "lon": 8.31,
+          "spots": [
+            {
+              "name": "루체른 호수와 구시가지",
+              "video": "QIt1FaDMnQc",
+              "channel": "Tele1 중앙스위스 방송",
+              "handle": "@Tele1AG",
+              "kind": "방송사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "netherlands",
+      "name": "네덜란드",
+      "flag": "🇳🇱",
+      "region": "유럽",
+      "tz": "Europe/Amsterdam",
+      "geo": "Netherlands",
+      "cities": [
+        {
+          "id": "amsterdam",
+          "name": "암스테르담",
+          "lat": 52.37,
+          "lon": 4.9,
+          "spots": [
+            {
+              "name": "담 광장",
+              "video": "Gd9d4q6WvUY",
+              "channel": "Now4Rent",
+              "handle": "@Now4Rent",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "czechia",
+      "name": "체코",
+      "flag": "🇨🇿",
+      "region": "유럽",
+      "tz": "Europe/Prague",
+      "geo": "Czechia",
+      "cities": [
+        {
+          "id": "prague",
+          "name": "프라하",
+          "lat": 50.08,
+          "lon": 14.44,
+          "spots": [
+            {
+              "name": "프라하 시내 전경",
+              "video": "kvYMIaXclIE",
+              "channel": "CamStreamer",
+              "handle": "@Camstreamer_com",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "croatia",
+      "name": "크로아티아",
+      "flag": "🇭🇷",
+      "region": "유럽",
+      "tz": "Europe/Zagreb",
+      "geo": "Croatia",
+      "cities": [
+        {
+          "id": "hvar",
+          "name": "흐바르",
+          "lat": 43.17,
+          "lon": 16.44,
+          "spots": [
+            {
+              "name": "흐바르 항구",
+              "video": "jH43yXDmclA",
+              "channel": "Hvar Live",
+              "handle": "@HvarLive",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slovenia",
+      "name": "슬로베니아",
+      "flag": "🇸🇮",
+      "region": "유럽",
+      "tz": "Europe/Ljubljana",
+      "geo": "Slovenia",
+      "cities": [
+        {
+          "id": "kranjska-gora",
+          "name": "크란스카 고라",
+          "lat": 46.48,
+          "lon": 13.79,
+          "spots": [
+            {
+              "name": "크란스카 고라 마을 중심",
+              "video": "-Huu1iNTpfk",
+              "channel": "크란스카 고라 관광",
+              "handle": "@KranjskaGoraSi",
+              "kind": "관광청"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "portugal",
+      "name": "포르투갈",
+      "flag": "🇵🇹",
+      "region": "유럽",
+      "tz": "Atlantic/Madeira",
+      "geo": "Portugal",
+      "cities": [
+        {
+          "id": "madeira",
+          "name": "마데이라",
+          "lat": 32.65,
+          "lon": -16.91,
+          "spots": [
+            {
+              "name": "푼샬 마리나",
+              "video": "pl2bOOZe5S4",
+              "channel": "Madeira-Web",
+              "handle": "@MadeiraWebLive",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sweden",
+      "name": "스웨덴",
+      "flag": "🇸🇪",
+      "region": "유럽",
+      "tz": "Europe/Stockholm",
+      "geo": "Sweden",
+      "cities": [
+        {
+          "id": "stockholm",
+          "name": "스톡홀름",
+          "lat": 59.33,
+          "lon": 18.07,
+          "spots": [
+            {
+              "name": "스톡홀름 시내 전경",
+              "video": "agY6ZaM1G_o",
+              "channel": "MED Mediateknik",
+              "handle": "@MEDMediateknik",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "norway",
+      "name": "노르웨이",
+      "flag": "🇳🇴",
+      "region": "유럽",
+      "tz": "Europe/Oslo",
+      "geo": "Norway",
+      "cities": [
+        {
+          "id": "geiranger",
+          "name": "게이랑에르",
+          "lat": 62.1,
+          "lon": 7.21,
+          "spots": [
+            {
+              "name": "게이랑에르 피오르",
+              "video": "yMSc-qqW3To",
+              "channel": "게이랑에르 피오르 크루즈항",
+              "handle": "@geirangerfjordcruiseport8768",
+              "kind": "시설 공식"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iceland",
+      "name": "아이슬란드",
+      "flag": "🇮🇸",
+      "region": "유럽",
+      "tz": "Atlantic/Reykjavik",
+      "geo": "Iceland",
+      "cities": [
+        {
+          "id": "reykjavik",
+          "name": "레이캬비크",
+          "lat": 64.15,
+          "lon": -21.94,
+          "spots": [
+            {
+              "name": "레이캬비크 오로라 하늘",
+              "video": "exshoGpNXZk",
+              "channel": "오로라 레이캬비크 센터",
+              "handle": "@aurorareykjavik",
+              "kind": "시설 공식"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usa",
+      "name": "미국",
+      "flag": "🇺🇸",
+      "region": "북미",
+      "tz": "America/New_York",
+      "geo": "United States of America",
+      "cities": [
+        {
+          "id": "new-york",
+          "name": "뉴욕",
+          "lat": 40.71,
+          "lon": -74.01,
+          "spots": [
+            {
+              "name": "타임스스퀘어 북쪽 (4K)",
+              "video": "ZxCeWQ3Lcig",
+              "channel": "EarthCam",
+              "handle": "@earthcam",
+              "kind": "캠 운영사"
+            },
+            {
+              "name": "타임스스퀘어 교차로",
+              "video": "KHy_n-EMWY8",
+              "channel": "EarthCam",
+              "handle": "@earthcam",
+              "kind": "캠 운영사"
+            },
+            {
+              "name": "자유의 여신상",
+              "video": "o5Ie_LpZ9uk",
+              "channel": "EarthCam",
+              "handle": "@earthcam",
+              "kind": "캠 운영사"
+            },
+            {
+              "name": "뉴욕 시내 순환",
+              "video": "VGnFLdQW39A",
+              "channel": "FOX 5 New York",
+              "handle": "@fox5ny",
+              "kind": "방송사"
+            }
+          ]
+        },
+        {
+          "id": "washington",
+          "name": "워싱턴 D.C.",
+          "lat": 38.91,
+          "lon": -77.04,
+          "spots": [
+            {
+              "name": "워싱턴 기념탑",
+              "video": "mG2gAWY_Guw",
+              "channel": "EarthCam",
+              "handle": "@earthcam",
+              "kind": "캠 운영사"
+            }
+          ]
+        },
+        {
+          "id": "chicago",
+          "name": "시카고",
+          "tz": "America/Chicago",
+          "lat": 41.88,
+          "lon": -87.63,
+          "spots": [
+            {
+              "name": "윌리스 타워 스카이덱",
+              "video": "W9ghgZD6Ugw",
+              "channel": "EarthCam",
+              "handle": "@earthcam",
+              "kind": "캠 운영사"
+            }
+          ]
+        },
+        {
+          "id": "niagara",
+          "name": "나이아가라",
+          "lat": 43.08,
+          "lon": -79.07,
+          "spots": [
+            {
+              "name": "나이아가라 폭포",
+              "video": "qx7gry390YA",
+              "channel": "EarthCam",
+              "handle": "@earthcam",
+              "kind": "캠 운영사"
+            }
+          ]
+        },
+        {
+          "id": "miami",
+          "name": "마이애미",
+          "lat": 25.76,
+          "lon": -80.19,
+          "spots": [
+            {
+              "name": "비스케인 만·맥아더 코즈웨이",
+              "video": "NGkc-2iuhCw",
+              "channel": "Ozolio",
+              "handle": "@ozolio_live",
+              "kind": "캠 운영사"
+            },
+            {
+              "name": "할리우드 비치 보드워크",
+              "video": "cmkAbDUEoyA",
+              "channel": "플로리다주 할리우드시",
+              "handle": "@HollywoodFLCH78",
+              "kind": "지자체"
+            }
+          ]
+        },
+        {
+          "id": "las-vegas",
+          "name": "라스베이거스",
+          "tz": "America/Los_Angeles",
+          "lat": 36.17,
+          "lon": -115.14,
+          "spots": [
+            {
+              "name": "라스베이거스 스트립",
+              "video": "TKFGGr8UpaU",
+              "channel": "AE Signage",
+              "handle": "@AESignage",
+              "kind": "캠 운영사"
+            }
+          ]
+        },
+        {
+          "id": "los-angeles",
+          "name": "로스앤젤레스",
+          "tz": "America/Los_Angeles",
+          "lat": 34.05,
+          "lon": -118.24,
+          "spots": [
+            {
+              "name": "베니스 비치",
+              "video": "EO_1LWqsCNE",
+              "channel": "Teleport.camera",
+              "handle": "@Teleport.camera",
+              "kind": "캠 운영사"
+            },
+            {
+              "name": "할리우드",
+              "video": "YHWJd_DNgKY",
+              "channel": "LA Times Studios",
+              "handle": "@LATimesStudios",
+              "kind": "언론사"
+            }
+          ]
+        },
+        {
+          "id": "san-francisco",
+          "name": "샌프란시스코",
+          "tz": "America/Los_Angeles",
+          "lat": 37.77,
+          "lon": -122.42,
+          "spots": [
+            {
+              "name": "베이브리지",
+              "video": "CXYr04BWvmc",
+              "channel": "ABC7 News Bay Area",
+              "handle": "@abc7news",
+              "kind": "방송사"
+            }
+          ]
+        },
+        {
+          "id": "honolulu",
+          "name": "호놀룰루",
+          "tz": "Pacific/Honolulu",
+          "lat": 21.31,
+          "lon": -157.86,
+          "spots": [
+            {
+              "name": "와이키키 해변",
+              "video": "YN_hKunSIg0",
+              "channel": "Ozolio",
+              "handle": "@ozolio_live",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canada",
+      "name": "캐나다",
+      "flag": "🇨🇦",
+      "region": "북미",
+      "tz": "America/Edmonton",
+      "geo": "Canada",
+      "cities": [
+        {
+          "id": "banff",
+          "name": "밴프·캔모어",
+          "lat": 51.18,
+          "lon": -115.57,
+          "spots": [
+            {
+              "name": "밴프 센터 스프레이 밸리",
+              "video": "HghxOQ12dy4",
+              "channel": "밴프 센터",
+              "handle": "@thebanffcentre",
+              "kind": "시설 공식"
+            },
+            {
+              "name": "캔모어 메인 스트리트",
+              "video": "_0wPODlF9wU",
+              "channel": "CanmoreAlberta.com",
+              "handle": "@canmorealbertavideos",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mexico",
+      "name": "멕시코",
+      "flag": "🇲🇽",
+      "region": "중남미",
+      "tz": "America/Mexico_City",
+      "geo": "Mexico",
+      "cities": [
+        {
+          "id": "cancun",
+          "name": "칸쿤",
+          "tz": "America/Cancun",
+          "lat": 21.16,
+          "lon": -86.85,
+          "spots": [
+            {
+              "name": "칸쿤 호텔존 전경",
+              "video": "NeHO46kDJ20",
+              "channel": "Webcams de México",
+              "handle": "@WebcamsMXCanal4",
+              "kind": "캠 운영사"
+            }
+          ]
+        },
+        {
+          "id": "mexico-city",
+          "name": "멕시코시티",
+          "lat": 19.43,
+          "lon": -99.13,
+          "spots": [
+            {
+              "name": "과달루페 성모 대성당",
+              "video": "dNy02FTUQIE",
+              "channel": "Webcams de México",
+              "handle": "@webcamsdemexico",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brazil",
+      "name": "브라질",
+      "flag": "🇧🇷",
+      "region": "중남미",
+      "tz": "America/Sao_Paulo",
+      "geo": "Brazil",
+      "cities": [
+        {
+          "id": "rio",
+          "name": "리우데자네이루",
+          "lat": -22.91,
+          "lon": -43.17,
+          "spots": [
+            {
+              "name": "코파카바나 해변",
+              "video": "A9Ztonz1Lgs",
+              "channel": "Homes in Rio",
+              "handle": "@homesinrio3840",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "south-africa",
+      "name": "남아프리카공화국",
+      "flag": "🇿🇦",
+      "region": "아프리카",
+      "tz": "Africa/Johannesburg",
+      "geo": "South Africa",
+      "cities": [
+        {
+          "id": "cape-town",
+          "name": "케이프타운",
+          "lat": -33.92,
+          "lon": 18.42,
+          "spots": [
+            {
+              "name": "시포인트와 라이언스 헤드",
+              "video": "4Zu64CmAjMo",
+              "channel": "Vanilla",
+              "handle": "@VanillaISP",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "australia",
+      "name": "호주",
+      "flag": "🇦🇺",
+      "region": "오세아니아",
+      "tz": "Australia/Sydney",
+      "geo": "Australia",
+      "cities": [
+        {
+          "id": "sydney",
+          "name": "시드니",
+          "lat": -33.87,
+          "lon": 151.21,
+          "spots": [
+            {
+              "name": "시드니 하버",
+              "video": "5uZa3-RMFos",
+              "channel": "WebcamSydney",
+              "handle": "@webcamsydney",
+              "kind": "캠 운영사"
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

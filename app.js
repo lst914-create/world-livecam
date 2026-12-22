@@ -49,14 +49,14 @@
     const feat = FEATURED.map(v => all.find(s => s.video === v)).filter(Boolean);
     const cities = data.countries.reduce((n, c) => n + c.cities.length, 0);
     return `<section class="wrap hero"><div class="hero-grid">
-      <div>
-        <h1>지금, 세계의<br><em>그곳</em>은 어떤 모습일까</h1>
-        <p class="lead">나라와 도시를 고르면 그곳 관광지의 공식 라이브 카메라를 바로 볼 수 있습니다. 날씨, 붐비는 정도, 낮과 밤까지 지금 모습 그대로입니다.</p>
-        <div class="stats">
-          <div><b>${data.countries.length}</b><span>나라·지역</span></div>
-          <div><b>${cities}</b><span>도시</span></div>
-          <div><b>${all.length}</b><span>라이브 카메라</span></div>
-        </div>
+      <div class="h-text">
+        <h1>지금 <em>거기</em>,<br>어때?</h1>
+        <p class="lead">지도에서 나라를 누르면 그곳 관광지의 공식 라이브 카메라를 바로 볼 수 있습니다. 날씨, 붐비는 정도, 낮과 밤까지 지금 모습 그대로입니다.</p>
+      </div>
+      <div class="mapbox">
+        <div class="map" id="map" aria-label="세계지도"><p class="map-wait">지도를 불러오는 중…</p></div>
+        <div class="maptip" id="maptip" hidden></div>
+        <p class="map-cap"><span><i class="dot"></i>카메라가 있는 도시</span><span><b>${data.countries.length}</b>개 나라·지역 · <b>${cities}</b>개 도시 · <b>${all.length}</b>대 카메라</span></p>
       </div>
       <div class="mosaic">${feat.slice(0, 6).map(s => `<a href="${link(s)}">${tile(s)}</a>`).join('')}</div>
     </div></section>
@@ -66,6 +66,29 @@
       <div class="countries" id="countries" style="margin-top:18px">${countryCards()}</div>
     </section>`;
   }
+  // world.svg는 tools/build-map.mjs가 feeds.json으로 만든다(npm run map)
+  let mapSvg = null;
+  function loadMap() {
+    const box = $('map');
+    if (!box) return;
+    (mapSvg ? Promise.resolve(mapSvg) : fetch('world.svg').then(r => r.text()).then(t => (mapSvg = t)))
+      .then(t => { if ($('map')) $('map').innerHTML = t; })
+      .catch(() => { box.innerHTML = '<p class="map-wait">지도를 불러오지 못했습니다.</p>'; });
+  }
+  function mapHover(e) {
+    const tip = $('maptip'), box = e.currentTarget.closest('.mapbox');
+    const el = e.target.closest('[data-label]');
+    document.querySelectorAll('#map .on').forEach(p => p.classList.remove('on'));
+    if (!el) { tip.hidden = true; return; }
+    document.querySelectorAll(`#map path[data-c="${el.dataset.c}"]`).forEach(p => p.classList.add('on'));
+    const r = box.getBoundingClientRect();
+    tip.textContent = el.dataset.label;
+    tip.hidden = false;
+    const x = Math.min(Math.max(e.clientX - r.left, 70), r.width - 70);
+    tip.style.left = x + 'px';
+    tip.style.top = (e.clientY - r.top - 14) + 'px';
+  }
+
   function countryCards() {
     return data.countries.filter(c => region === '전체' || c.region === region).map(c => {
       const n = c.cities.reduce((a, ci) => a + ci.spots.length, 0);
@@ -165,12 +188,18 @@
     const s = ci && ci.spots[+n];
     try { player && player.destroy(); } catch {}
     player = null;
-    let html, title = '지금 그곳 — 세계 관광지 라이브 카메라';
-    if (s) { html = watchView(s); title = `${s.name} 라이브 — 지금 그곳`; }
-    else if (ci) { html = countryView(c, ci); title = `${ci.name} 라이브 카메라 — 지금 그곳`; }
-    else if (c) { html = countryView(c); title = `${c.name} 라이브 카메라 — 지금 그곳`; }
+    let html, title = '거기어때 — 세계 관광지 라이브 카메라';
+    if (s) { html = watchView(s); title = `${s.name} 라이브 — 거기어때`; }
+    else if (ci) { html = countryView(c, ci); title = `${ci.name} 라이브 카메라 — 거기어때`; }
+    else if (c) { html = countryView(c); title = `${c.name} 라이브 카메라 — 거기어때`; }
     else html = home();
     $('view').innerHTML = html;
+    if (!c) {
+      loadMap();
+      const m = $('map');
+      m.addEventListener('pointermove', mapHover);
+      m.addEventListener('pointerleave', () => { $('maptip').hidden = true; document.querySelectorAll('#map .on').forEach(p => p.classList.remove('on')); });
+    }
     document.title = title;
     if (s) mountPlayer(s);
     scrollTo(0, 0);
@@ -189,6 +218,8 @@
 
   /* ---------- 이벤트 ---------- */
   document.addEventListener('click', e => {
+    const mp = e.target.closest('#map [data-c]');
+    if (mp) location.hash = mp.dataset.city ? `#${mp.dataset.c}/${mp.dataset.city}` : `#${mp.dataset.c}`;
     if (e.target.closest('#sound') && player && player.isMuted) {
       if (player.isMuted()) { player.unMute(); player.setVolume(80); player.playVideo(); } else player.mute();
       setTimeout(soundLabel, 50);
