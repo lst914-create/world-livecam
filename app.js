@@ -41,6 +41,61 @@
     e.textContent = e.dataset.big ? l.t : `현지 ${l.t} · ${l.day ? '낮' : '밤'}`;
   }), 20000);
 
+  /* ---------- 날씨 (Open-Meteo, CC BY 4.0) ----------
+     브라우저가 api.open-meteo.com을 직접 부른다(키 없음). 한 화면에 필요한 도시를 한 번에 묻고,
+     30분 동안 sessionStorage에 보관해 호출을 줄인다. 무료 API는 비상업 용도 한정. */
+  const WMO = [[0, '☀️', '맑음'], [1, '🌤️', '대체로 맑음'], [2, '⛅', '구름 조금'], [3, '☁️', '흐림'], [45, '🌫️', '안개'], [48, '🌫️', '안개'],
+    [51, '🌦️', '이슬비'], [53, '🌦️', '이슬비'], [55, '🌦️', '이슬비'], [56, '🌧️', '어는 이슬비'], [57, '🌧️', '어는 이슬비'],
+    [61, '🌧️', '약한 비'], [63, '🌧️', '비'], [65, '🌧️', '강한 비'], [66, '🌧️', '어는 비'], [67, '🌧️', '어는 비'],
+    [71, '🌨️', '약한 눈'], [73, '🌨️', '눈'], [75, '❄️', '많은 눈'], [77, '🌨️', '싸락눈'], [80, '🌦️', '소나기'], [81, '🌧️', '소나기'],
+    [82, '⛈️', '강한 소나기'], [85, '🌨️', '눈 소나기'], [86, '❄️', '강한 눈 소나기'], [95, '⛈️', '뇌우'], [96, '⛈️', '우박 뇌우'], [99, '⛈️', '우박 뇌우']];
+  const wmo = (code, day = 1) => { const w = WMO.find(x => x[0] === code) || [code, '🌡️', '']; return [!day && code <= 1 ? '🌙' : w[1], w[2]]; };
+  const wxKey = ci => Number.isFinite(ci.lat) && Number.isFinite(ci.lon) ? `${ci.lat.toFixed(2)},${ci.lon.toFixed(2)}` : '';
+  const WX_TTL = 30 * 60e3;
+  const wxGet = k => { try { const o = JSON.parse(sessionStorage.getItem('wx:' + k)); return o && Date.now() - o.t < WX_TTL ? o.d : null; } catch { return null; } };
+  async function loadWx(cities) {
+    const need = [...new Set(cities.map(wxKey).filter(k => k && !wxGet(k)))];
+    for (let i = 0; i < need.length; i += 50) {
+      const part = need.slice(i, i + 50);
+      const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + part.map(k => k.split(',')[0]).join(',') +
+        '&longitude=' + part.map(k => k.split(',')[1]).join(',') +
+        '&current=temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m,precipitation' +
+        '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=4&timezone=auto&wind_speed_unit=ms';
+      try {
+        const j = await (await fetch(u)).json();
+        [].concat(j).forEach((d, n) => d && d.current && sessionStorage.setItem('wx:' + part[n], JSON.stringify({ t: Date.now(), d })));
+      } catch {}
+    }
+  }
+  const deg = v => `${Math.round(v)}°`;
+  function wxChip(d) {
+    const [ic, tx] = wmo(d.current.weather_code, d.current.is_day);
+    return `<span class="wx" title="${esc(tx)}">${ic} ${deg(d.current.temperature_2m)}<small>${esc(tx)}</small></span>`;
+  }
+  const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+  function wxPanel(d) {
+    const c = d.current, [ic, tx] = wmo(c.weather_code, c.is_day);
+    const days = d.daily.time.slice(0, 4).map((t, i) => {
+      const [dic, dtx] = wmo(d.daily.weather_code[i]);
+      const dt = new Date(t + 'T12:00:00');
+      return `<li><b>${i ? DOW[dt.getDay()] + '요일' : '오늘'}</b><span title="${esc(dtx)}">${dic}</span>
+        <span>${deg(d.daily.temperature_2m_max[i])} <i>${deg(d.daily.temperature_2m_min[i])}</i></span>
+        <small>강수 ${d.daily.precipitation_probability_max[i] ?? '-'}%</small></li>`;
+    }).join('');
+    return `<div class="wx-now"><span class="wx-ic">${ic}</span><div><b>${deg(c.temperature_2m)}</b><span>${esc(tx)}</span></div>
+      <dl><div><dt>체감</dt><dd>${deg(c.apparent_temperature)}</dd></div><div><dt>바람</dt><dd>${Math.round(c.wind_speed_10m)}m/s</dd></div>
+      <div><dt>습도</dt><dd>${c.relative_humidity_2m}%</dd></div><div><dt>강수</dt><dd>${c.precipitation}mm</dd></div></dl></div>
+      <ul class="wx-days">${days}</ul>`;
+  }
+  // 화면의 자리표시(data-wx: 짧은 표시, data-wxp: 자세한 표시)를 채운다
+  async function fillWx(cities) {
+    await loadWx(cities);
+    document.querySelectorAll('[data-wx]').forEach(e => { const d = wxGet(e.dataset.wx); if (d) e.innerHTML = wxChip(d); });
+    document.querySelectorAll('[data-wxp]').forEach(e => { const d = wxGet(e.dataset.wxp); e.innerHTML = d ? wxPanel(d) : '<p class="wx-off">날씨 정보를 불러오지 못했습니다.</p>'; });
+  }
+  const wxSlot = ci => wxKey(ci) ? `<span class="wx-slot" data-wx="${wxKey(ci)}"></span>` : '';
+  const WX_CREDIT = '날씨: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)';
+
   /* ---------- 공통 조각 ---------- */
   const badge = s => s.type === 'windy' ? '<span class="live snap">타임랩스</span>' : '<span class="live">LIVE</span>';
   const CREDIT = 'Webcams provided by <a href="https://www.windy.com/" target="_blank" rel="noopener">windy.com</a> &mdash; <a href="https://www.windy.com/webcams/add" target="_blank" rel="noopener">add a webcam</a>';
@@ -172,7 +227,7 @@
       const first = c.cities[0].spots[0];
       return `<a class="country" href="#${c.id}">${tile(first, false)}
         <div class="body"><h3><span class="flag">${c.flag}</span>${esc(c.name)}</h3>
-        <div class="row"><span>도시 ${c.cities.length} · 카메라 ${n}</span>${clock(c.tz)}</div>
+        <div class="row"><span>도시 ${c.cities.length} · 카메라 ${n}</span><span class="row-r">${wxSlot(c.cities[0])}${clock(c.tz)}</span></div>
         <div class="cities">${c.cities.map(ci => esc(ci.name)).join(' · ')}</div></div></a>`;
     }).join('');
   }
@@ -185,12 +240,13 @@
       ${crumb(only ? [[c.name, '#' + c.id], [only.name]] : [[c.name]])}
       <div class="c-head"><div><h1><span>${c.flag}</span>${esc(only ? only.name : c.name)}</h1>
         <p>${only ? `${esc(c.name)} · 카메라 ${only.spots.length}대` : `${c.region} · 도시 ${c.cities.length}곳 · 카메라 ${n}대`}</p></div>
-        ${clock((only || c).tz)}</div>
+        <div class="c-wx">${wxSlot(only || c.cities[0])}${clock((only || c).tz)}</div></div>
       <nav class="chips" aria-label="도시"><a href="#${c.id}" aria-current="${!only}">전체</a>${c.cities.map(ci =>
         `<a href="#${c.id}/${ci.id}" aria-current="${ci === only}">${esc(ci.name)} <small>${ci.spots.length}</small></a>`).join('')}</nav>
       ${cities.map(ci => `<div class="city">
-        ${only ? '' : `<div class="city-h"><h2><a href="#${c.id}/${ci.id}">${esc(ci.name)}</a></h2>${clock(ci.tz)}</div>`}
+        ${only ? '' : `<div class="city-h"><h2><a href="#${c.id}/${ci.id}">${esc(ci.name)}</a></h2>${clock(ci.tz)}${wxSlot(ci)}</div>`}
         <div class="cams">${ci.spots.map(camCard).join('')}</div></div>`).join('')}
+      <p class="credit">${WX_CREDIT}</p>
       ${cities.some(ci => ci.spots.some(x => x.type === 'windy')) ? `<p class="credit">${CREDIT}</p>` : ''}
     </section>`;
   }
@@ -210,6 +266,7 @@
           <button type="button" id="fs">전체 화면</button><span>YouTube 라이브 영상 · 음소거로 자동 재생됩니다</span></div>
         <div class="w-title"><div><h1>${esc(s.name)}</h1><p>${s.country.flag} ${esc(s.city.name)}, ${esc(s.country.name)}</p></div>
           <div class="w-time"><b data-tz="${esc(s.city.tz)}" data-big="1">${l.t}</b><span>현지 시각</span></div></div>
+        ${wxKey(s.city) ? `<section class="wxbox" aria-label="${esc(s.city.name)} 날씨"><h2>${esc(s.city.name)} 날씨</h2><div data-wxp="${wxKey(s.city)}"><p class="wx-off">날씨를 불러오는 중…</p></div><p class="credit">${WX_CREDIT}</p></section>` : ''}
         <div class="source"><div>영상 제공<strong>${esc(s.channel)}<em class="kind">${esc(s.kind)}</em></strong></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="${esc(ch)}" target="_blank" rel="noopener">채널 방문</a>
           <a class="btn" href="https://www.youtube.com/watch?v=${esc(s.video)}" target="_blank" rel="noopener">YouTube에서 보기</a></div></div>
@@ -236,6 +293,7 @@
         <div class="ctrl"><span class="snap-note">실시간 영상이 아닌 타임랩스입니다 · 몇 분~몇 시간 간격으로 찍힌 사진</span></div>
         <div class="w-title"><div><h1>${esc(s.name)}</h1><p>${s.country.flag} ${esc(s.city.name)}, ${esc(s.country.name)}</p></div>
           <div class="w-time"><b data-tz="${esc(s.city.tz)}" data-big="1">${l.t}</b><span>현지 시각</span></div></div>
+        ${wxKey(s.city) ? `<section class="wxbox" aria-label="${esc(s.city.name)} 날씨"><h2>${esc(s.city.name)} 날씨</h2><div data-wxp="${wxKey(s.city)}"><p class="wx-off">날씨를 불러오는 중…</p></div><p class="credit">${WX_CREDIT}</p></section>` : ''}
         <div class="source"><div>영상 제공<strong>Windy.com<em class="kind">웹캠 타임랩스</em></strong></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="${esc(s.page)}" target="_blank" rel="noopener">Windy에서 보기</a></div></div>
         <p class="credit">${CREDIT}</p>
@@ -305,6 +363,7 @@
     }
     document.title = title;
     if (s && s.type !== 'windy') mountPlayer(s);
+    fillWx(s ? [s.city] : ci ? [ci] : c ? c.cities : data.countries.map(x => x.cities[0]));
     scrollTo(0, 0);
   }
 
