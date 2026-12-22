@@ -1,0 +1,300 @@
+{
+  "note": "승인 채널 목록. 방송사·언론사·관광청·지자체·시설 공식·캠 운영사만 넣습니다. 남의 영상을 재송출하는 채널은 넣지 않습니다.",
+  "channels": [
+    {
+      "handle": "@mbsnews",
+      "name": "MBS NEWS",
+      "kind": "방송사"
+    },
+    {
+      "handle": "@tvosakanews",
+      "name": "테레비 오사카 뉴스",
+      "kind": "방송사"
+    },
+    {
+      "handle": "@FSTNET-ro9cc",
+      "name": "F.S.T. NET 大阪",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@FNNnewsCH",
+      "name": "FNN 프라임 온라인",
+      "kind": "방송사"
+    },
+    {
+      "handle": "@ANNnewsCH",
+      "name": "ANNnewsCH",
+      "kind": "방송사"
+    },
+    {
+      "handle": "@tbsnewsdig",
+      "name": "TBS NEWS DIG",
+      "kind": "방송사"
+    },
+    {
+      "handle": "@sensojitemple1078",
+      "name": "센소지 공식",
+      "kind": "시설 공식"
+    },
+    {
+      "handle": "@DMOKYOTO_Live",
+      "name": "교토시 관광협회",
+      "kind": "관광청"
+    },
+    {
+      "handle": "@naratv9",
+      "name": "나라TV",
+      "kind": "방송사"
+    },
+    {
+      "handle": "@home-news",
+      "name": "HOME 히로시마 뉴스",
+      "kind": "방송사"
+    },
+    {
+      "handle": "@公式宮島観光協会",
+      "name": "미야지마 관광협회",
+      "kind": "관광청"
+    },
+    {
+      "handle": "@KawaguchikoTV",
+      "name": "케이블TV 가와구치코",
+      "kind": "방송사"
+    },
+    {
+      "handle": "@fujiyamanavi",
+      "name": "후지큐 후지야마NAVI",
+      "kind": "시설 공식"
+    },
+    {
+      "handle": "@fl5vf9kr5b",
+      "name": "교도통신 LiveCamera",
+      "kind": "언론사"
+    },
+    {
+      "handle": "@STVhokkaido",
+      "name": "STV 삿포로TV",
+      "kind": "방송사"
+    },
+    {
+      "handle": "@mt.moiwa.official",
+      "name": "모이와산 로프웨이 공식",
+      "kind": "시설 공식"
+    },
+    {
+      "handle": "@RyukyushimpoJp",
+      "name": "류큐신보",
+      "kind": "언론사"
+    },
+    {
+      "handle": "@GiGAeyesLiveTV",
+      "name": "GiGAeyes Live TV (KT)",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@taipeitravelofficial",
+      "name": "타이베이시 관광국",
+      "kind": "관광청"
+    },
+    {
+      "handle": "@TaoyuanTravel",
+      "name": "타오위안시 관광",
+      "kind": "관광청"
+    },
+    {
+      "handle": "@hk360vr",
+      "name": "HK360VR",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@TheRealSamuiWebcam",
+      "name": "The Real Samui Webcam",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@Teleport.camera",
+      "name": "Teleport.camera",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@Bali_Weather",
+      "name": "Bali Weather Live",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@Towertotowerlive",
+      "name": "Tower to Tower Live",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@earthcam",
+      "name": "EarthCam",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@BeachLifeCams",
+      "name": "Beach Life Cams",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@Paris75Webcam",
+      "name": "Paris75Webcam",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@canneswebcamboulevarddumid3987",
+      "name": "Cannes webcams",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@WebcamSaint-Malo-LesThermesMar",
+      "name": "Les Thermes Marins de Saint-Malo",
+      "kind": "시설 공식"
+    },
+    {
+      "handle": "@LeSanctuaireNotreDamedeLourdes",
+      "name": "루르드 성모 성지 공식",
+      "kind": "시설 공식"
+    },
+    {
+      "handle": "@iloveyouvenice",
+      "name": "I Love You Venice",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@Webcam-Italia",
+      "name": "Webcam Italia",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@webcamfirenze369",
+      "name": "Webcam Firenze",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@LUDWIGBECKMÜNCHEN",
+      "name": "루트비히 벡 백화점",
+      "kind": "시설 공식"
+    },
+    {
+      "handle": "@livespotting",
+      "name": "livespotting",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@Tele1AG",
+      "name": "Tele1 중앙스위스 방송",
+      "kind": "방송사"
+    },
+    {
+      "handle": "@Now4Rent",
+      "name": "Now4Rent",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@Camstreamer_com",
+      "name": "CamStreamer",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@HvarLive",
+      "name": "Hvar Live",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@KranjskaGoraSi",
+      "name": "크란스카 고라 관광",
+      "kind": "관광청"
+    },
+    {
+      "handle": "@MadeiraWebLive",
+      "name": "Madeira-Web",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@MEDMediateknik",
+      "name": "MED Mediateknik",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@geirangerfjordcruiseport8768",
+      "name": "게이랑에르 피오르 크루즈항",
+      "kind": "시설 공식"
+    },
+    {
+      "handle": "@aurorareykjavik",
+      "name": "오로라 레이캬비크 센터",
+      "kind": "시설 공식"
+    },
+    {
+      "handle": "@fox5ny",
+      "name": "FOX 5 New York",
+      "kind": "방송사"
+    },
+    {
+      "handle": "@AESignage",
+      "name": "AE Signage",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@ozolio_live",
+      "name": "Ozolio",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@HollywoodFLCH78",
+      "name": "플로리다주 할리우드시",
+      "kind": "지자체"
+    },
+    {
+      "handle": "@LATimesStudios",
+      "name": "LA Times Studios",
+      "kind": "언론사"
+    },
+    {
+      "handle": "@abc7news",
+      "name": "ABC7 News Bay Area",
+      "kind": "방송사"
+    },
+    {
+      "handle": "@PTZtv",
+      "name": "PTZtv",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@thebanffcentre",
+      "name": "밴프 센터",
+      "kind": "시설 공식"
+    },
+    {
+      "handle": "@canmorealbertavideos",
+      "name": "CanmoreAlberta.com",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@WebcamsMXCanal4",
+      "name": "Webcams de México",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@webcamsdemexico",
+      "name": "Webcams de México",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@homesinrio3840",
+      "name": "Homes in Rio",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@VanillaISP",
+      "name": "Vanilla",
+      "kind": "캠 운영사"
+    },
+    {
+      "handle": "@webcamsydney",
+      "name": "WebcamSydney",
+      "kind": "캠 운영사"
+    }
+  ]
+}

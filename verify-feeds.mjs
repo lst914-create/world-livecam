@@ -15,8 +15,10 @@ for (const s of spots) {
   let embed = r.ok ? 'OK' : (r.status === 401 ? '임베드 차단' : r.status === 404 ? '없음/비공개' : `HTTP ${r.status}`);
   if (r.ok) {
     const j = await r.json();
-    const owner = decodeURIComponent(j.author_url.split('/').pop());
-    if (owner.toLowerCase() !== s.handle.toLowerCase()) embed = `채널 불일치(${owner})`;
+    const owner = decodeURIComponent((j.author_url || '').split('/').pop());
+    // 방송 시간 밖인 라이브는 oEmbed가 채널 정보를 비워 보냄: 임베드는 허용이므로 경고만
+    if (!owner) embed = 'OK';
+    else if (owner.toLowerCase() !== s.handle.toLowerCase()) embed = `채널 불일치(${owner})`;
   }
   rows.push({ ...s, embed, live: '-' });
 }

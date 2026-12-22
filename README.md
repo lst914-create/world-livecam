@@ -20,6 +20,8 @@ python -m http.server 5180 --directory C:\Users\PC\Desktop\world-livecam
 | `feeds.json` | 나라·도시·관광지와 영상 ID, 채널, 채널 유형 목록 |
 | `index.html`, `style.css`, `app.js` | 화면: 메인(대표 카메라·대륙별 나라), 나라·도시별 카메라 목록, 재생 화면, 검색, 현지 시각. YouTube IFrame Player API로 재생하고 오류 시 원 채널 링크로 대체 |
 | `verify-feeds.mjs` | 피드 점검 스크립트 |
+| `channels.json` | 승인된 공식 채널 목록 |
+| `tools/refresh-feeds.mjs` | 승인 채널의 라이브 자동 수집·교체 |
 | `tools/build-map.mjs` → `world.svg` | 메인 화면 세계지도. feeds.json의 나라(`geo`)와 도시 좌표(`lat`, `lon`)로 만든다 |
 
 ## 세계지도 다시 만들기
@@ -41,6 +43,20 @@ node verify-feeds.mjs
 - `$env:YT_API_KEY="..."`를 설정하면 YouTube Data API(videos.list, 50개당 1 unit)로 **지금 라이브 중인지**도 확인한다.
 - 문제가 하나라도 있으면 종료 코드 1. 매일 돌려서 죽은 피드를 교체하는 용도.
 
+## 공식 채널 자동 수집·교체
+
+```powershell
+$env:YT_API_KEY="..."
+node tools/refresh-feeds.mjs          # 미리보기
+node tools/refresh-feeds.mjs --write  # feeds.json에 반영
+```
+
+- 대상은 `channels.json`의 **승인 채널**뿐이다. 새 채널은 선정 원칙을 확인한 뒤 사람이 여기에 넣는다.
+- 채널이 방송을 다시 시작해 영상 ID가 바뀌면, 같은 채널에서 제목이 가장 비슷한 새 라이브로 교체한다.
+- 목록에 없는 새 라이브는 `candidates.json`에만 모은다. 관광지인지, 어느 도시인지 사람이 확인하고 넣는다.
+- YouTube Data API만 쓴다(채널당 하루 약 101 unit, 무료 할당량 10,000 unit으로 약 90개 채널).
+- 저장소 Secrets에 `YT_API_KEY`가 있으면 매일 점검 전에 자동으로 교체하고 커밋한다.
+
 ## 피드 선정 원칙 (저작권·약관상 문제없는 범위)
 
 1. 채널이 카메라의 권리자여야 한다: 방송사, 관광청·지자체, 시설 공식 채널, 카메라를 직접 운영하는 업체.
@@ -59,9 +75,10 @@ node verify-feeds.mjs
 
 ## 현재 범위 (2026-12-22 기준)
 
-27개 나라·지역, 51개 도시, 72개 카메라. 모두 oEmbed 점검(임베드 허용·채널 소유자 일치)을 통과했다.
+30개 나라·지역, 77개 도시, 175개 카메라, 승인 채널 59개. 모두 oEmbed 점검(임베드 허용·채널 소유자 일치)을 통과했다.
 임베드가 막혀 제외한 후보: 센소지 가미나리몬 방향, 베를린 알렉산더 광장, 케이프타운 클리프턴 해변,
-오클랜드 워터프런트, 에베레스트(2개).
+오클랜드 워터프런트, 에베레스트(2개), 포트 마이애미, 시드니 하버 파노라마.
+관광지가 아니라 넣지 않은 라이브: 공항·철도, 동물원, 술집 실내, 뉴스 생중계, 음악 방송.
 피드를 모으지 못한 곳: 중국 본토(YouTube 차단), 중동·이집트, 스페인·그리스(이번 검색에서는
 SkylineWebcams의 음악 모음 방송만 나오고 개별 공식 캠을 찾지 못함), 동남아 일부.
 

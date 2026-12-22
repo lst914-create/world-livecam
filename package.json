@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "map": "node tools/build-map.mjs",
-    "check": "node verify-feeds.mjs"
+    "check": "node verify-feeds.mjs",
+    "refresh": "node tools/refresh-feeds.mjs"
   },
   "devDependencies": {
     "d3-geo": "3.1.1",

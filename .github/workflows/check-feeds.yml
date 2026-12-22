@@ -6,7 +6,9 @@ on:
     - cron: '0 21 * * *'   # 매일 한국 시간 오전 6시
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+env:
+  YT_API_KEY: ${{ secrets.YT_API_KEY }}
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -15,6 +17,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # 방송이 끝난 영상을 같은 공식 채널의 새 라이브로 교체하고 커밋한다 (키가 있을 때만)
+      - name: Refresh feeds
+        if: ${{ env.YT_API_KEY != '' }}
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: |
+          node tools/refresh-feeds.mjs --write
+          if ! git diff --quiet feeds.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "피드 자동 교체: 끝난 방송을 같은 채널의 새 라이브로"
+            git push
+          fi
       - run: node verify-feeds.mjs
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
