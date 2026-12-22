@@ -5,7 +5,7 @@
   // 메인 화면에 먼저 보여줄 대표 카메라(영상 ID)
   const FEATURED = ['dfVK7ld38Ys', 'ZxCeWQ3Lcig', 'nviU2HYj-Jc', 'J3xHBUgWRqc', '5uZa3-RMFos', 'IcTMxC_k57A', '6OgYfTMOmhY'];
 
-  let data, all = [], region = '전체', player = null, ytResolve;
+  let data, all = [], kr = null, kAll = [], region = '전체', player = null, ytResolve;
   const apiReady = new Promise(r => (ytResolve = r));
   window.onYouTubeIframeAPIReady = () => ytResolve();
 
@@ -68,6 +68,8 @@
     }
   }
   const deg = v => `${Math.round(v)}°`;
+  const at = s => (Number.isFinite(s.lat) ? s : s.city); // 날씨 기준 위치: 장소 좌표가 있으면 장소, 없으면 도시
+  const where = s => s.area ? `${s.country.flag} ${esc(s.area)}` : `${s.country.flag} ${esc(s.city.name)}, ${esc(s.country.name)}`;
   function wxChip(d) {
     const [ic, tx] = wmo(d.current.weather_code, d.current.is_day);
     return `<span class="wx" title="${esc(tx)}">${ic} ${deg(d.current.temperature_2m)}<small>${esc(tx)}</small></span>`;
@@ -137,6 +139,7 @@
       </div>
       <div class="mosaic">${feat.slice(0, 6).map(s => `<a href="${link(s)}">${tile(s)}</a>`).join('')}</div>
     </div></section>
+    ${krBanner()}
     ${favSection()}
     <section class="wrap sec" id="explore">
       <div class="sec-h"><div><h2>나라별로 둘러보기</h2><p>대륙을 고르고 나라를 누르면 도시별 카메라가 나옵니다.</p></div></div>
@@ -145,7 +148,7 @@
     </section>`;
   }
   function favSection() {
-    const list = favs().map(id => all.find(s => sid(s) === id)).filter(Boolean);
+    const list = favs().map(id => all.find(s => sid(s) === id) || kAll.find(s => sid(s) === id)).filter(Boolean);
     if (!list.length) return '';
     return `<section class="wrap sec"><div class="sec-h"><div><h2>내 즐겨찾기</h2><p>이 브라우저에만 저장됩니다.</p></div></div>
       <div class="cams">${list.map(camCard).join('')}</div></section>`;
@@ -286,9 +289,10 @@
         <div class="ctrl"><button type="button" id="sound" aria-pressed="false">소리 켜기</button>
           <button type="button" id="fs">전체 화면</button>${favBtn(s)}${shareBtn}<span>YouTube 라이브 영상 · 음소거로 자동 재생됩니다</span></div>
         <p class="livewarn" id="livewarn" hidden>지금은 생방송이 아니라 지난 방송을 다시 보여 주고 있을 수 있습니다. 화면 속 시각과 날씨가 현재와 다를 수 있어요.</p>
-        <div class="w-title"><div><h1>${esc(s.name)}</h1><p>${s.country.flag} ${esc(s.city.name)}, ${esc(s.country.name)}</p></div>
+        <div class="w-title"><div><h1>${esc(s.name)}</h1><p>${where(s)}</p></div>
           <div class="w-time"><b data-tz="${esc(s.city.tz)}" data-big="1">${l.t}</b><span>현지 시각</span></div></div>
-        ${wxKey(s.city) ? `<section class="wxbox" aria-label="${esc(s.city.name)} 날씨"><h2>${esc(s.city.name)} 날씨</h2><div data-wxp="${wxKey(s.city)}"><p class="wx-off">날씨를 불러오는 중…</p></div><p class="credit">${WX_CREDIT}</p></section>` : ''}
+        ${s.country === kr ? kxSlot(s, true) : ''}
+        ${wxKey(at(s)) ? `<section class="wxbox" aria-label="${esc(at(s).name)} 날씨"><h2>${esc(at(s).name)} 날씨</h2><div data-wxp="${wxKey(at(s))}"><p class="wx-off">날씨를 불러오는 중…</p></div><p class="credit">${WX_CREDIT}</p></section>` : ''}
         <div class="source"><div>영상 제공<strong>${esc(s.channel)}<em class="kind">${esc(s.kind)}</em></strong></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="${esc(ch)}" target="_blank" rel="noopener">채널 방문</a>
           <a class="btn" href="https://www.youtube.com/watch?v=${esc(s.video)}" target="_blank" rel="noopener">YouTube에서 보기</a></div></div>
@@ -298,7 +302,7 @@
         <h3>${esc(s.city.name)}의 카메라 ${others.length}대</h3>
         <div class="side-list">${others.map(o => `<a class="mini" href="${link(o)}" aria-current="${o === s}"><span class="tile">${img(o)}</span>
           <span><b>${esc(o.name)}</b><span>${esc(o.channel)}</span></span></a>`).join('')}</div>
-        ${near.length ? `<h3 style="margin-top:28px">${esc(s.country.name)}의 다른 도시</h3>
+        ${near.length ? `<h3 style="margin-top:28px">${esc(s.country.name)}의 다른 ${s.country === kr ? '구역' : '도시'}</h3>
           <nav class="chips">${near.map(ci => `<a href="#${s.country.id}/${ci.id}">${esc(ci.name)} <small>${ci.spots.length}</small></a>`).join('')}</nav>` : ''}
       </aside></div>
     </section>`;
@@ -370,14 +374,108 @@
       <a href="https://www.youtube.com/watch?v=${esc(s.video)}" target="_blank" rel="noopener">YouTube에서 확인하기</a></div></div>`;
   }
 
+  /* ---------- 국내 레저: #kr / #kr/ski / #kr/sea/번호 ----------
+     korea.json의 장소 중 video가 있는 곳은 공식 채널 YouTube 라이브를 이 사이트에서 재생하고,
+     없는 곳은 리조트 공식 웹캠 페이지로 링크만 건다(남의 플레이어나 영상 주소를 가져오지 않음). */
+  function indexKr(k) {
+    kr = { id: 'kr', name: '국내 스키·바다', flag: '🇰🇷', tz: 'Asia/Seoul', cities: [] };
+    for (const sec of k.sections) {
+      const ci = Object.assign(sec, { tz: 'Asia/Seoul', spots: [] });
+      for (const p of sec.places) {
+        Object.assign(p, { country: kr, city: ci });
+        if (p.video) { p.i = ci.spots.length; ci.spots.push(p); kAll.push(p); }
+      }
+      kr.cities.push(ci);
+    }
+    // 제철인 구역을 먼저 (11~3월 스키장, 그 밖에는 바다)
+    const m = new Date().getMonth() + 1;
+    kr.cities.sort((a, b) => (b.season || []).includes(m) - (a.season || []).includes(m));
+  }
+  // 스키장: 기온·오늘 적설 / 바다: 파고·수온 (Open-Meteo 예보·해양 API, CC BY 4.0)
+  const kxGet = k => { try { const o = JSON.parse(sessionStorage.getItem('kx:' + k)); return o && Date.now() - o.t < WX_TTL ? o.d : null; } catch { return null; } };
+  async function loadKx(places) {
+    const need = places.filter(p => !kxGet(p.city.id + ':' + wxKey(p)));
+    const groups = { ski: need.filter(p => p.city.id === 'ski'), sea: need.filter(p => p.city.id !== 'ski') };
+    const qs = ps => 'latitude=' + ps.map(p => p.lat).join(',') + '&longitude=' + ps.map(p => p.lon).join(',');
+    const save = (ps, j) => [].concat(j).forEach((d, n) => d && !d.error && sessionStorage.setItem('kx:' + ps[n].city.id + ':' + wxKey(ps[n]), JSON.stringify({ t: Date.now(), d })));
+    try {
+      if (groups.ski.length) save(groups.ski, await (await fetch('https://api.open-meteo.com/v1/forecast?' + qs(groups.ski) +
+        '&current=temperature_2m,snowfall&daily=snowfall_sum,temperature_2m_min&forecast_days=3&timezone=Asia%2FSeoul')).json());
+      if (groups.sea.length) save(groups.sea, await (await fetch('https://marine-api.open-meteo.com/v1/marine?' + qs(groups.sea) +
+        '&current=wave_height,sea_surface_temperature&timezone=Asia%2FSeoul')).json());
+    } catch {}
+  }
+  const num = (v, d = 1) => (v == null || Number.isNaN(v) ? null : Math.round(v * 10 ** d) / 10 ** d);
+  function kxHtml(p, d) {
+    if (p.city.id === 'ski') {
+      const today = num(d.daily?.snowfall_sum?.[0]), next = num((d.daily?.snowfall_sum || []).slice(1).reduce((a, b) => a + (b || 0), 0));
+      return `<span><i>오늘 적설</i><b>${today ? today + 'cm' : '없음'}</b></span>
+        <span><i>이틀 뒤까지</i><b>${next ? next + 'cm' : '눈 소식 없음'}</b></span>
+        <span><i>오늘 최저</i><b>${deg(d.daily.temperature_2m_min[0])}</b></span>`;
+    }
+    const wave = num(d.current?.wave_height), sst = num(d.current?.sea_surface_temperature);
+    const calm = wave == null ? '' : wave < 0.5 ? '잔잔함' : wave < 1.5 ? '보통' : wave < 2.5 ? '높음' : '매우 높음';
+    return `<span><i>파도 높이</i><b>${wave == null ? '-' : wave + 'm'}</b>${calm ? `<small>${calm}</small>` : ''}</span>
+      <span><i>수온</i><b>${sst == null ? '-' : sst + '°'}</b></span>`;
+  }
+  const kxSlot = (p, big) => Number.isFinite(p.lat) ? `<div class="kx${big ? ' big' : ''}" data-kx="${esc(p.city.id + ':' + wxKey(p))}" data-kxid="${esc(p.city.id + '/' + p.id)}"></div>` : '';
+  async function fillKx(places) {
+    await loadKx(places);
+    document.querySelectorAll('[data-kx]').forEach(e => {
+      const d = kxGet(e.dataset.kx), p = places.find(x => x.city.id + '/' + x.id === e.dataset.kxid);
+      if (d && p) e.innerHTML = kxHtml(p, d);
+    });
+  }
+  const placePh = p => `<span class="snap-ph ext-ph" aria-hidden="true"><em>${p.city.icon || ''}</em><b>${esc(p.name)}</b>공식 웹캠</span>`;
+  function placeCard(p) {
+    if (p.video) return `<div class="place"><a class="cam" href="${link(p)}">${tile(p, false)}
+      <div class="meta"><b>${esc(p.name)}</b><span>${esc(p.area)}<em class="kind">${esc(p.kind)}</em></span></div></a>
+      <div class="p-row">${kxSlot(p)}${wxSlot(p)}</div></div>`;
+    return `<div class="place"><a class="cam" href="${esc(p.page)}" target="_blank" rel="noopener">
+      <span class="tile">${placePh(p)}<span class="live ext">공식 웹캠 ↗</span></span>
+      <div class="meta"><b>${esc(p.name)}</b><span>${esc(p.area)}<em class="kind">${esc(p.kind)}</em></span>
+      ${p.tip ? `<span class="tip">${esc(p.tip)}</span>` : ''}</div></a>
+      <div class="p-row">${kxSlot(p)}${wxSlot(p)}</div></div>`;
+  }
+  function krView(sec) {
+    const live = sec.places.filter(p => p.video).length, ext = sec.places.length - live;
+    return `<section class="wrap">
+      ${crumb([[kr.name]])}
+      <div class="c-head"><div><h1><span>${sec.icon}</span>${esc(sec.name)}</h1>
+        <p>${esc(sec.desc)}</p></div>
+        <div class="c-wx">${clock(kr.tz)}</div></div>
+      <nav class="chips" aria-label="구역">${kr.cities.map(c => `<a href="#kr/${c.id}" aria-current="${c === sec}">${c.icon} ${esc(c.name)} <small>${c.places.length}</small></a>`).join('')}</nav>
+      <p class="k-sum">${live ? `<span><i class="dot"></i>여기서 바로 보는 라이브 ${live}곳</span>` : ''}${ext ? `<span><i class="dot ext"></i>공식 홈페이지 웹캠 ${ext}곳 (새 창)</span>` : ''}</p>
+      <div class="cams places">${sec.places.map(placeCard).join('')}</div>
+      ${ext ? '<p class="note">‘공식 웹캠’ 표시가 있는 곳은 각 리조트 홈페이지의 웹캠 화면으로 연결됩니다. 이 사이트는 그 영상을 가져오거나 다시 보여 주지 않습니다. 시즌이 끝나면 웹캠을 닫는 곳도 있습니다.</p>' : ''}
+      <p class="credit">${WX_CREDIT}${sec.id === 'sea' ? ' · 파도·수온: Open-Meteo Marine' : ''}</p>
+    </section>`;
+  }
+  function krBanner() {
+    if (!kr) return '';
+    return `<section class="wrap sec"><div class="sec-h"><div><h2>국내 스키장·바다</h2><p>슬로프와 해변의 지금 모습에 적설, 파도 높이, 수온까지 함께 봅니다.</p></div></div>
+      <div class="kr-cards">${kr.cities.map(c => `<a class="kr-card ${c.id}" href="#kr/${c.id}"><em>${c.icon}</em><b>${esc(c.name)}</b>
+        <span>${c.places.length}곳 · ${c.places.slice(0, 4).map(p => esc(p.name)).join(' · ')}${c.places.length > 4 ? ' 외' : ''}</span></a>`).join('')}</div></section>`;
+  }
+  function routeKr(secId, n) {
+    const sec = kr.cities.find(c => c.id === secId) || kr.cities[0];
+    const s = secId && n !== undefined ? sec.spots[+n] : null;
+    $('view').innerHTML = s ? watchView(s) : krView(sec);
+    document.title = s ? `${s.name} 라이브 — 거기어때` : `${sec.name} 라이브 카메라 — 거기어때`;
+    if (s) { mountPlayer(s); fillWx([s]); fillKx([s]); }
+    else { fillWx(sec.places); fillKx(sec.places); }
+    scrollTo(0, 0);
+  }
+
   /* ---------- 라우팅: #나라 / #나라/도시 / #나라/도시/번호 ---------- */
   function route() {
     const [cid, ciid, n] = decodeURIComponent(location.hash.slice(1)).split('/');
+    try { player && player.destroy(); } catch {}
+    player = null;
+    if (cid === 'kr' && kr) return routeKr(ciid, n);
     const c = data.countries.find(x => x.id === cid);
     const ci = c && c.cities.find(x => x.id === ciid);
     const s = ci && ci.spots[+n];
-    try { player && player.destroy(); } catch {}
-    player = null;
     let html, title = '거기어때 — 세계 관광지 라이브 카메라';
     if (s) { html = watchView(s); title = `${s.name} ${s.type === 'windy' ? '타임랩스' : '라이브'} — 거기어때`; }
     else if (ci) { html = countryView(c, ci); title = `${ci.name} 라이브 카메라 — 거기어때`; }
@@ -398,7 +496,7 @@
 
   function currentSpot() {
     const [cid, ciid, n] = decodeURIComponent(location.hash.slice(1)).split('/');
-    const c = data && data.countries.find(x => x.id === cid);
+    const c = cid === 'kr' ? kr : data && data.countries.find(x => x.id === cid);
     const ci = c && c.cities.find(x => x.id === ciid);
     return ci && ci.spots[+n];
   }
@@ -410,10 +508,10 @@
     if (!q) { box.hidden = true; return; }
     // 한국어 이름 + 영문(지도 이름, 주소 id) + 채널로 찾고, 여러 단어는 모두 들어 있어야 함 (예: "교토 신사", "new york")
     const words = q.split(/\s+/);
-    const hay = s => s._hay || (s._hay = [s.name, s.city.name, s.country.name, s.channel, s.handle || '', s.country.geo || '',
+    const hay = s => s._hay || (s._hay = [s.name, s.area || '', s.city.name, s.country.name, s.channel, s.handle || '', s.country.geo || '',
       s.city.id.replace(/-/g, ' '), s.country.id.replace(/-/g, ' ')].join(' ').toLowerCase());
-    const hit = all.filter(s => words.every(w => hay(s).includes(w))).slice(0, 10);
-    box.innerHTML = hit.length ? hit.map(s => `<a href="${link(s)}"><b>${esc(s.name)}</b><span>${s.country.flag} ${esc(s.city.name)}</span></a>`).join('')
+    const hit = [...kAll, ...all].filter(s => words.every(w => hay(s).includes(w))).slice(0, 10);
+    box.innerHTML = hit.length ? hit.map(s => `<a href="${link(s)}"><b>${esc(s.name)}</b><span>${s.country.flag} ${esc(s.area || s.city.name)}</span></a>`).join('')
       : '<p>찾는 곳의 카메라가 아직 없습니다.</p>';
     box.hidden = false;
   }
@@ -462,9 +560,11 @@
 
   // windy.json은 배포 때 tools/windy-sync.mjs가 만든다. 없으면 YouTube 라이브만 보여 줌.
   const windy = fetch('windy.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
-  Promise.all([fetch('feeds.json').then(r => r.json()), windy]).then(([d, w]) => {
+  const korea = fetch('korea.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
+  Promise.all([fetch('feeds.json').then(r => r.json()), windy, korea]).then(([d, w, k]) => {
     if (w) for (const c of w.countries) if (!d.countries.some(x => x.id === c.id)) d.countries.push(Object.assign(c, { snap: true }));
     data = d; index(d);
+    if (k) indexKr(k);
     if (w && w.countries.length) $('windy-credit').hidden = false;
     $('updated').textContent = d.updated;
     route();

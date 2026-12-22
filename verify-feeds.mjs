@@ -7,6 +7,9 @@ import { readFile } from 'node:fs/promises';
 const feeds = JSON.parse(await readFile(new URL('./feeds.json', import.meta.url), 'utf8'));
 const spots = feeds.countries.flatMap(c => c.cities.flatMap(ci =>
   ci.spots.map(s => ({ ...s, where: `${c.name} > ${ci.name}` }))));
+// 국내 스키·바다(korea.json): YouTube 라이브만 점검(공식 웹캠 링크는 리조트 사이트로 연결만 함)
+const korea = JSON.parse(await readFile(new URL('./korea.json', import.meta.url), 'utf8'));
+for (const sec of korea.sections) for (const p of sec.places) if (p.video) spots.push({ ...p, where: `국내 > ${sec.name}` });
 
 const rows = [];
 for (const s of spots) {

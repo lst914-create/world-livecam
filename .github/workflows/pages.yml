@@ -37,7 +37,7 @@ jobs:
       - name: 웹 파일만 모으기
         run: |
           mkdir _site
-          cp index.html about.html 404.html app.js style.css feeds.json favicon.svg world.svg og.png robots.txt .nojekyll manifest.webmanifest icon-192.png icon-512.png icon-512-maskable.png apple-touch-icon.png _site/
+          cp index.html about.html 404.html app.js style.css feeds.json korea.json favicon.svg world.svg og.png robots.txt .nojekyll manifest.webmanifest icon-192.png icon-512.png icon-512-maskable.png apple-touch-icon.png _site/
           if [ -f windy.json ]; then cp windy.json _site/; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

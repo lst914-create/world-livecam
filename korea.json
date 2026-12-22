@@ -1,0 +1,49 @@
+{
+  "note": "국내 레저(스키장·바다) 화면 목록. video가 있으면 공식 채널 YouTube 라이브를 임베드하고, 없으면 운영사 공식 웹캠 페이지로 링크만 건다(남의 플레이어·영상 주소를 가져와 띄우지 않음).",
+  "sections": [
+    {
+      "id": "ski",
+      "name": "스키장",
+      "icon": "⛷️",
+      "desc": "슬로프 상황과 적설·기온을 한눈에. 영상이 공식 YouTube 라이브인 곳은 여기서 바로, 나머지는 리조트 공식 웹캠 페이지에서 봅니다.",
+      "season": [11, 12, 1, 2, 3],
+      "places": [
+        { "id": "alpensia", "name": "알펜시아", "area": "강원 평창", "lat": 37.659, "lon": 128.675,
+          "video": "mNElgJ0XYTU", "channel": "알펜시아리조트", "handle": "@Alpensia77", "kind": "리조트 공식" },
+        { "id": "yongpyong", "name": "모나용평", "area": "강원 평창", "lat": 37.643, "lon": 128.680,
+          "page": "https://www.yongpyong.co.kr/kor/guide/realTimeNews/ypResortWebcam.do", "channel": "모나용평 공식 홈페이지", "kind": "리조트 공식" },
+        { "id": "high1", "name": "하이원", "area": "강원 정선", "lat": 37.208, "lon": 128.825,
+          "page": "https://www.high1.com/ski/slopeView.do?key=748&mode=p", "channel": "하이원리조트 공식 홈페이지", "kind": "리조트 공식", "tip": "슬로프 안내 화면의 ‘웹캠보기’를 누르세요(30초 재생)." },
+        { "id": "oakvalley", "name": "오크밸리", "area": "강원 원주", "lat": 37.403, "lon": 127.812,
+          "page": "https://oakvalley.co.kr/ski/introduction/slope", "channel": "오크밸리 공식 홈페이지", "kind": "리조트 공식", "tip": "‘실시간 웹캠/날씨’ 메뉴에서 볼 수 있습니다." },
+        { "id": "konjiam", "name": "곤지암", "area": "경기 광주", "lat": 37.336, "lon": 127.292,
+          "page": "https://www.konjiamresort.co.kr/ski/liveCam.dev", "channel": "곤지암리조트 공식 홈페이지", "kind": "리조트 공식" },
+        { "id": "jisan", "name": "지산", "area": "경기 이천", "lat": 37.217, "lon": 127.343,
+          "page": "https://jisanresort.co.kr/w/ski/slopes/webcam.asp", "channel": "지산리조트 공식 홈페이지", "kind": "리조트 공식" }
+      ]
+    },
+    {
+      "id": "sea",
+      "name": "바다·해수욕장",
+      "icon": "🌊",
+      "desc": "해변 분위기와 파도 높이·수온을 함께. 지자체, 정부기관, 해변 앞 호텔, KT가 직접 운영하는 공식 라이브입니다.",
+      "season": [6, 7, 8, 9],
+      "places": [
+        { "id": "goseong", "name": "고성 해변", "area": "강원 고성 · 아야진·거진·천진", "lat": 38.268, "lon": 128.560,
+          "video": "VSiH88nJHGk", "channel": "강원고성군", "handle": "@강원고성군", "kind": "지자체" },
+        { "id": "gangmun", "name": "강릉 강문해변", "area": "강원 강릉", "lat": 37.795, "lon": 128.918,
+          "video": "YdIEGiAV9hU", "channel": "GiGAeyes Live TV (KT)", "handle": "@GiGAeyesLiveTV", "kind": "캠 운영사" },
+        { "id": "homigot", "name": "포항 호미곶", "area": "경북 포항", "lat": 36.077, "lon": 129.567,
+          "video": "r06QHbh05qM", "channel": "GiGAeyes Live TV (KT)", "handle": "@GiGAeyesLiveTV", "kind": "캠 운영사" },
+        { "id": "ganjeolgot", "name": "울산 간절곶", "area": "울산 울주", "lat": 35.359, "lon": 129.360,
+          "video": "HX8EacYLYCg", "channel": "울산지방해양수산청", "handle": "@울산지방해양수산청", "kind": "정부기관" },
+        { "id": "songjeong", "name": "부산 송정해수욕장", "area": "부산 해운대구", "lat": 35.178, "lon": 129.200,
+          "video": "NBZdNZYF1gI", "channel": "올라호텔 (송정 해수욕장)", "handle": "@ollahotel1585", "kind": "시설 공식" },
+        { "id": "gwangalli", "name": "부산 광안리·광안대교", "area": "부산 수영구", "lat": 35.153, "lon": 129.118,
+          "video": "UYUDqPD8uCM", "channel": "GiGAeyes Live TV (KT)", "handle": "@GiGAeyesLiveTV", "kind": "캠 운영사" },
+        { "id": "ulleung", "name": "울릉도 바닷속", "area": "경북 울릉 · 해중전망대", "lat": 37.480, "lon": 130.905,
+          "video": "1mqrmHaRR3Q", "channel": "KIOST 울릉도독도해양연구기지", "handle": "@kiost_ud_oceanresearchstation", "kind": "연구기관" }
+      ]
+    }
+  ]
+}

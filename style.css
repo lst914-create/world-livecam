@@ -221,3 +221,30 @@ h1,h2,h3{letter-spacing:-.025em;margin:0}
 .ctrl #fav[aria-pressed=true]{border-color:var(--sun);color:var(--sun)}
 .livewarn{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:rgba(255,196,107,.1);border:1px solid rgba(255,196,107,.35);color:var(--sun);font-size:14px}
 @media(max-width:600px){.ctrl span{margin-left:0;width:100%}}
+
+/* 국내 스키·바다 */
+.topnav{display:flex;gap:4px;margin-right:auto;margin-left:18px}
+.topnav a{padding:6px 12px;border-radius:999px;color:var(--mute);font-size:14px;white-space:nowrap}
+.topnav a:hover{color:var(--ink);background:var(--panel2)}
+.kr-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.kr-card{display:block;border-radius:16px;padding:22px 22px 20px;border:1px solid var(--line);background:linear-gradient(135deg,#1d2733,#15171c 70%)}
+.kr-card.sea{background:linear-gradient(135deg,#123040,#15171c 70%)}
+.kr-card:hover{border-color:var(--mute)}
+.kr-card em{font-style:normal;font-size:30px;display:block}
+.kr-card b{display:block;font-size:22px;margin:6px 0 4px}
+.kr-card span{color:var(--mute);font-size:14px}
+.k-sum{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin:6px 0 16px}
+.k-sum .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:1px}
+.k-sum .dot.ext{background:#4fa3d9}
+.live.ext{background:#2b6f9e}
+.ext-ph{background:linear-gradient(135deg,#1f3346,#101318)}
+.ext-ph em{font-style:normal;font-size:34px;display:block;margin-bottom:4px}
+.cam .meta .tip{display:block;margin-top:4px;font-size:12px;color:var(--mute)}
+.p-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px}
+.kx{display:flex;flex-wrap:wrap;gap:6px}
+.kx span{display:inline-flex;align-items:baseline;gap:5px;background:var(--panel2);border-radius:8px;padding:4px 9px;font-size:13px}
+.kx i{font-style:normal;color:var(--mute);font-size:12px}
+.kx small{color:var(--sun);font-size:12px}
+.kx.big{margin:4px 0 14px}
+.kx.big span{padding:8px 12px;font-size:16px}
+@media (max-width:720px){.topnav{margin-left:8px}.topnav a:first-child{display:none}.topnav a{padding:6px 8px;font-size:13px}}
