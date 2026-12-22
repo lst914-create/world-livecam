@@ -57,12 +57,13 @@
     const snaps = all.filter(s => s.type === 'windy').length;
     return `<section class="wrap hero"><div class="hero-grid">
       <div class="h-text">
-        <h1>지금 <em>거기</em>,<br>어때?</h1>
+        <h1>지금 <em>거기</em>, 어때?</h1>
         <p class="lead">지도에서 나라를 누르면 그곳 관광지의 공식 라이브 카메라를 바로 볼 수 있습니다. 날씨, 붐비는 정도, 낮과 밤까지 지금 모습 그대로입니다.</p>
       </div>
       <div class="mapbox">
         <div class="map" id="map" aria-label="세계지도"><p class="map-wait">지도를 불러오는 중…</p></div>
         <div class="maptip" id="maptip" hidden></div>
+        <div class="zoom" role="group" aria-label="지도 확대"><button type="button" data-zoom="in" aria-label="확대">+</button><button type="button" data-zoom="out" aria-label="축소">−</button><button type="button" data-zoom="reset" aria-label="처음 크기로" title="처음 크기로">⟲</button></div>
         <p class="map-cap"><span><i class="dot"></i>라이브 카메라${snaps ? ' &nbsp;<i class="dot snap"></i>타임랩스만 있는 곳' : ''}</span><span><b>${data.countries.length}</b>개 나라·지역 · <b>${cities}</b>개 도시 · 라이브 <b>${all.length - snaps}</b>대${snaps ? ` · 타임랩스 <b>${snaps}</b>대` : ''}</span></p>
       </div>
       <div class="mosaic">${feat.slice(0, 6).map(s => `<a href="${link(s)}">${tile(s)}</a>`).join('')}</div>
@@ -79,9 +80,78 @@
     const box = $('map');
     if (!box) return;
     (mapSvg ? Promise.resolve(mapSvg) : fetch('world.svg').then(r => r.text()).then(t => (mapSvg = t)))
-      .then(t => { if ($('map')) $('map').innerHTML = t; })
+      .then(t => { if ($('map')) { $('map').innerHTML = t; zoomable($('map')); } })
       .catch(() => { box.innerHTML = '<p class="map-wait">지도를 불러오지 못했습니다.</p>'; });
   }
+  // 지도 확대·이동: 휠, 두 손가락, 끌기, +/− 버튼. SVG viewBox만 바꾼다.
+  const W = 1000, H = 520, KMAX = 12;
+  let zoomTo = null, dragged = false;
+  function zoomable(box) {
+    const svg = box.querySelector('svg');
+    if (!svg) return;
+    let v = { x: 0, y: 0, k: 1 };
+    const pts = new Map();
+    let last = null;
+    const apply = () => {
+      const w = W / v.k, h = H / v.k;
+      v.x = Math.min(Math.max(v.x, 0), W - w);
+      v.y = Math.min(Math.max(v.y, 0), H - h);
+      svg.setAttribute('viewBox', `${v.x} ${v.y} ${w} ${h}`);
+      svg.style.setProperty('--k', v.k);
+      box.closest('.mapbox').classList.toggle('zoomed', v.k > 1.01);
+    };
+    // 화면 좌표(px)를 지도 좌표로
+    const toMap = (cx, cy) => {
+      const r = svg.getBoundingClientRect();
+      return [v.x + (cx - r.left) / r.width * (W / v.k), v.y + (cy - r.top) / r.height * (H / v.k)];
+    };
+    const zoomAt = (k, cx, cy) => {
+      k = Math.min(Math.max(k, 1), KMAX);
+      const r = svg.getBoundingClientRect();
+      const [mx, my] = toMap(cx, cy);
+      v = { k, x: mx - (cx - r.left) / r.width * (W / k), y: my - (cy - r.top) / r.height * (H / k) };
+      apply();
+    };
+    zoomTo = how => {
+      const r = svg.getBoundingClientRect();
+      if (how === 'reset') { v = { x: 0, y: 0, k: 1 }; apply(); }
+      else zoomAt(v.k * (how === 'in' ? 1.6 : 1 / 1.6), r.left + r.width / 2, r.top + r.height / 2);
+    };
+    svg.addEventListener('wheel', e => {
+      if (v.k === 1 && e.deltaY > 0) return; // 축소할 게 없으면 페이지 스크롤
+      e.preventDefault();
+      zoomAt(v.k * Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY);
+    }, { passive: false });
+    svg.addEventListener('pointerdown', e => {
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+      dragged = false; last = null;
+    });
+    svg.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return;
+      const prev = pts.get(e.pointerId);
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pts.size === 2) { // 두 손가락 확대
+        const [a, b] = [...pts.values()];
+        const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (last) zoomAt(v.k * d / last, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+        last = d; dragged = true; return;
+      }
+      if (v.k === 1) return; // 확대 전에는 끌기 없음 (모바일 스크롤 유지)
+      const dx = e.clientX - prev[0], dy = e.clientY - prev[1];
+      if (!dragged && Math.hypot(dx, dy) < 3) { pts.set(e.pointerId, prev); return; }
+      dragged = true;
+      svg.setPointerCapture(e.pointerId);
+      const r = svg.getBoundingClientRect();
+      v.x -= dx / r.width * (W / v.k); v.y -= dy / r.height * (H / v.k);
+      apply();
+    });
+    const up = e => { pts.delete(e.pointerId); if (pts.size < 2) last = null; };
+    svg.addEventListener('pointerup', up);
+    svg.addEventListener('pointercancel', up);
+    svg.addEventListener('dblclick', e => { e.preventDefault(); zoomAt(v.k * 2, e.clientX, e.clientY); });
+    apply();
+  }
+
   function mapHover(e) {
     const tip = $('maptip'), box = e.currentTarget.closest('.mapbox');
     const el = e.target.closest('[data-label]');
@@ -251,7 +321,10 @@
 
   /* ---------- 이벤트 ---------- */
   document.addEventListener('click', e => {
+    const z = e.target.closest('[data-zoom]');
+    if (z && zoomTo) zoomTo(z.dataset.zoom);
     const mp = e.target.closest('#map [data-c]');
+    if (mp && dragged) { dragged = false; return; } // 끌어서 옮긴 뒤에는 나라로 이동하지 않음
     if (mp) location.hash = mp.dataset.city ? `#${mp.dataset.c}/${mp.dataset.city}` : `#${mp.dataset.c}`;
     if (e.target.closest('#sound') && player && player.isMuted) {
       if (player.isMuted()) { player.unMute(); player.setVolume(80); player.playVideo(); } else player.mute();

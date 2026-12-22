@@ -42,7 +42,7 @@ h1,h2,h3{letter-spacing:-.025em;margin:0}
 .hero{padding-top:44px;padding-bottom:12px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"text mosaic" "map map";gap:28px 36px;align-items:center}
 .h-text{grid-area:text}.mosaic{grid-area:mosaic}.mapbox{grid-area:map}
-.hero h1{font-size:clamp(36px,5.6vw,60px);line-height:1.05;font-weight:800}
+.hero h1{font-size:clamp(32px,5.2vw,56px);line-height:1.1;font-weight:800;white-space:nowrap}
 .hero h1 em{font-style:normal;color:var(--acc)}
 .hero .lead{font-size:18px;color:#c9c8c4;margin:18px 0 26px;max-width:30em}
 .stats{display:flex;gap:28px;flex-wrap:wrap}
@@ -156,19 +156,26 @@ h1,h2,h3{letter-spacing:-.025em;margin:0}
 
 /* 세계지도 */
 .mapbox{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 14px 10px}
-.map{aspect-ratio:1000/520}
+.map{aspect-ratio:1000/520;overflow:hidden;border-radius:10px;touch-action:pan-y}
+.mapbox.zoomed .map{touch-action:none;cursor:grab}
+.mapbox.zoomed .map:active{cursor:grabbing}
+.land path,.dots circle{vector-effect:non-scaling-stroke}
+.zoom{position:absolute;top:22px;right:22px;display:flex;flex-direction:column;gap:4px}
+.zoom button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:rgba(12,13,16,.85);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+.zoom button:hover{border-color:var(--ink)}
+.mapbox:not(.zoomed) [data-zoom=reset]{display:none}
 .map svg{width:100%;height:100%;display:block}
 .map-wait{display:grid;place-items:center;height:100%;margin:0;color:var(--mute)}
 .land path{fill:#272b33;stroke:var(--panel);stroke-width:.6}
 .land path.has{fill:#7a2c26;cursor:pointer;transition:fill .15s}
 .land path.has:hover,.land path.has.on{fill:var(--acc)}
-.dots circle{fill:#fff;stroke:var(--acc);stroke-width:2;cursor:pointer;transition:r .15s}
-.dots circle:hover{r:7}
+.dots circle{fill:#fff;stroke:var(--acc);stroke-width:2;cursor:pointer;transition:r .15s;r:calc(var(--r,4px) / var(--k,1))}
+.dots circle:hover{r:calc(7px / var(--k,1))}
 .maptip{position:absolute;transform:translate(-50%,-100%);background:#000;color:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.5)}
 .map-cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin:8px 4px 0;color:var(--mute);font-size:13px}
 .map-cap b{color:var(--ink)}
 .map-cap .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--acc);margin-right:6px;vertical-align:-1px}
-@media(max-width:600px){.mapbox{padding:8px 6px 8px;border-radius:14px}.dots circle{r:5}}
+@media(max-width:600px){.mapbox{padding:8px 6px 8px;border-radius:14px}.dots{--r:5px}.zoom{top:14px;right:12px}.zoom button{width:30px;height:30px;font-size:16px}}
 
 /* Windy 타임랩스 (이미지를 쓰지 않는 자리표시) */
 .live.snap{background:#3a6ea5}
