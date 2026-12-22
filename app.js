@@ -1,0 +1,199 @@
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const REGIONS = ['전체', '아시아', '유럽', '북미', '중남미', '아프리카', '오세아니아'];
+  // 메인 화면에 먼저 보여줄 대표 카메라(영상 ID)
+  const FEATURED = ['dfVK7ld38Ys', 'ZxCeWQ3Lcig', 'nviU2HYj-Jc', 'J3xHBUgWRqc', '5uZa3-RMFos', 'IcTMxC_k57A', '6OgYfTMOmhY'];
+
+  let data, all = [], region = '전체', player = null, ytResolve;
+  const apiReady = new Promise(r => (ytResolve = r));
+  window.onYouTubeIframeAPIReady = () => ytResolve();
+
+  /* ---------- 데이터 ---------- */
+  function index(d) {
+    for (const c of d.countries) for (const ci of c.cities) {
+      ci.tz = ci.tz || c.tz;
+      ci.spots.forEach((s, i) => all.push(Object.assign(s, { country: c, city: ci, i })));
+    }
+  }
+  const link = s => `#${s.country.id}/${s.city.id}/${s.i}`;
+  // YouTube가 제공하는 라이브 썸네일(현재 화면이 몇 분 간격으로 갱신됨). 저장하지 않고 그대로 표시만 함.
+  const bucket = () => Math.floor(Date.now() / 300000);
+  const thumb = s => `https://i.ytimg.com/vi/${encodeURIComponent(s.video)}/hqdefault_live.jpg?b=${bucket()}`;
+  const img = s => `<img src="${esc(thumb(s))}" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(s.video)}/hqdefault.jpg'">`;
+
+  /* ---------- 현지 시각 ---------- */
+  const fmt = {};
+  function local(tz) {
+    fmt[tz] = fmt[tz] || new Intl.DateTimeFormat('ko-KR', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false });
+    const t = fmt[tz].format(new Date());
+    const h = +t.slice(0, 2);
+    return { t, day: h >= 6 && h < 18 };
+  }
+  const clock = tz => { const l = local(tz); return `<span class="clock ${l.day ? 'day' : ''}" data-tz="${esc(tz)}">현지 ${l.t} · ${l.day ? '낮' : '밤'}</span>`; };
+  setInterval(() => document.querySelectorAll('[data-tz]').forEach(e => {
+    const l = local(e.dataset.tz);
+    e.classList.toggle('day', l.day);
+    e.textContent = e.dataset.big ? l.t : `현지 ${l.t} · ${l.day ? '낮' : '밤'}`;
+  }), 20000);
+
+  /* ---------- 공통 조각 ---------- */
+  const tile = (s, sub = true) => `<span class="tile">${img(s)}<span class="live">LIVE</span>
+    ${clock(s.city.tz)}<span class="ov"><b>${esc(s.name)}${sub ? `<small>${s.country.flag} ${esc(s.city.name)}, ${esc(s.country.name)}</small>` : ''}</b></span></span>`;
+  const camCard = s => `<a class="cam" href="${link(s)}">${tile(s, false)}
+    <div class="meta"><b>${esc(s.name)}</b><span>${esc(s.channel)}<em class="kind">${esc(s.kind)}</em></span></div></a>`;
+  const crumb = parts => `<nav class="crumb" aria-label="위치"><a href="#">홈</a>${parts.map(([t, h]) => `<i>/</i>${h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`}`).join('')}</nav>`;
+
+  /* ---------- 화면: 홈 ---------- */
+  function home() {
+    const feat = FEATURED.map(v => all.find(s => s.video === v)).filter(Boolean);
+    const cities = data.countries.reduce((n, c) => n + c.cities.length, 0);
+    return `<section class="wrap hero"><div class="hero-grid">
+      <div>
+        <h1>지금, 세계의<br><em>그곳</em>은 어떤 모습일까</h1>
+        <p class="lead">나라와 도시를 고르면 그곳 관광지의 공식 라이브 카메라를 바로 볼 수 있습니다. 날씨, 붐비는 정도, 낮과 밤까지 지금 모습 그대로입니다.</p>
+        <div class="stats">
+          <div><b>${data.countries.length}</b><span>나라·지역</span></div>
+          <div><b>${cities}</b><span>도시</span></div>
+          <div><b>${all.length}</b><span>라이브 카메라</span></div>
+        </div>
+      </div>
+      <div class="mosaic">${feat.slice(0, 6).map(s => `<a href="${link(s)}">${tile(s)}</a>`).join('')}</div>
+    </div></section>
+    <section class="wrap sec" id="explore">
+      <div class="sec-h"><div><h2>나라별로 둘러보기</h2><p>대륙을 고르고 나라를 누르면 도시별 카메라가 나옵니다.</p></div></div>
+      <div class="tabs" role="group" aria-label="대륙">${REGIONS.map(r => `<button data-region="${r}" aria-pressed="${r === region}">${r}</button>`).join('')}</div>
+      <div class="countries" id="countries" style="margin-top:18px">${countryCards()}</div>
+    </section>`;
+  }
+  function countryCards() {
+    return data.countries.filter(c => region === '전체' || c.region === region).map(c => {
+      const n = c.cities.reduce((a, ci) => a + ci.spots.length, 0);
+      const first = c.cities[0].spots[0];
+      return `<a class="country" href="#${c.id}">${tile(first, false)}
+        <div class="body"><h3><span class="flag">${c.flag}</span>${esc(c.name)}</h3>
+        <div class="row"><span>도시 ${c.cities.length} · 카메라 ${n}</span>${clock(c.tz)}</div>
+        <div class="cities">${c.cities.map(ci => esc(ci.name)).join(' · ')}</div></div></a>`;
+    }).join('');
+  }
+
+  /* ---------- 화면: 나라 / 도시 ---------- */
+  function countryView(c, only) {
+    const cities = only ? [only] : c.cities;
+    const n = c.cities.reduce((a, ci) => a + ci.spots.length, 0);
+    return `<section class="wrap">
+      ${crumb(only ? [[c.name, '#' + c.id], [only.name]] : [[c.name]])}
+      <div class="c-head"><div><h1><span>${c.flag}</span>${esc(only ? only.name : c.name)}</h1>
+        <p>${only ? `${esc(c.name)} · 카메라 ${only.spots.length}대` : `${c.region} · 도시 ${c.cities.length}곳 · 카메라 ${n}대`}</p></div>
+        ${clock((only || c).tz)}</div>
+      <nav class="chips" aria-label="도시"><a href="#${c.id}" aria-current="${!only}">전체</a>${c.cities.map(ci =>
+        `<a href="#${c.id}/${ci.id}" aria-current="${ci === only}">${esc(ci.name)} <small>${ci.spots.length}</small></a>`).join('')}</nav>
+      ${cities.map(ci => `<div class="city">
+        ${only ? '' : `<div class="city-h"><h2><a href="#${c.id}/${ci.id}">${esc(ci.name)}</a></h2>${clock(ci.tz)}</div>`}
+        <div class="cams">${ci.spots.map(camCard).join('')}</div></div>`).join('')}
+    </section>`;
+  }
+
+  /* ---------- 화면: 재생 ---------- */
+  function watchView(s) {
+    const ch = `https://www.youtube.com/${s.handle.startsWith('@') ? '@' + encodeURIComponent(s.handle.slice(1)) : encodeURIComponent(s.handle)}`;
+    const l = local(s.city.tz);
+    const others = s.city.spots;
+    const near = s.country.cities.filter(ci => ci !== s.city);
+    return `<section class="wrap">
+      ${crumb([[s.country.name, '#' + s.country.id], [s.city.name, `#${s.country.id}/${s.city.id}`], [s.name]])}
+      <div class="watch"><div>
+        <div class="stage" id="stage"><div id="player"></div></div>
+        <div class="w-title"><div><h1>${esc(s.name)}</h1><p>${s.country.flag} ${esc(s.city.name)}, ${esc(s.country.name)}</p></div>
+          <div class="w-time"><b data-tz="${esc(s.city.tz)}" data-big="1">${l.t}</b><span>현지 시각</span></div></div>
+        <div class="source"><div>영상 제공<strong>${esc(s.channel)}<em class="kind">${esc(s.kind)}</em></strong></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="${esc(ch)}" target="_blank" rel="noopener">채널 방문</a>
+          <a class="btn" href="https://www.youtube.com/watch?v=${esc(s.video)}" target="_blank" rel="noopener">YouTube에서 보기</a></div></div>
+        <p class="note">라이브 영상은 보통 수 초에서 1분 정도 늦게 보입니다. 영상은 ${esc(s.channel)}의 YouTube 공식 플레이어로 재생되며, 이 사이트는 영상을 저장하거나 다시 송출하지 않습니다.</p>
+      </div>
+      <aside class="side">
+        <h3>${esc(s.city.name)}의 카메라 ${others.length}대</h3>
+        <div class="side-list">${others.map(o => `<a class="mini" href="${link(o)}" aria-current="${o === s}"><span class="tile">${img(o)}</span>
+          <span><b>${esc(o.name)}</b><span>${esc(o.channel)}</span></span></a>`).join('')}</div>
+        ${near.length ? `<h3 style="margin-top:28px">${esc(s.country.name)}의 다른 도시</h3>
+          <nav class="chips">${near.map(ci => `<a href="#${s.country.id}/${ci.id}">${esc(ci.name)} <small>${ci.spots.length}</small></a>`).join('')}</nav>` : ''}
+      </aside></div>
+    </section>`;
+  }
+
+  function mountPlayer(s) {
+    apiReady.then(() => {
+      if (!$('player')) return;
+      try { player && player.destroy(); } catch {}
+      player = new YT.Player('player', {
+        host: 'https://www.youtube-nocookie.com', // 개인정보 보호 강화 모드: 재생 전에는 YouTube 쿠키를 저장하지 않음
+        videoId: s.video,
+        playerVars: { playsinline: 1, rel: 0, origin: location.origin },
+        events: { onError: () => fail(s) }
+      });
+    });
+  }
+  // 방송 종료·삭제·임베드 차단(오류 100/101/150) 시 원 채널 링크로 대체
+  function fail(s) {
+    try { player.destroy(); } catch {}
+    player = null;
+    const st = $('stage');
+    if (st) st.innerHTML = `<div class="fallback"><div><b>지금은 이 카메라를 재생할 수 없습니다</b><br>
+      <span style="color:var(--mute)">방송이 잠시 끊겼거나 채널이 설정을 바꿨을 수 있습니다.</span><br>
+      <a href="https://www.youtube.com/watch?v=${esc(s.video)}" target="_blank" rel="noopener">YouTube에서 확인하기</a></div></div>`;
+  }
+
+  /* ---------- 라우팅: #나라 / #나라/도시 / #나라/도시/번호 ---------- */
+  function route() {
+    const [cid, ciid, n] = decodeURIComponent(location.hash.slice(1)).split('/');
+    const c = data.countries.find(x => x.id === cid);
+    const ci = c && c.cities.find(x => x.id === ciid);
+    const s = ci && ci.spots[+n];
+    try { player && player.destroy(); } catch {}
+    player = null;
+    let html, title = '지금 그곳 — 세계 관광지 라이브 카메라';
+    if (s) { html = watchView(s); title = `${s.name} 라이브 — 지금 그곳`; }
+    else if (ci) { html = countryView(c, ci); title = `${ci.name} 라이브 카메라 — 지금 그곳`; }
+    else if (c) { html = countryView(c); title = `${c.name} 라이브 카메라 — 지금 그곳`; }
+    else html = home();
+    $('view').innerHTML = html;
+    document.title = title;
+    if (s) mountPlayer(s);
+    scrollTo(0, 0);
+  }
+
+  /* ---------- 검색 ---------- */
+  function search(q) {
+    const box = $('results');
+    q = q.trim().toLowerCase();
+    if (!q) { box.hidden = true; return; }
+    const hit = all.filter(s => [s.name, s.city.name, s.country.name, s.channel].some(t => t.toLowerCase().includes(q))).slice(0, 10);
+    box.innerHTML = hit.length ? hit.map(s => `<a href="${link(s)}"><b>${esc(s.name)}</b><span>${s.country.flag} ${esc(s.city.name)}</span></a>`).join('')
+      : '<p>찾는 곳의 카메라가 아직 없습니다.</p>';
+    box.hidden = false;
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.addEventListener('click', e => {
+    const r = e.target.closest('[data-region]');
+    if (r) {
+      region = r.dataset.region;
+      document.querySelectorAll('[data-region]').forEach(b => b.setAttribute('aria-pressed', b === r));
+      $('countries').innerHTML = countryCards();
+    }
+    if (!e.target.closest('.search')) $('results').hidden = true;
+    if (e.target.closest('.results a')) { $('results').hidden = true; $('q').value = ''; }
+  });
+  $('q').addEventListener('input', e => search(e.target.value));
+  $('q').addEventListener('keydown', e => {
+    if (e.key === 'Escape') { $('results').hidden = true; e.target.blur(); }
+    if (e.key === 'Enter') { const a = $('results').querySelector('a'); if (a) { location.hash = a.getAttribute('href'); $('results').hidden = true; e.target.value = ''; } }
+  });
+  addEventListener('hashchange', route);
+
+  fetch('feeds.json').then(r => r.json()).then(d => {
+    data = d; index(d);
+    $('updated').textContent = d.updated;
+    route();
+  }).catch(() => { $('view').innerHTML = '<p class="wrap empty">카메라 목록을 불러오지 못했습니다.</p>'; });
+}

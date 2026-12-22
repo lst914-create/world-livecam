@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지금 그곳 — 세계 관광지 라이브 카메라</title>
+<meta name="description" content="전 세계 주요 관광지의 공식 라이브 카메라를 나라와 도시별로 모아 보여줍니다.">
+<meta name="theme-color" content="#0c0d10">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://lst914-create.github.io/world-livecam/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="지금 그곳">
+<meta property="og:title" content="지금 그곳 — 세계 관광지 라이브 카메라">
+<meta property="og:description" content="나라와 도시를 고르면 그곳 관광지의 공식 라이브 카메라를 바로 볼 수 있습니다.">
+<meta property="og:url" content="https://lst914-create.github.io/world-livecam/">
+<meta property="og:image" content="https://lst914-create.github.io/world-livecam/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#">지금<b>그곳</b></a>
+    <div class="search">
+      <input id="q" type="search" placeholder="나라, 도시, 관광지 검색" autocomplete="off" aria-label="검색">
+      <div class="results" id="results" hidden></div>
+    </div>
+  </div>
+</header>
+
+<main id="view" class="view" aria-live="polite"></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="#">지금<b>그곳</b></a>
+        <p>세계 관광지의 지금 모습을 공식 라이브 카메라로 보여줍니다.<br>영상은 각 채널의 YouTube 플레이어로 재생됩니다.</p>
+      </div>
+      <div>
+        <h4>운영 원칙</h4>
+        <ul>
+          <li>방송사, 언론사, 관광청, 지자체, 시설 공식 채널, 카메라를 직접 운영하는 업체의 영상만 씁니다.</li>
+          <li>임베드가 허용된 영상만 YouTube 공식 플레이어로 재생합니다.</li>
+          <li>영상을 저장, 캡처, 재송출하지 않고 플레이어를 가리거나 바꾸지 않습니다.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small"><a href="about.html" style="text-decoration:underline">서비스 소개 · 저작권 및 개인정보 안내</a></p>
+    <p class="small">카메라 목록 기준일 <span id="updated"></span> · 라이브 영상은 보통 수 초에서 1분 정도 늦게 보입니다.</p>
+  </div>
+</footer>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="app.js"></script>
+</body>
+</html>

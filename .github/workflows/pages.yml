@@ -1,0 +1,36 @@
+# main 브랜치에 올리면 GitHub Pages로 사이트를 배포한다.
+name: Deploy site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # 배포 전에 피드 점검: 임베드가 막혔거나 채널이 바뀐 영상이 있으면 배포를 멈춘다.
+      - run: node verify-feeds.mjs
+      - name: 웹 파일만 모으기
+        run: |
+          mkdir _site
+          cp index.html about.html 404.html app.js style.css feeds.json favicon.svg og.png robots.txt .nojekyll _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

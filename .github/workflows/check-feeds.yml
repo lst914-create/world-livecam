@@ -1,0 +1,20 @@
+# 매일 피드를 점검한다. 실패하면 GitHub가 저장소 소유자에게 알림 메일을 보낸다.
+# 저장소 Secrets에 YT_API_KEY를 넣으면 "지금 라이브 중인지"까지 확인한다.
+name: Check feeds
+on:
+  schedule:
+    - cron: '0 21 * * *'   # 매일 한국 시간 오전 6시
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node verify-feeds.mjs
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
