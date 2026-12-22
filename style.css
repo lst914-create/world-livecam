@@ -144,3 +144,11 @@ h1,h2,h3{letter-spacing:-.025em;margin:0}
 .doc li{margin:6px 0}
 .doc a{text-decoration:underline;text-underline-offset:3px}
 .doc p{color:#d9d7d2}
+
+/* 플레이어 아래 조작 버튼 (플레이어 위에 겹치지 않게 바깥에 둠) */
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.ctrl button{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:14px;font-weight:600}
+.ctrl button:hover{border-color:var(--ink)}
+.ctrl #sound[aria-pressed=false]{background:var(--acc);border-color:var(--acc);color:#fff}
+.ctrl span{color:var(--mute);font-size:13px;margin-left:auto}
+.stage:fullscreen{border-radius:0}

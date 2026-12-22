@@ -104,6 +104,8 @@
       ${crumb([[s.country.name, '#' + s.country.id], [s.city.name, `#${s.country.id}/${s.city.id}`], [s.name]])}
       <div class="watch"><div>
         <div class="stage" id="stage"><div id="player"></div></div>
+        <div class="ctrl"><button type="button" id="sound" aria-pressed="false">소리 켜기</button>
+          <button type="button" id="fs">전체 화면</button><span>YouTube 라이브 영상 · 음소거로 자동 재생됩니다</span></div>
         <div class="w-title"><div><h1>${esc(s.name)}</h1><p>${s.country.flag} ${esc(s.city.name)}, ${esc(s.country.name)}</p></div>
           <div class="w-time"><b data-tz="${esc(s.city.tz)}" data-big="1">${l.t}</b><span>현지 시각</span></div></div>
         <div class="source"><div>영상 제공<strong>${esc(s.channel)}<em class="kind">${esc(s.kind)}</em></strong></div>
@@ -128,10 +130,22 @@
       player = new YT.Player('player', {
         host: 'https://www.youtube-nocookie.com', // 개인정보 보호 강화 모드: 재생 전에는 YouTube 쿠키를 저장하지 않음
         videoId: s.video,
-        playerVars: { playsinline: 1, rel: 0, origin: location.origin },
-        events: { onError: () => fail(s) }
+        // 공식 지원 파라미터만 사용: 음소거 자동재생, 하단 컨트롤 바 숨김(controls=0).
+        // 제목·로고 등 YouTube 표시를 덮거나 잘라내는 것은 개발자 정책 위반이라 하지 않는다.
+        playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, origin: location.origin },
+        events: {
+          onReady: e => { e.target.mute(); e.target.playVideo(); soundLabel(); },
+          onError: () => fail(s)
+        }
       });
     });
+  }
+  function soundLabel() {
+    const b = $('sound');
+    if (!b || !player || !player.isMuted) return;
+    const muted = player.isMuted();
+    b.textContent = muted ? '소리 켜기' : '소리 끄기';
+    b.setAttribute('aria-pressed', String(!muted));
   }
   // 방송 종료·삭제·임베드 차단(오류 100/101/150) 시 원 채널 링크로 대체
   function fail(s) {
@@ -175,6 +189,15 @@
 
   /* ---------- 이벤트 ---------- */
   document.addEventListener('click', e => {
+    if (e.target.closest('#sound') && player && player.isMuted) {
+      if (player.isMuted()) { player.unMute(); player.setVolume(80); player.playVideo(); } else player.mute();
+      setTimeout(soundLabel, 50);
+    }
+    if (e.target.closest('#fs')) {
+      const st = $('stage');
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (st && st.requestFullscreen) st.requestFullscreen().catch(() => {});
+    }
     const r = e.target.closest('[data-region]');
     if (r) {
       region = r.dataset.region;
