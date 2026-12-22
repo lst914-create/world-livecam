@@ -22,6 +22,7 @@ python -m http.server 5180 --directory C:\Users\PC\Desktop\world-livecam
 | `verify-feeds.mjs` | 피드 점검 스크립트 |
 | `channels.json` | 승인된 공식 채널 목록 |
 | `tools/refresh-feeds.mjs` | 승인 채널의 라이브 자동 수집·교체 |
+| `tools/windy-sync.mjs` | 빈 나라를 Windy 타임랩스로 채우는 목록 생성 |
 | `tools/build-map.mjs` → `world.svg` | 메인 화면 세계지도. feeds.json의 나라(`geo`)와 도시 좌표(`lat`, `lon`)로 만든다 |
 
 ## 세계지도 다시 만들기
@@ -56,6 +57,24 @@ node tools/refresh-feeds.mjs --write  # feeds.json에 반영
 - 목록에 없는 새 라이브는 `candidates.json`에만 모은다. 관광지인지, 어느 도시인지 사람이 확인하고 넣는다.
 - YouTube Data API만 쓴다(채널당 하루 약 101 unit, 무료 할당량 10,000 unit으로 약 90개 채널).
 - 저장소 Secrets에 `YT_API_KEY`가 있으면 매일 점검 전에 자동으로 교체하고 커밋한다.
+
+## 빈 나라 채우기: Windy 타임랩스
+
+```powershell
+$env:WINDY_API_KEY="..."
+node tools/windy-sync.mjs   # windy.json 생성 (커밋하지 않음)
+npm run map                 # 지도에 타임랩스 나라를 파란색으로 추가
+```
+
+- 공식 YouTube 라이브가 없는 나라(`tools/windy-sync.mjs`의 `TARGETS`: 그리스, 중국, 동남아, 중동, 아프리카, 남미 등)만 채운다.
+- 최근 3시간 안에 갱신된 카메라만, 나라당 8대·도시당 3대까지. 교통·공항·실내 분류는 뺀다.
+- 약관(https://api.windy.com/webcams/terms) 때문에 지키는 것:
+  - **이미지는 쓰지 않는다.** 카드는 그래픽 자리표시, 재생 화면은 API가 준 공식 타임랩스 플레이어(`webcam.player`)만 임베드.
+  - 플레이어 안의 Windy 광고를 가리거나 막지 않는다.
+  - 출처 문구 "Webcams provided by windy.com — add a webcam"을 카메라 목록·재생 화면·하단에 표시.
+  - API 키는 GitHub Secrets(`WINDY_API_KEY`)에만 두고, 결과 파일에는 넣지 않는다.
+- 배포 워크플로가 매일 목록을 새로 만들어 다시 배포한다. 키가 없으면 건너뛰고 YouTube 라이브만 배포한다.
+- 공개 전에 Windy에 서면으로 확인할 것: ① 이미지 게시 제한 조항의 범위 ② 우리 광고가 붙은 사이트에서 무료 플랜 사용 가능 여부 ③ 플레이어 주소의 유효 기간.
 
 ## 피드 선정 원칙 (저작권·약관상 문제없는 범위)
 
@@ -93,6 +112,7 @@ canonical·og 주소와 `404.html`의 경로도 함께 바꾼다).
 1. GitHub에 공개 저장소 `world-livecam`을 만들고 push한다.
 2. 저장소 Settings → Pages → Source를 **GitHub Actions**로 바꾼다.
 3. (선택) Settings → Secrets and variables → Actions에 `YT_API_KEY`를 넣으면 매일 점검에서 라이브 여부까지 확인한다.
+4. (선택) 같은 곳에 `WINDY_API_KEY`를 넣으면 빈 나라를 Windy 타임랩스로 채운다.
 
 `.github/workflows/check-feeds.yml`이 매일 한국 시간 오전 6시에 피드를 점검하고, 문제가 있으면
 GitHub가 저장소 소유자에게 실패 알림을 보낸다.

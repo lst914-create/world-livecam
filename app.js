@@ -13,14 +13,18 @@
   function index(d) {
     for (const c of d.countries) for (const ci of c.cities) {
       ci.tz = ci.tz || c.tz;
-      ci.spots.forEach((s, i) => all.push(Object.assign(s, { country: c, city: ci, i })));
+      ci.spots.forEach((s, i) => {
+        if (s.type === 'windy') Object.assign(s, { channel: 'Windy.com', kind: '타임랩스' });
+        all.push(Object.assign(s, { country: c, city: ci, i }));
+      });
     }
   }
   const link = s => `#${s.country.id}/${s.city.id}/${s.i}`;
   // YouTube가 제공하는 라이브 썸네일(현재 화면이 몇 분 간격으로 갱신됨). 저장하지 않고 그대로 표시만 함.
   const bucket = () => Math.floor(Date.now() / 300000);
   const thumb = s => `https://i.ytimg.com/vi/${encodeURIComponent(s.video)}/hqdefault_live.jpg?b=${bucket()}`;
-  const img = s => `<img src="${esc(thumb(s))}" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(s.video)}/hqdefault.jpg'">`;
+  // Windy 카메라는 이미지를 쓰지 않음(약관상 그래픽 게시 제한): 카드에는 그래픽 자리표시만
+  const img = s => s.type === 'windy' ? `<span class="snap-ph" aria-hidden="true"><b>${esc(s.city.name)}</b>타임랩스</span>` : `<img src="${esc(thumb(s))}" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(s.video)}/hqdefault.jpg'">`;
 
   /* ---------- 현지 시각 ---------- */
   const fmt = {};
@@ -38,7 +42,9 @@
   }), 20000);
 
   /* ---------- 공통 조각 ---------- */
-  const tile = (s, sub = true) => `<span class="tile">${img(s)}<span class="live">LIVE</span>
+  const badge = s => s.type === 'windy' ? '<span class="live snap">타임랩스</span>' : '<span class="live">LIVE</span>';
+  const CREDIT = 'Webcams provided by <a href="https://www.windy.com/" target="_blank" rel="noopener">windy.com</a> &mdash; <a href="https://www.windy.com/webcams/add" target="_blank" rel="noopener">add a webcam</a>';
+  const tile = (s, sub = true) => `<span class="tile">${img(s)}${badge(s)}
     ${clock(s.city.tz)}<span class="ov"><b>${esc(s.name)}${sub ? `<small>${s.country.flag} ${esc(s.city.name)}, ${esc(s.country.name)}</small>` : ''}</b></span></span>`;
   const camCard = s => `<a class="cam" href="${link(s)}">${tile(s, false)}
     <div class="meta"><b>${esc(s.name)}</b><span>${esc(s.channel)}<em class="kind">${esc(s.kind)}</em></span></div></a>`;
@@ -48,6 +54,7 @@
   function home() {
     const feat = FEATURED.map(v => all.find(s => s.video === v)).filter(Boolean);
     const cities = data.countries.reduce((n, c) => n + c.cities.length, 0);
+    const snaps = all.filter(s => s.type === 'windy').length;
     return `<section class="wrap hero"><div class="hero-grid">
       <div class="h-text">
         <h1>지금 <em>거기</em>,<br>어때?</h1>
@@ -56,7 +63,7 @@
       <div class="mapbox">
         <div class="map" id="map" aria-label="세계지도"><p class="map-wait">지도를 불러오는 중…</p></div>
         <div class="maptip" id="maptip" hidden></div>
-        <p class="map-cap"><span><i class="dot"></i>카메라가 있는 도시</span><span><b>${data.countries.length}</b>개 나라·지역 · <b>${cities}</b>개 도시 · <b>${all.length}</b>대 카메라</span></p>
+        <p class="map-cap"><span><i class="dot"></i>라이브 카메라${snaps ? ' &nbsp;<i class="dot snap"></i>타임랩스만 있는 곳' : ''}</span><span><b>${data.countries.length}</b>개 나라·지역 · <b>${cities}</b>개 도시 · 라이브 <b>${all.length - snaps}</b>대${snaps ? ` · 타임랩스 <b>${snaps}</b>대` : ''}</span></p>
       </div>
       <div class="mosaic">${feat.slice(0, 6).map(s => `<a href="${link(s)}">${tile(s)}</a>`).join('')}</div>
     </div></section>
@@ -114,11 +121,13 @@
       ${cities.map(ci => `<div class="city">
         ${only ? '' : `<div class="city-h"><h2><a href="#${c.id}/${ci.id}">${esc(ci.name)}</a></h2>${clock(ci.tz)}</div>`}
         <div class="cams">${ci.spots.map(camCard).join('')}</div></div>`).join('')}
+      ${cities.some(ci => ci.spots.some(x => x.type === 'windy')) ? `<p class="credit">${CREDIT}</p>` : ''}
     </section>`;
   }
 
   /* ---------- 화면: 재생 ---------- */
   function watchView(s) {
+    if (s.type === 'windy') return windyView(s);
     const ch = `https://www.youtube.com/${s.handle.startsWith('@') ? '@' + encodeURIComponent(s.handle.slice(1)) : encodeURIComponent(s.handle)}`;
     const l = local(s.city.tz);
     const others = s.city.spots;
@@ -142,6 +151,30 @@
           <span><b>${esc(o.name)}</b><span>${esc(o.channel)}</span></span></a>`).join('')}</div>
         ${near.length ? `<h3 style="margin-top:28px">${esc(s.country.name)}의 다른 도시</h3>
           <nav class="chips">${near.map(ci => `<a href="#${s.country.id}/${ci.id}">${esc(ci.name)} <small>${ci.spots.length}</small></a>`).join('')}</nav>` : ''}
+      </aside></div>
+    </section>`;
+  }
+
+  // Windy: 공식 타임랩스 플레이어(API가 준 주소 그대로)만 임베드. 광고·표시를 가리지 않음.
+  function windyView(s) {
+    const l = local(s.city.tz);
+    const others = s.city.spots;
+    return `<section class="wrap">
+      ${crumb([[s.country.name, '#' + s.country.id], [s.city.name, `#${s.country.id}/${s.city.id}`], [s.name]])}
+      <div class="watch"><div>
+        <div class="stage"><iframe src="${esc(s.player)}" title="${esc(s.name)} 타임랩스 (Windy)" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="ctrl"><span class="snap-note">실시간 영상이 아닌 타임랩스입니다 · 몇 분~몇 시간 간격으로 찍힌 사진</span></div>
+        <div class="w-title"><div><h1>${esc(s.name)}</h1><p>${s.country.flag} ${esc(s.city.name)}, ${esc(s.country.name)}</p></div>
+          <div class="w-time"><b data-tz="${esc(s.city.tz)}" data-big="1">${l.t}</b><span>현지 시각</span></div></div>
+        <div class="source"><div>영상 제공<strong>Windy.com<em class="kind">웹캠 타임랩스</em></strong></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="${esc(s.page)}" target="_blank" rel="noopener">Windy에서 보기</a></div></div>
+        <p class="credit">${CREDIT}</p>
+        <p class="note">이 나라는 공식 라이브 영상을 아직 찾지 못해 Windy 웹캠의 타임랩스로 보여 줍니다. 사진의 권리는 각 카메라 운영자에게 있으며, 이 사이트는 사진을 저장하거나 다시 배포하지 않습니다.</p>
+      </div>
+      <aside class="side">
+        <h3>${esc(s.city.name)}의 카메라 ${others.length}대</h3>
+        <div class="side-list">${others.map(o => `<a class="mini" href="${link(o)}" aria-current="${o === s}"><span class="tile">${img(o)}</span>
+          <span><b>${esc(o.name)}</b><span>${esc(o.channel)}</span></span></a>`).join('')}</div>
       </aside></div>
     </section>`;
   }
@@ -189,7 +222,7 @@
     try { player && player.destroy(); } catch {}
     player = null;
     let html, title = '거기어때 — 세계 관광지 라이브 카메라';
-    if (s) { html = watchView(s); title = `${s.name} 라이브 — 거기어때`; }
+    if (s) { html = watchView(s); title = `${s.name} ${s.type === 'windy' ? '타임랩스' : '라이브'} — 거기어때`; }
     else if (ci) { html = countryView(c, ci); title = `${ci.name} 라이브 카메라 — 거기어때`; }
     else if (c) { html = countryView(c); title = `${c.name} 라이브 카메라 — 거기어때`; }
     else html = home();
@@ -201,7 +234,7 @@
       m.addEventListener('pointerleave', () => { $('maptip').hidden = true; document.querySelectorAll('#map .on').forEach(p => p.classList.remove('on')); });
     }
     document.title = title;
-    if (s) mountPlayer(s);
+    if (s && s.type !== 'windy') mountPlayer(s);
     scrollTo(0, 0);
   }
 
@@ -245,8 +278,12 @@
   });
   addEventListener('hashchange', route);
 
-  fetch('feeds.json').then(r => r.json()).then(d => {
+  // windy.json은 배포 때 tools/windy-sync.mjs가 만든다. 없으면 YouTube 라이브만 보여 줌.
+  const windy = fetch('windy.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
+  Promise.all([fetch('feeds.json').then(r => r.json()), windy]).then(([d, w]) => {
+    if (w) for (const c of w.countries) if (!d.countries.some(x => x.id === c.id)) d.countries.push(Object.assign(c, { snap: true }));
     data = d; index(d);
+    if (w && w.countries.length) $('windy-credit').hidden = false;
     $('updated').textContent = d.updated;
     route();
   }).catch(() => { $('view').innerHTML = '<p class="wrap empty">카메라 목록을 불러오지 못했습니다.</p>'; });

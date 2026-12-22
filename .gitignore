@@ -4,3 +4,4 @@ node_modules/
 Thumbs.db
 .claude/
 candidates.json
+windy.json

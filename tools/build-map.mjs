@@ -8,6 +8,11 @@ import { feature } from 'topojson-client';
 const root = new URL('../', import.meta.url);
 const read = async p => JSON.parse(await readFile(new URL(p, root), 'utf8'));
 const feeds = await read('feeds.json');
+// 배포 때 tools/windy-sync.mjs가 만든 windy.json이 있으면 타임랩스 나라도 (다른 색으로) 넣는다
+try {
+  const w = await read('windy.json');
+  for (const c of w.countries) if (!feeds.countries.some(x => x.id === c.id)) feeds.countries.push({ ...c, snap: true });
+} catch {}
 const t110 = await read('node_modules/world-atlas/countries-110m.json');
 const t50 = await read('node_modules/world-atlas/countries-50m.json');
 
@@ -33,12 +38,12 @@ const lands = world.map(f => {
   if (!d) return '';
   if (!c) return `<path d="${d}"/>`;
   const n = c.cities.reduce((a, ci) => a + ci.spots.length, 0);
-  return `<path class="has" data-c="${c.id}" data-label="${esc(`${c.name} · 카메라 ${n}대`)}" d="${d}"/>`;
+  return `<path class="has${c.snap ? ' snap' : ''}" data-c="${c.id}" data-label="${esc(`${c.name} · ${c.snap ? "타임랩스" : "카메라"} ${n}대`)}" d="${d}"/>`;
 }).join('');
 
-const dots = feeds.countries.flatMap(c => c.cities.map(ci => {
+const dots = feeds.countries.flatMap(c => c.cities.filter(ci => Number.isFinite(ci.lat) && Number.isFinite(ci.lon)).map(ci => {
   const [x, y] = projection([ci.lon, ci.lat]);
-  return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" data-c="${c.id}" data-city="${ci.id}" data-label="${esc(`${ci.name}, ${c.name} · 카메라 ${ci.spots.length}대`)}"/>`;
+  return `<circle${c.snap ? ' class="snap"' : ''} cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" data-c="${c.id}" data-city="${ci.id}" data-label="${esc(`${ci.name}, ${c.name} · 카메라 ${ci.spots.length}대`)}"/>`;
 })).join('');
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="라이브 카메라가 있는 나라 지도"><g class="land">${lands}</g><g class="dots">${dots}</g></svg>\n`;

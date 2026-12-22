@@ -169,3 +169,17 @@ h1,h2,h3{letter-spacing:-.025em;margin:0}
 .map-cap b{color:var(--ink)}
 .map-cap .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--acc);margin-right:6px;vertical-align:-1px}
 @media(max-width:600px){.mapbox{padding:8px 6px 8px;border-radius:14px}.dots circle{r:5}}
+
+/* Windy 타임랩스 (이미지를 쓰지 않는 자리표시) */
+.live.snap{background:#3a6ea5}
+.live.snap:before{animation:none}
+.snap-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#b9c7d8;font-size:12px;letter-spacing:.04em;background:radial-gradient(120% 90% at 30% 20%,#2c4a6b,#151c26 70%)}
+.snap-ph b{font-size:15px;color:#e6edf5;letter-spacing:0}
+.stage iframe{width:100%;height:100%;border:0;display:block}
+.credit{color:var(--mute);font-size:12px;margin:10px 0 0}
+.credit a{text-decoration:underline}
+.snap-note{color:var(--mute);font-size:13px}
+.land path.has.snap{fill:#2c4a6b}
+.land path.has.snap:hover,.land path.has.snap.on{fill:#3a6ea5}
+.dots circle.snap{stroke:#3a6ea5}
+.map-cap .dot.snap{border-color:#3a6ea5}
