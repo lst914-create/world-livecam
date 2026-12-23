@@ -41,63 +41,54 @@
     e.textContent = e.dataset.big ? l.t : `현지 ${l.t} · ${l.day ? '낮' : '밤'}`;
   }), 20000);
 
-  /* ---------- 날씨 (Open-Meteo, CC BY 4.0) ----------
-     브라우저가 api.open-meteo.com을 직접 부른다(키 없음). 한 화면에 필요한 도시를 한 번에 묻고,
-     30분 동안 sessionStorage에 보관해 호출을 줄인다. 무료 API는 비상업 용도 한정. */
-  const WMO = [[0, '☀️', '맑음'], [1, '🌤️', '대체로 맑음'], [2, '⛅', '구름 조금'], [3, '☁️', '흐림'], [45, '🌫️', '안개'], [48, '🌫️', '안개'],
-    [51, '🌦️', '이슬비'], [53, '🌦️', '이슬비'], [55, '🌦️', '이슬비'], [56, '🌧️', '어는 이슬비'], [57, '🌧️', '어는 이슬비'],
-    [61, '🌧️', '약한 비'], [63, '🌧️', '비'], [65, '🌧️', '강한 비'], [66, '🌧️', '어는 비'], [67, '🌧️', '어는 비'],
-    [71, '🌨️', '약한 눈'], [73, '🌨️', '눈'], [75, '❄️', '많은 눈'], [77, '🌨️', '싸락눈'], [80, '🌦️', '소나기'], [81, '🌧️', '소나기'],
-    [82, '⛈️', '강한 소나기'], [85, '🌨️', '눈 소나기'], [86, '❄️', '강한 눈 소나기'], [95, '⛈️', '뇌우'], [96, '⛈️', '우박 뇌우'], [99, '⛈️', '우박 뇌우']];
-  const wmo = (code, day = 1) => { const w = WMO.find(x => x[0] === code) || [code, '🌡️', '']; return [!day && code <= 1 ? '🌙' : w[1], w[2]]; };
+  /* ---------- 날씨 (MET Norway, CC BY 4.0) ----------
+     배포 서버가 매시간 tools/weather-sync.mjs로 weather.json을 만든다. 브라우저는 이 파일 하나만 읽고
+     외부 날씨 API를 부르지 않는다. 날씨: MET Norway, 파도: NOAA WAVEWATCH III, 수온: NOAA Coral Reef Watch. */
+  const SYM = [['thunder', '⛈️', '뇌우'], ['heavysnow', '❄️', '많은 눈'], ['lightsnow', '🌨️', '약한 눈'], ['snow', '🌨️', '눈'],
+    ['sleet', '🌨️', '진눈깨비'], ['heavyrain', '🌧️', '강한 비'], ['lightrain', '🌦️', '약한 비'], ['rain', '🌧️', '비'],
+    ['fog', '🌫️', '안개'], ['cloudy', '☁️', '흐림'], ['partlycloudy', '⛅', '구름 조금'], ['fair', '🌤️', '대체로 맑음'], ['clearsky', '☀️', '맑음']];
+  const wsym = code => {
+    if (!code) return ['🌡️', ''];
+    const [base, part] = code.split('_'), night = part === 'night' || part === 'polartwilight';
+    const w = SYM.find(x => base.startsWith(x[0]) || base.includes(x[0])) || ['', '🌡️', ''];
+    const shower = base.includes('showers') && !base.includes('snow') && !base.includes('thunder');
+    return [night && (base === 'clearsky' || base === 'fair') ? '🌙' : shower ? '🌦️' : w[1], w[2] + (shower ? ' 소나기' : '')];
+  };
   const wxKey = ci => Number.isFinite(ci.lat) && Number.isFinite(ci.lon) ? `${ci.lat.toFixed(2)},${ci.lon.toFixed(2)}` : '';
-  const WX_TTL = 30 * 60e3;
-  const wxGet = k => { try { const o = JSON.parse(sessionStorage.getItem('wx2:' + k)); return o && Date.now() - o.t < WX_TTL ? o.d : null; } catch { return null; } };
-  async function loadWx(cities) {
-    const need = [...new Set(cities.map(wxKey).filter(k => k && !wxGet(k)))];
-    for (let i = 0; i < need.length; i += 50) {
-      const part = need.slice(i, i + 50);
-      const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + part.map(k => k.split(',')[0]).join(',') +
-        '&longitude=' + part.map(k => k.split(',')[1]).join(',') +
-        '&current=temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m,precipitation' +
-        '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&forecast_days=4&timezone=auto&wind_speed_unit=ms';
-      try {
-        const j = await (await fetch(u)).json();
-        [].concat(j).forEach((d, n) => d && d.current && sessionStorage.setItem('wx2:' + part[n], JSON.stringify({ t: Date.now(), d })));
-      } catch {}
-    }
-  }
+  let wxData = null, wxLoading = null;
+  const loadWx = () => wxLoading || (wxLoading = fetch('weather.json').then(r => (r.ok ? r.json() : null)).catch(() => null).then(j => (wxData = j)));
+  const wxGet = k => wxData && wxData.w[k] || null;
   const deg = v => `${Math.round(v)}°`;
   const at = s => (Number.isFinite(s.lat) ? s : s.city); // 날씨 기준 위치: 장소 좌표가 있으면 장소, 없으면 도시
   const where = s => s.area ? `${s.country.flag} ${esc(s.area)}` : `${s.country.flag} ${esc(s.city.name)}, ${esc(s.country.name)}`;
   function wxChip(d) {
-    const [ic, tx] = wmo(d.current.weather_code, d.current.is_day);
-    return `<span class="wx" title="${esc(tx)}">${ic} ${deg(d.current.temperature_2m)}<small>${esc(tx)}</small></span>`;
+    const [ic, tx] = wsym(d.c.s);
+    return `<span class="wx" title="${esc(tx)}">${ic} ${deg(d.c.t)}<small>${esc(tx)}</small></span>`;
   }
   const DOW = ['일', '월', '화', '수', '목', '금', '토'];
   function wxPanel(d) {
-    const c = d.current, [ic, tx] = wmo(c.weather_code, c.is_day);
-    const days = d.daily.time.slice(0, 4).map((t, i) => {
-      const [dic, dtx] = wmo(d.daily.weather_code[i]);
-      const dt = new Date(t + 'T12:00:00');
+    const c = d.c, [ic, tx] = wsym(c.s);
+    const days = d.d.map((x, i) => {
+      const [dic, dtx] = wsym(x.s);
+      const dt = new Date(x.date + 'T12:00:00');
       return `<li><b>${i ? DOW[dt.getDay()] + '요일' : '오늘'}</b><span title="${esc(dtx)}">${dic}</span>
-        <span>${deg(d.daily.temperature_2m_max[i])} <i>${deg(d.daily.temperature_2m_min[i])}</i></span>
-        <small>강수 ${d.daily.precipitation_probability_max[i] ?? '-'}%</small></li>`;
+        <span>${deg(x.max)} <i>${deg(x.min)}</i></span>
+        <small>${x.r ? `강수 ${x.r}mm` : '비 소식 없음'}</small></li>`;
     }).join('');
-    return `<div class="wx-now"><span class="wx-ic">${ic}</span><div><b>${deg(c.temperature_2m)}</b><span>${esc(tx)}</span></div>
-      <dl><div><dt>체감</dt><dd>${deg(c.apparent_temperature)}</dd></div><div><dt>바람</dt><dd>${Math.round(c.wind_speed_10m)}m/s</dd></div>
-      <div><dt>습도</dt><dd>${c.relative_humidity_2m}%</dd></div><div><dt>강수</dt><dd>${c.precipitation}mm</dd></div>
-      ${d.daily.sunrise ? `<div><dt>일출</dt><dd>${d.daily.sunrise[0].slice(11, 16)}</dd></div><div><dt>일몰</dt><dd>${d.daily.sunset[0].slice(11, 16)}</dd></div>` : ''}</dl></div>
+    return `<div class="wx-now"><span class="wx-ic">${ic}</span><div><b>${deg(c.t)}</b><span>${esc(tx)}</span></div>
+      <dl><div><dt>체감</dt><dd>${deg(c.a)}</dd></div><div><dt>바람</dt><dd>${Math.round(c.w)}m/s</dd></div>
+      <div><dt>습도</dt><dd>${c.h}%</dd></div><div><dt>1시간 강수</dt><dd>${c.p}mm</dd></div>
+      ${d.sr ? `<div><dt>일출</dt><dd>${d.sr}</dd></div><div><dt>일몰</dt><dd>${d.ss}</dd></div>` : ''}</dl></div>
       <ul class="wx-days">${days}</ul>`;
   }
   // 화면의 자리표시(data-wx: 짧은 표시, data-wxp: 자세한 표시)를 채운다
-  async function fillWx(cities) {
-    await loadWx(cities);
+  async function fillWx() {
+    await loadWx();
     document.querySelectorAll('[data-wx]').forEach(e => { const d = wxGet(e.dataset.wx); if (d) e.innerHTML = wxChip(d); });
     document.querySelectorAll('[data-wxp]').forEach(e => { const d = wxGet(e.dataset.wxp); e.innerHTML = d ? wxPanel(d) : '<p class="wx-off">날씨 정보를 불러오지 못했습니다.</p>'; });
   }
   const wxSlot = ci => wxKey(ci) ? `<span class="wx-slot" data-wx="${wxKey(ci)}"></span>` : '';
-  const WX_CREDIT = '날씨: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)';
+  const WX_CREDIT = '날씨: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0)';
 
   /* ---------- 즐겨찾기 (이 브라우저에만 저장, 어디에도 전송하지 않음) ---------- */
   const sid = s => s.type === 'windy' ? 'w:' + s.windy : s.video;
@@ -445,32 +436,24 @@
     const m = new Date().getMonth() + 1;
     kr.cities.sort((a, b) => (b.season || []).includes(m) - (a.season || []).includes(m));
   }
-  // 스키장: 기온·오늘 적설 / 바다: 파고·수온 (Open-Meteo 예보·해양 API, CC BY 4.0)
-  const kxGet = k => { try { const o = JSON.parse(sessionStorage.getItem('kx:' + k)); return o && Date.now() - o.t < WX_TTL ? o.d : null; } catch { return null; } };
-  async function loadKx(places) {
-    const need = places.filter(p => !kxGet(p.city.id + ':' + wxKey(p)));
-    const groups = { ski: need.filter(p => p.city.id === 'ski'), sea: need.filter(p => p.city.id !== 'ski') };
-    const qs = ps => 'latitude=' + ps.map(p => p.lat).join(',') + '&longitude=' + ps.map(p => p.lon).join(',');
-    const save = (ps, j) => [].concat(j).forEach((d, n) => d && !d.error && sessionStorage.setItem('kx:' + ps[n].city.id + ':' + wxKey(ps[n]), JSON.stringify({ t: Date.now(), d })));
-    try {
-      if (groups.ski.length) save(groups.ski, await (await fetch('https://api.open-meteo.com/v1/forecast?' + qs(groups.ski) +
-        '&current=temperature_2m,snowfall&daily=snowfall_sum,temperature_2m_min&forecast_days=3&timezone=Asia%2FSeoul')).json());
-      if (groups.sea.length) save(groups.sea, await (await fetch('https://marine-api.open-meteo.com/v1/marine?' + qs(groups.sea) +
-        '&current=wave_height,sea_surface_temperature&timezone=Asia%2FSeoul')).json());
-    } catch {}
-  }
+  // 스키장: 예상 적설·최저 기온(MET Norway) / 바다: 파고(NOAA WW3)·수온(NOAA Coral Reef Watch). 모두 weather.json에서 읽는다.
+  const kxGet = k => {
+    const [sec, key] = [k.slice(0, k.indexOf(':')), k.slice(k.indexOf(':') + 1)];
+    return wxData ? (sec === 'ski' ? wxData.w[key] : wxData.sea[key]) || null : null;
+  };
+  const loadKx = () => loadWx();
   const num = (v, d = 1) => (v == null || Number.isNaN(v) ? null : Math.round(v * 10 ** d) / 10 ** d);
   function kxHtml(p, d) {
     if (p.city.id === 'ski') {
-      const today = num(d.daily?.snowfall_sum?.[0]), next = num((d.daily?.snowfall_sum || []).slice(1).reduce((a, b) => a + (b || 0), 0));
-      return `<span><i>오늘 적설</i><b>${today ? today + 'cm' : '없음'}</b></span>
+      const today = num(d.d?.[0]?.sn), next = num((d.d || []).slice(1, 3).reduce((a, b) => a + (b.sn || 0), 0));
+      return `<span><i>오늘 예상 적설</i><b>${today ? today + 'cm' : '없음'}</b></span>
         <span><i>이틀 뒤까지</i><b>${next ? next + 'cm' : '눈 소식 없음'}</b></span>
-        <span><i>오늘 최저</i><b>${deg(d.daily.temperature_2m_min[0])}</b></span>`;
+        <span><i>오늘 최저</i><b>${deg(d.d[0].min)}</b></span>`;
     }
-    const wave = num(d.current?.wave_height), sst = num(d.current?.sea_surface_temperature);
+    const wave = num(d.wave), sst = num(d.sst);
     const calm = wave == null ? '' : wave < 0.5 ? '잔잔함' : wave < 1.5 ? '보통' : wave < 2.5 ? '높음' : '매우 높음';
-    return `<span><i>파도 높이</i><b>${wave == null ? '-' : wave + 'm'}</b>${calm ? `<small>${calm}</small>` : ''}</span>
-      <span><i>수온</i><b>${sst == null ? '-' : sst + '°'}</b></span>`;
+    return `<span><i>앞바다 파도</i><b>${wave == null ? '-' : wave + 'm'}</b>${calm ? `<small>${calm}</small>` : ''}</span>
+      <span><i>수온</i><b>${sst == null ? '-' : sst + '°'}</b>${d.sstDate ? `<small>${+d.sstDate.slice(5, 7)}/${+d.sstDate.slice(8)} 위성</small>` : ''}</span>`;
   }
   const kxSlot = (p, big) => Number.isFinite(p.lat) ? `<div class="kx${big ? ' big' : ''}" data-kx="${esc(p.city.id + ':' + wxKey(p))}" data-kxid="${esc(p.city.id + '/' + p.id)}"></div>` : '';
   async function fillKx(places) {
@@ -502,7 +485,7 @@
       <p class="k-sum">${live ? `<span><i class="dot"></i>여기서 바로 보는 라이브 ${live}곳</span>` : ''}${ext ? `<span><i class="dot ext"></i>공식 홈페이지 웹캠 ${ext}곳 (새 창)</span>` : ''}</p>
       <div class="cams places">${sec.places.map(placeCard).join('')}</div>
       ${ext ? '<p class="note">‘공식 웹캠’ 표시가 있는 곳은 각 리조트 홈페이지의 웹캠 화면으로 연결됩니다. 이 사이트는 그 영상을 가져오거나 다시 보여 주지 않습니다. 시즌이 끝나면 웹캠을 닫는 곳도 있습니다.</p>' : ''}
-      <p class="credit">${WX_CREDIT}${sec.id === 'sea' ? ' · 파도·수온: Open-Meteo Marine' : ''}</p>
+      <p class="credit">${WX_CREDIT}${sec.id === 'sea' ? ' · 파도: NOAA WAVEWATCH III · 수온: NOAA Coral Reef Watch' : ''}</p>
       ${affOn() ? `<p class="credit">${esc(mon.disclosure)}</p>` : ''}
     </section>
     ${adSlot('list')}`;
