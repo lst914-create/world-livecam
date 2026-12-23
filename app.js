@@ -5,7 +5,7 @@
   // 메인 화면에 먼저 보여줄 대표 카메라(영상 ID)
   const FEATURED = ['dfVK7ld38Ys', 'ZxCeWQ3Lcig', 'nviU2HYj-Jc', 'J3xHBUgWRqc', '5uZa3-RMFos', 'IcTMxC_k57A', '6OgYfTMOmhY'];
 
-  let data, all = [], kr = null, kAll = [], region = '전체', player = null, ytResolve;
+  let data, all = [], kr = null, kAll = [], mon = null, region = '전체', player = null, ytResolve;
   const apiReady = new Promise(r => (ytResolve = r));
   window.onYouTubeIframeAPIReady = () => ytResolve();
 
@@ -145,7 +145,8 @@
       <div class="sec-h"><div><h2>나라별로 둘러보기</h2><p>대륙을 고르고 나라를 누르면 도시별 카메라가 나옵니다.</p></div></div>
       <div class="tabs" role="group" aria-label="대륙">${REGIONS.map(r => `<button data-region="${r}" aria-pressed="${r === region}">${r}</button>`).join('')}</div>
       <div class="countries" id="countries" style="margin-top:18px">${countryCards()}</div>
-    </section>`;
+    </section>
+    ${adSlot('home')}`;
   }
   function favSection() {
     const list = favs().map(id => all.find(s => sid(s) === id) || kAll.find(s => sid(s) === id)).filter(Boolean);
@@ -270,9 +271,11 @@
       ${cities.map(ci => `<div class="city">
         ${only ? '' : `<div class="city-h"><h2><a href="#${c.id}/${ci.id}">${esc(ci.name)}</a></h2>${clock(ci.tz)}${wxSlot(ci)}</div>`}
         <div class="cams">${ci.spots.map(camCard).join('')}</div></div>`).join('')}
+      ${only && only.spots[0] ? tripBox(only.spots[0], only.name) : ''}
       <p class="credit">${WX_CREDIT}</p>
       ${cities.some(ci => ci.spots.some(x => x.type === 'windy')) ? `<p class="credit">${CREDIT}</p>` : ''}
-    </section>`;
+    </section>
+    ${adSlot('list')}`;
   }
 
   /* ---------- 화면: 재생 ---------- */
@@ -293,6 +296,7 @@
           <div class="w-time"><b data-tz="${esc(s.city.tz)}" data-big="1">${l.t}</b><span>현지 시각</span></div></div>
         ${s.country === kr ? kxSlot(s, true) : ''}
         ${wxKey(at(s)) ? `<section class="wxbox" aria-label="${esc(at(s).name)} 날씨"><h2>${esc(at(s).name)} 날씨</h2><div data-wxp="${wxKey(at(s))}"><p class="wx-off">날씨를 불러오는 중…</p></div><p class="credit">${WX_CREDIT}</p></section>` : ''}
+        ${tripBox(s)}
         <div class="source"><div>영상 제공<strong>${esc(s.channel)}<em class="kind">${esc(s.kind)}</em></strong></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="${esc(ch)}" target="_blank" rel="noopener">채널 방문</a>
           <a class="btn" href="https://www.youtube.com/watch?v=${esc(s.video)}" target="_blank" rel="noopener">YouTube에서 보기</a></div></div>
@@ -320,6 +324,7 @@
         <div class="w-title"><div><h1>${esc(s.name)}</h1><p>${s.country.flag} ${esc(s.city.name)}, ${esc(s.country.name)}</p></div>
           <div class="w-time"><b data-tz="${esc(s.city.tz)}" data-big="1">${l.t}</b><span>현지 시각</span></div></div>
         ${wxKey(s.city) ? `<section class="wxbox" aria-label="${esc(s.city.name)} 날씨"><h2>${esc(s.city.name)} 날씨</h2><div data-wxp="${wxKey(s.city)}"><p class="wx-off">날씨를 불러오는 중…</p></div><p class="credit">${WX_CREDIT}</p></section>` : ''}
+        ${tripBox(s)}
         <div class="source"><div>영상 제공<strong>Windy.com<em class="kind">웹캠 타임랩스</em></strong></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="${esc(s.page)}" target="_blank" rel="noopener">Windy에서 보기</a></div></div>
         <p class="credit">${CREDIT}</p>
@@ -372,6 +377,55 @@
     if (st) st.innerHTML = `<div class="fallback"><div><b>지금은 이 카메라를 재생할 수 없습니다</b><br>
       <span style="color:var(--mute)">방송이 잠시 끊겼거나 채널이 설정을 바꿨을 수 있습니다.</span><br>
       <a href="https://www.youtube.com/watch?v=${esc(s.video)}" target="_blank" rel="noopener">YouTube에서 확인하기</a></div></div>`;
+  }
+
+  /* ---------- 수익화: 여행 예약 제휴 링크 + (설정 시) 광고 ----------
+     monetize.json의 제휴 ID가 비어 있으면 그냥 검색 링크로 동작하고 고지 문구도 나오지 않는다.
+     광고는 목록 화면에만 넣고, 영상 재생 화면(YouTube·Windy 플레이어 주변)에는 넣지 않는다. */
+  const affOn = () => !!mon && Object.values(mon.partners).some(p => Object.values(p.params || {}).some(Boolean));
+  function tripUrl(pid, q) {
+    const p = mon.partners[pid];
+    if (!p) return '';
+    const u = new URL(p.url.replace('{q}', encodeURIComponent(q)));
+    for (const [k, v] of Object.entries(p.params || {})) if (v) u.searchParams.set(k, v);
+    return u.href;
+  }
+  function tripLinks(s) {
+    if (!mon) return [];
+    const group = s.country === kr ? s.city.id : 'world';
+    const vars = { city: s.country === kr ? s.name : s.city.name, name: s.name };
+    return (mon.links[group] || []).map(l => {
+      const q = l.q.replace(/\{(\w+)\}/g, (_, k) => vars[k] || '');
+      return { label: l.label, site: mon.partners[l.partner]?.site || '', href: tripUrl(l.partner, q) };
+    }).filter(l => l.href);
+  }
+  const relAff = () => `noopener${affOn() ? ' sponsored' : ''}`;
+  function tripBox(s, title) {
+    const ls = tripLinks(s);
+    if (!ls.length) return '';
+    return `<section class="trip" aria-label="여행 준비"><h2>${esc(title || (s.country === kr ? s.name : s.city.name))} 여행 준비</h2>
+      <div class="trip-btns">${ls.map(l => `<a class="btn" href="${esc(l.href)}" target="_blank" rel="${relAff()}">${esc(l.label)}<small>${esc(l.site)}</small></a>`).join('')}</div>
+      <p class="credit">${affOn() ? esc(mon.disclosure) : '예약 사이트로 이동합니다.'}</p></section>`;
+  }
+  const tripMini = s => { const ls = tripLinks(s); return ls.length ? `<span class="trip-mini">${ls.map(l => `<a href="${esc(l.href)}" target="_blank" rel="${relAff()}">${esc(l.label)} ↗</a>`).join('')}</span>` : ''; };
+  // 광고: adsenseClient와 슬롯 ID가 있을 때만. 없으면 아무것도 그리지 않는다.
+  let adsLoaded = false;
+  function adSlot(name) {
+    const a = mon && mon.ads, slot = a && a.slots && a.slots[name];
+    if (!a || !a.adsenseClient || !slot) return '';
+    return `<aside class="wrap ad" aria-label="광고"><small>광고</small><ins class="adsbygoogle" style="display:block" data-ad-client="${esc(a.adsenseClient)}" data-ad-slot="${esc(slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>`;
+  }
+  function fillAds() {
+    const slots = document.querySelectorAll('ins.adsbygoogle:not([data-adsbygoogle-status])');
+    if (!slots.length) return;
+    if (!adsLoaded) {
+      adsLoaded = true;
+      const sc = document.createElement('script');
+      sc.async = true; sc.crossOrigin = 'anonymous';
+      sc.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(mon.ads.adsenseClient);
+      document.head.appendChild(sc);
+    }
+    slots.forEach(() => { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch {} });
   }
 
   /* ---------- 국내 레저: #kr / #kr/ski / #kr/sea/번호 ----------
@@ -430,12 +484,12 @@
   function placeCard(p) {
     if (p.video) return `<div class="place"><a class="cam" href="${link(p)}">${tile(p, false)}
       <div class="meta"><b>${esc(p.name)}</b><span>${esc(p.area)}<em class="kind">${esc(p.kind)}</em></span></div></a>
-      <div class="p-row">${kxSlot(p)}${wxSlot(p)}</div></div>`;
+      <div class="p-row">${kxSlot(p)}${wxSlot(p)}</div>${tripMini(p)}</div>`;
     return `<div class="place"><a class="cam" href="${esc(p.page)}" target="_blank" rel="noopener">
       <span class="tile">${placePh(p)}<span class="live ext">공식 웹캠 ↗</span></span>
       <div class="meta"><b>${esc(p.name)}</b><span>${esc(p.area)}<em class="kind">${esc(p.kind)}</em></span>
       ${p.tip ? `<span class="tip">${esc(p.tip)}</span>` : ''}</div></a>
-      <div class="p-row">${kxSlot(p)}${wxSlot(p)}</div></div>`;
+      <div class="p-row">${kxSlot(p)}${wxSlot(p)}</div>${tripMini(p)}</div>`;
   }
   function krView(sec) {
     const live = sec.places.filter(p => p.video).length, ext = sec.places.length - live;
@@ -449,7 +503,9 @@
       <div class="cams places">${sec.places.map(placeCard).join('')}</div>
       ${ext ? '<p class="note">‘공식 웹캠’ 표시가 있는 곳은 각 리조트 홈페이지의 웹캠 화면으로 연결됩니다. 이 사이트는 그 영상을 가져오거나 다시 보여 주지 않습니다. 시즌이 끝나면 웹캠을 닫는 곳도 있습니다.</p>' : ''}
       <p class="credit">${WX_CREDIT}${sec.id === 'sea' ? ' · 파도·수온: Open-Meteo Marine' : ''}</p>
-    </section>`;
+      ${affOn() ? `<p class="credit">${esc(mon.disclosure)}</p>` : ''}
+    </section>
+    ${adSlot('list')}`;
   }
   function krBanner() {
     if (!kr) return '';
@@ -463,7 +519,7 @@
     $('view').innerHTML = s ? watchView(s) : krView(sec);
     document.title = s ? `${s.name} 라이브 — 거기어때` : `${sec.name} 라이브 카메라 — 거기어때`;
     if (s) { mountPlayer(s); fillWx([s]); fillKx([s]); }
-    else { fillWx(sec.places); fillKx(sec.places); }
+    else { fillWx(sec.places); fillKx(sec.places); fillAds(); }
     scrollTo(0, 0);
   }
 
@@ -491,6 +547,7 @@
     document.title = title;
     if (s && s.type !== 'windy') mountPlayer(s);
     fillWx(s ? [s.city] : ci ? [ci] : c ? c.cities : data.countries.map(x => x.cities[0]));
+    fillAds();
     scrollTo(0, 0);
   }
 
@@ -561,7 +618,9 @@
   // windy.json은 배포 때 tools/windy-sync.mjs가 만든다. 없으면 YouTube 라이브만 보여 줌.
   const windy = fetch('windy.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
   const korea = fetch('korea.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
-  Promise.all([fetch('feeds.json').then(r => r.json()), windy, korea]).then(([d, w, k]) => {
+  const monetize = fetch('monetize.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
+  Promise.all([fetch('feeds.json').then(r => r.json()), windy, korea, monetize]).then(([d, w, k, m]) => {
+    mon = m;
     if (w) for (const c of w.countries) if (!d.countries.some(x => x.id === c.id)) d.countries.push(Object.assign(c, { snap: true }));
     data = d; index(d);
     if (k) indexKr(k);

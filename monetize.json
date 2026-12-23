@@ -1,0 +1,26 @@
+{
+  "note": "수익화 설정. params의 빈 값에 각 제휴 프로그램에서 받은 ID를 넣으면 링크에 붙는다. 하나라도 채워지면 제휴 고지 문구가 자동으로 나온다. adsenseClient를 비워 두면 광고는 나오지 않는다.",
+  "disclosure": "일부 링크는 제휴 링크입니다. 이 링크로 예약하면 거기어때가 수수료를 받을 수 있으며, 이용자가 내는 금액은 같습니다.",
+  "partners": {
+    "stay": { "site": "Booking.com", "url": "https://www.booking.com/searchresults.ko.html?ss={q}", "params": { "aid": "" } },
+    "tour": { "site": "마이리얼트립", "url": "https://www.myrealtrip.com/search?q={q}", "params": {} }
+  },
+  "links": {
+    "world": [
+      { "partner": "stay", "label": "숙소 찾기", "q": "{city}" },
+      { "partner": "tour", "label": "투어·입장권", "q": "{city}" }
+    ],
+    "ski": [
+      { "partner": "tour", "label": "리프트권·렌탈", "q": "{name} 리프트권" },
+      { "partner": "stay", "label": "주변 숙소", "q": "{name}" }
+    ],
+    "sea": [
+      { "partner": "stay", "label": "주변 숙소", "q": "{name}" },
+      { "partner": "tour", "label": "주변 즐길 거리", "q": "{name}" }
+    ]
+  },
+  "ads": {
+    "adsenseClient": "",
+    "slots": { "home": "", "list": "" }
+  }
+}

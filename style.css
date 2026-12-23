@@ -248,3 +248,15 @@ h1,h2,h3{letter-spacing:-.025em;margin:0}
 .kx.big{margin:4px 0 14px}
 .kx.big span{padding:8px 12px;font-size:16px}
 @media (max-width:720px){.topnav{margin-left:8px}.topnav a:first-child{display:none}.topnav a{padding:6px 8px;font-size:13px}}
+
+/* 여행 준비(제휴 링크)·광고 */
+.trip{margin:18px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.trip h2{font-size:16px;margin:0 0 10px}
+.trip-btns{display:flex;flex-wrap:wrap;gap:8px}
+.trip-btns .btn small{margin-left:6px;color:var(--mute);font-size:12px;font-weight:400}
+.trip .credit{margin:10px 0 0}
+.trip-mini{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:13px}
+.trip-mini a{color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.trip-mini a:hover{color:var(--ink)}
+.ad{margin-top:40px;text-align:center}
+.ad small{display:block;color:var(--mute);font-size:11px;margin-bottom:4px}
