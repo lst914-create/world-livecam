@@ -99,7 +99,7 @@ npm run map                 # 지도에 타임랩스 나라를 파란색으로 �
 
 ## 수익화 (`monetize.json`)
 
-계획과 수익을 내기 전에 바꿔야 할 데이터 출처는 [docs/monetization.md](docs/monetization.md)에 있습니다.
+수익화 계획과 제휴 기록은 공개 저장소에 올리지 않고 로컬 `docs/`에만 둡니다.
 
 - 재생 화면·도시 화면·국내 카드에 ‘여행 준비’ 링크(Booking.com 숙소, 마이리얼트립 투어·리프트권)가 붙습니다. `params`에 제휴 ID를 넣으면 링크에 추적 값과 `rel="sponsored"`, 제휴 고지가 자동으로 붙습니다. 비어 있으면 일반 검색 링크입니다.
 - `ads.adsenseClient`와 슬롯 ID를 넣으면 홈·목록 화면 하단에만 광고가 나옵니다. 재생 화면에는 넣지 않습니다.
