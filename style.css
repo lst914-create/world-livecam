@@ -260,3 +260,24 @@ h1,h2,h3{letter-spacing:-.025em;margin:0}
 .trip-mini a:hover{color:var(--ink)}
 .ad{margin-top:40px;text-align:center}
 .ad small{display:block;color:var(--mute);font-size:11px;margin-bottom:4px}
+
+/* 안내문 */
+.guide{max-width:760px;margin:6px 0 18px;color:var(--ink);opacity:.86;line-height:1.7;font-size:15px}
+.guide.sm{margin:-4px 0 12px;font-size:14px;color:var(--mute);opacity:1}
+/* 여행지 안내(정적 페이지) */
+.gpage{max-width:880px}
+.gpage h1{font-size:30px;letter-spacing:-.02em;margin:6px 0 10px}
+.g-meta{color:var(--mute);font-size:14px;margin:0 0 28px}
+.g-meta a,.g-more a,.g-city p a{color:var(--acc)}
+.g-city{border-top:1px solid var(--line);padding:22px 0 8px}
+.g-city h2{font-size:21px;margin:0 0 8px}
+.g-city>p{line-height:1.75;margin:0 0 12px}
+.g-spots{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.g-spots li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.g-spots a{font-weight:600}
+.g-spots span{color:var(--mute);font-size:13px}
+.g-more{font-size:14px;margin:0 0 6px}
+.g-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.g-list li{padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.g-list li span{display:block;color:var(--mute);font-size:13px;margin:4px 0 6px}
+.g-list li p{margin:0;font-size:14px;line-height:1.6}

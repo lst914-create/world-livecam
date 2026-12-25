@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://lst914-create.github.io/world-livecam/sitemap.xml

@@ -5,7 +5,7 @@
   // 메인 화면에 먼저 보여줄 대표 카메라(영상 ID)
   const FEATURED = ['dfVK7ld38Ys', 'ZxCeWQ3Lcig', 'nviU2HYj-Jc', 'J3xHBUgWRqc', '5uZa3-RMFos', 'IcTMxC_k57A', '6OgYfTMOmhY'];
 
-  let data, all = [], kr = null, kAll = [], mon = null, region = '전체', player = null, ytResolve;
+  let data, all = [], kr = null, kAll = [], mon = null, guide = null, region = '전체', player = null, ytResolve;
   const apiReady = new Promise(r => (ytResolve = r));
   window.onYouTubeIframeAPIReady = () => ytResolve();
 
@@ -249,6 +249,9 @@
   }
 
   /* ---------- 화면: 나라 / 도시 ---------- */
+  // 거기어때가 직접 쓴 나라·도시 안내문 (guides.json)
+  const guideText = (c, only) => { const t = guide && (only ? guide.cities[c.id + '/' + only.id] : guide.countries[c.id]); return t ? `<p class="guide">${esc(t)}</p>` : ''; };
+  const guideCity = (c, ci) => { const t = guide && guide.cities[c.id + '/' + ci.id]; return t ? `<p class="guide sm">${esc(t)}</p>` : ''; };
   function countryView(c, only) {
     const cities = only ? [only] : c.cities;
     const n = c.cities.reduce((a, ci) => a + ci.spots.length, 0);
@@ -257,10 +260,12 @@
       <div class="c-head"><div><h1><span>${c.flag}</span>${esc(only ? only.name : c.name)}</h1>
         <p>${only ? `${esc(c.name)} · 카메라 ${only.spots.length}대` : `${c.region} · 도시 ${c.cities.length}곳 · 카메라 ${n}대`}</p></div>
         <div class="c-wx">${wxSlot(only || c.cities[0])}${clock((only || c).tz)}</div></div>
+      ${guideText(c, only)}
       <nav class="chips" aria-label="도시"><a href="#${c.id}" aria-current="${!only}">전체</a>${c.cities.map(ci =>
         `<a href="#${c.id}/${ci.id}" aria-current="${ci === only}">${esc(ci.name)} <small>${ci.spots.length}</small></a>`).join('')}</nav>
       ${cities.map(ci => `<div class="city">
         ${only ? '' : `<div class="city-h"><h2><a href="#${c.id}/${ci.id}">${esc(ci.name)}</a></h2>${clock(ci.tz)}${wxSlot(ci)}</div>`}
+        ${only ? '' : guideCity(c, ci)}
         <div class="cams">${ci.spots.map(camCard).join('')}</div></div>`).join('')}
       ${only && only.spots[0] ? tripBox(only.spots[0], only.name) : ''}
       <p class="credit">${WX_CREDIT}</p>
@@ -602,8 +607,9 @@
   const windy = fetch('windy.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
   const korea = fetch('korea.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
   const monetize = fetch('monetize.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
-  Promise.all([fetch('feeds.json').then(r => r.json()), windy, korea, monetize]).then(([d, w, k, m]) => {
-    mon = m;
+  const guides = fetch('guides.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
+  Promise.all([fetch('feeds.json').then(r => r.json()), windy, korea, monetize, guides]).then(([d, w, k, m, g]) => {
+    mon = m; guide = g;
     if (w) for (const c of w.countries) if (!d.countries.some(x => x.id === c.id)) d.countries.push(Object.assign(c, { snap: true }));
     data = d; index(d);
     if (k) indexKr(k);
