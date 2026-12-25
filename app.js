@@ -24,6 +24,8 @@
   let data, all = [], kr = null, kAll = [], mon = null, guide = null, region = '전체', player = null, ytResolve;
   const apiReady = new Promise(r => (ytResolve = r));
   window.onYouTubeIframeAPIReady = () => ytResolve();
+  // iframe_api가 이 파일보다 먼저 다 받아졌으면 위 콜백은 불리지 않는다
+  if (window.YT && window.YT.loaded && window.YT.Player) ytResolve();
 
   /* ---------- 데이터 ---------- */
   function index(d) {
