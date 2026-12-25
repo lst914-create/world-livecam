@@ -1,24 +1,111 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>서비스 소개 · 저작권 및 개인정보 안내 — 거기어때</title>
-<meta name="description" content="거기어때의 영상 출처, 저작권, 권리자 요청 방법, 개인정보 처리 안내.">
+<title>About · Copyright &amp; privacy — ViewMundo</title>
+<meta name="description" content="Where ViewMundo's video comes from, copyright, how rights holders can ask for removal, privacy, ads and contact.">
 <meta name="theme-color" content="#0c0d10">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://lst914-create.github.io/world-livecam/about.html">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
+<script>
+  // 사이트에서 고른 언어(또는 브라우저 언어)에 맞춰 영어/한국어 본문 중 하나를 보여 준다
+  (function () {
+    var q = new URLSearchParams(location.search).get('lang'), s = null;
+    try { s = localStorage.getItem('lang'); } catch (e) {}
+    var l = q || s || ((navigator.languages || [navigator.language || '']).some(function (x) { return /^ko\b/i.test(x); }) ? 'ko' : 'en');
+    document.documentElement.className = l === 'ko' ? 'show-ko' : 'show-en';
+  })();
+</script>
+<style>.show-ko [data-l="en"],.show-en [data-l="ko"]{display:none}</style>
 </head>
 <body>
 <header class="top">
-  <div class="wrap bar"><a class="logo" href="./">거기<b>어때</b></a></div>
+  <div class="wrap bar"><a class="logo" href="./">View<b>Mundo</b></a>
+    <div class="lang" role="group" aria-label="Language" style="margin-left:auto"><a class="lb" href="?lang=en" lang="en">EN</a><a class="lb" href="?lang=ko" lang="ko">한국어</a></div></div>
 </header>
 
 <main class="wrap doc">
-  <nav class="crumb"><a href="./">홈</a><i>/</i><span>서비스 소개</span></nav>
+  <nav class="crumb"><a href="./"><span data-l="en">Home</span><span data-l="ko">홈</span></a><i>/</i><span data-l="en">About</span><span data-l="ko">서비스 소개</span></nav>
+<div data-l="en" lang="en">
+  <h1>About · Copyright &amp; privacy</h1>
+  <p class="lead">ViewMundo shows famous places around the world as they look right now. We do not film or keep any video: each place is shown through a live stream its owner has published on YouTube, played in the official YouTube player.</p>
+
+  <h2>Where the video comes from</h2>
+  <ul>
+    <li>Copyright in every video belongs to the channel that provides it. Each player page shows the channel's name and a link to the channel.</li>
+    <li>We only use channels run by broadcasters, news outlets, tourism boards, local governments, official venues and companies that operate their own cameras. We do not use channels that collect and re-stream other people's video.</li>
+    <li>We only include videos whose owners allow embedding on other sites. An automatic check runs every day to confirm embedding is allowed and who owns each channel.</li>
+    <li>We never download, store, capture or rebroadcast video, and we never cover or alter the player.</li>
+    <li>Preview images in the lists are the public thumbnails YouTube provides for each video, loaded as they are.</li>
+    <li>Playback is subject to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a>.</li>
+  </ul>
+
+  <h2>Timelapse cams (Windy)</h2>
+  <p>For a few countries where we have not yet found an official live stream, we show webcams from the <a href="https://www.windy.com/webcams" target="_blank" rel="noopener">Windy.com</a> Webcams API. These are timelapses made of photos taken minutes to hours apart, not live video, and are labelled "Timelapse" on the site.</p>
+  <ul>
+    <li>They are shown in Windy's own official timelapse player. We do not download, store, edit or redistribute the photos.</li>
+    <li>Rights to the photos belong to each camera operator. Under Windy's free API terms, Windy ads may appear inside the player.</li>
+    <li>Webcams provided by <a href="https://www.windy.com/" target="_blank" rel="noopener">windy.com</a> &mdash; <a href="https://www.windy.com/webcams/add" target="_blank" rel="noopener">add a webcam</a></li>
+  </ul>
+
+  <h2>Requests from rights holders (removal or corrections)</h2>
+  <p>If you run a channel or hold rights and want a video removed from this site, or if a place name or channel detail is wrong, please tell us through
+    <a href="https://github.com/lst914-create/world-livecam/issues" target="_blank" rel="noopener">GitHub Issues</a>. We remove the video from the list as soon as we confirm the request. If a channel turns off embedding, the video also stops playing here automatically.</p>
+
+  <h2>Booking links and ads</h2>
+  <ul>
+    <li>The hotel and tour buttons under "Plan a trip" open search results on booking sites such as Booking.com and GetYourGuide. Some may be affiliate links: if you book through them, ViewMundo may earn a commission at no extra cost to you.</li>
+    <li>If we show ads, they appear only on list and guide pages and are labelled "Ad". We never place ads on pages where video plays or around the player.</li>
+    <li>Advertising and partnership enquiries are welcome through GitHub Issues (below).</li>
+  </ul>
+
+  <h2>Privacy</h2>
+  <ul>
+    <li>This site has no sign-up, no log-in, no cookies of its own and no visitor analytics. Saved cams are kept only in your browser's storage (localStorage) and are never sent to a server.</li>
+    <li>Searches are handled entirely in your browser and are not sent anywhere.</li>
+    <li>Videos load in YouTube's privacy-enhanced mode (youtube-nocookie.com). Once a video plays, YouTube may process information under its own policy; see the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
+    <li>Fonts load from the jsDelivr CDN, which may receive your browser's IP address.</li>
+    <li>Weather, waves and water temperature are fetched hourly by our build server and published here as a file. Your browser never contacts a weather provider, and we do not use your location.</li>
+    <li>When you go to a booking site, that site's privacy policy applies.</li>
+    <li>Korean ski resorts marked "Official webcam" are links to each resort's own website. That site's privacy policy applies, and we do not fetch or re-show its video.</li>
+  </ul>
+
+  <h2 id="ads">Ads and cookies</h2>
+  <ul>
+    <li>This site may show Google AdSense ads. They appear only on list and guide pages, labelled "Ad", and never on pages where video plays.</li>
+    <li>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</li>
+    <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.</li>
+    <li>You may opt out of personalised advertising in <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a>. You can opt out of other third-party vendors' cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">www.aboutads.info</a>.</li>
+    <li>See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use its services</a>.</li>
+    <li>Visitors in the European Economic Area, the UK and Switzerland are asked for consent through a Google-certified consent management platform before ad cookies are used.</li>
+  </ul>
+
+  <h2 id="contact">Contact</h2>
+  <p>For corrections, removal requests, advertising or partnerships, please open an issue on <a href="https://github.com/lst914-create/world-livecam/issues" target="_blank" rel="noopener">GitHub Issues</a>. We reply as soon as we can.</p>
+
+  <h2>Please note</h2>
+  <ul>
+    <li>Live streams usually run a few seconds to a minute behind. A stream may not play if a camera breaks or a broadcast stops.</li>
+    <li>Weather and crowd levels shown here are for reference only. Check official local information before making travel decisions.</li>
+  </ul>
+
+  <h2>Open data and open source</h2>
+  <ul>
+    <li><a href="https://github.com/orioncactus/pretendard" target="_blank" rel="noopener">Pretendard</a> font — SIL Open Font License 1.1</li>
+    <li><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> world map data — public domain</li>
+    <li><a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (Norwegian Meteorological Institute) weather data — CC BY 4.0 (current weather, 4-day forecast and estimated snowfall at ski resorts; converted to icons and short descriptions, with snowfall estimated from precipitation at or below 0.5°C)</li>
+    <li><a href="https://polar.ncep.noaa.gov/waves/" target="_blank" rel="noopener">NOAA WAVEWATCH III</a> wave height — global wave model of the US National Oceanic and Atmospheric Administration, via <a href="https://www.pacioos.hawaii.edu/" target="_blank" rel="noopener">PacIOOS</a> (Korean beaches; offshore 0.5° grid)</li>
+    <li><a href="https://coralreefwatch.noaa.gov/" target="_blank" rel="noopener">NOAA Coral Reef Watch</a> 5 km satellite sea surface temperature — Korean beaches (may lag 1–2 days)</li>
+    <li><a href="https://github.com/talkjs/country-flag-emoji-polyfill" target="_blank" rel="noopener">Twemoji Country Flags</a> — flag graphics © Twitter, Inc. and others, CC-BY 4.0</li>
+  </ul>
+</div>
+<div data-l="ko" lang="ko">
+  
   <h1>서비스 소개 · 저작권 및 개인정보 안내</h1>
-  <p class="lead">거기어때는 세계 관광지의 지금 모습을 보여주는 안내 사이트입니다. 영상은 직접 촬영하거나 보관하지 않고, 각 채널이 YouTube에 공개한 라이브 방송을 YouTube 공식 플레이어로 보여줍니다.</p>
+  <p class="lead">ViewMundo는 세계 관광지의 지금 모습을 보여주는 안내 사이트입니다. 영상은 직접 촬영하거나 보관하지 않고, 각 채널이 YouTube에 공개한 라이브 방송을 YouTube 공식 플레이어로 보여줍니다.</p>
 
   <h2>영상 출처와 저작권</h2>
   <ul>
@@ -45,7 +132,7 @@
 
   <h2>여행 예약 링크와 광고</h2>
   <ul>
-    <li>재생 화면 아래 ‘여행 준비’의 숙소·투어 버튼은 Booking.com, 마이리얼트립 같은 예약 사이트의 검색 결과로 연결됩니다. 일부는 제휴 링크일 수 있으며, 그 링크로 예약하면 거기어때가 수수료를 받을 수 있습니다. 이용자가 내는 금액은 같습니다.</li>
+    <li>재생 화면 아래 ‘여행 준비’의 숙소·투어 버튼은 Booking.com, 마이리얼트립 같은 예약 사이트의 검색 결과로 연결됩니다. 일부는 제휴 링크일 수 있으며, 그 링크로 예약하면 ViewMundo가 수수료를 받을 수 있습니다. 이용자가 내는 금액은 같습니다.</li>
     <li>광고를 싣게 되면 목록 화면에만 ‘광고’ 표시와 함께 넣습니다. 영상이 재생되는 화면과 플레이어 주변에는 광고를 넣지 않습니다.</li>
     <li>광고·제휴 문의는 아래 GitHub 이슈로 받습니다.</li>
   </ul>
@@ -62,7 +149,7 @@
     <li>국내 스키장 중 ‘공식 웹캠’ 표시가 있는 곳은 각 리조트 홈페이지로 연결되는 링크입니다. 그 사이트의 개인정보 처리방침이 적용되며, 이 사이트는 그 영상을 가져오거나 다시 보여 주지 않습니다.</li>
   </ul>
 
-  <h2 id="ads">광고와 쿠키</h2>
+  <h2 id="ads-ko">광고와 쿠키</h2>
   <ul>
     <li>이 사이트에는 Google AdSense 광고가 게재될 수 있습니다. 광고는 목록·안내 화면에만 ‘광고’ 표시와 함께 싣고, 영상이 재생되는 화면에는 싣지 않습니다.</li>
     <li>Google을 비롯한 제3자 광고 제공업체는 쿠키를 사용해 사용자가 이 사이트나 다른 웹사이트를 이전에 방문한 기록을 바탕으로 광고를 게재합니다.</li>
@@ -72,7 +159,7 @@
     <li>유럽경제지역(EEA), 영국, 스위스 방문자에게는 광고 쿠키를 쓰기 전에 Google이 인증한 동의 관리 도구로 동의를 받습니다.</li>
   </ul>
 
-  <h2 id="contact">문의</h2>
+  <h2 id="contact-ko">문의</h2>
   <p>정보 수정, 영상 제외 요청, 광고·제휴 문의는 <a href="https://github.com/lst914-create/world-livecam/issues" target="_blank" rel="noopener">GitHub 이슈</a>에 남겨 주세요. 확인하는 대로 답변드립니다.</p>
 
   <h2>참고 사항</h2>
@@ -90,8 +177,13 @@
     <li><a href="https://coralreefwatch.noaa.gov/" target="_blank" rel="noopener">NOAA Coral Reef Watch</a> 위성 수온 5km — 국내 바다 화면 (위성 관측이라 1~2일 늦을 수 있음)</li>
     <li><a href="https://github.com/talkjs/country-flag-emoji-polyfill" target="_blank" rel="noopener">Twemoji Country Flags</a> — 국기 그래픽 © Twitter, Inc. 외, CC-BY 4.0</li>
   </ul>
+</div>
 </main>
 
-<footer class="foot"><div class="wrap"><a class="logo" href="./">거기<b>어때</b></a></div></footer>
+<footer class="foot"><div class="wrap"><a class="logo" href="./">View<b>Mundo</b></a></div></footer>
+<script>
+  // ?lang= 로 들어오면 그 선택을 사이트 전체에 기억한다
+  (function () { var q = new URLSearchParams(location.search).get('lang'); if (q === 'ko' || q === 'en') try { localStorage.setItem('lang', q); } catch (e) {} })();
+</script>
 </body>
 </html>

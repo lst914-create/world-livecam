@@ -1,31 +1,108 @@
 {
-  "note": "수익화 설정. params의 빈 값에 각 제휴 프로그램에서 받은 ID를 넣으면 링크에 붙는다. 하나라도 채워지면 제휴 고지 문구가 자동으로 나온다. adsenseClient를 비워 두면 광고는 나오지 않는다.",
-  "disclosure": "일부 링크는 제휴 링크입니다. 이 링크로 예약하면 거기어때가 수수료를 받을 수 있으며, 이용자가 내는 금액은 같습니다.",
+  "note": "수익화 설정. params의 빈 값에 각 제휴 프로그램에서 받은 ID를 넣으면 링크에 붙는다(Booking.com aid, GetYourGuide partner_id 등). 하나라도 채워지면 제휴 고지 문구가 자동으로 나온다. links의 _en 묶음은 영어 화면용. adsenseClient를 비워 두면 광고는 나오지 않는다.",
+  "disclosure": "일부 링크는 제휴 링크입니다. 이 링크로 예약하면 ViewMundo가 수수료를 받을 수 있으며, 이용자가 내는 금액은 같습니다.",
   "site": {
     "domain": "",
-    "domainNote": "개인 도메인(예: geogi.live)을 사면 여기에 넣는다. 배포 때 CNAME과 주소(canonical·사이트맵)가 이 도메인으로 바뀐다. 애드센스는 github.io 주소로는 신청할 수 없다."
+    "domainNote": "개인 도메인(예: viewmundo.com)을 사면 여기에 넣는다. 배포 때 CNAME과 주소(canonical·사이트맵)가 이 도메인으로 바뀐다. 애드센스는 github.io 주소로는 신청할 수 없다."
   },
   "partners": {
-    "stay": { "site": "Booking.com", "url": "https://www.booking.com/searchresults.ko.html?ss={q}", "params": { "aid": "" } },
-    "tour": { "site": "마이리얼트립", "url": "https://www.myrealtrip.com/search?q={q}", "params": {} }
+    "stay": {
+      "site": "Booking.com",
+      "url": "https://www.booking.com/searchresults.ko.html?ss={q}",
+      "params": {
+        "aid": ""
+      },
+      "url_en": "https://www.booking.com/searchresults.html?ss={q}"
+    },
+    "tour": {
+      "site": "마이리얼트립",
+      "url": "https://www.myrealtrip.com/search?q={q}",
+      "params": {}
+    },
+    "tour_en": {
+      "site": "GetYourGuide",
+      "url": "https://www.getyourguide.com/s/?q={q}",
+      "params": {
+        "partner_id": ""
+      }
+    }
   },
   "links": {
     "world": [
-      { "partner": "stay", "label": "숙소 찾기", "q": "{city}" },
-      { "partner": "tour", "label": "투어·입장권", "q": "{city}" }
+      {
+        "partner": "stay",
+        "label": "숙소 찾기",
+        "q": "{city}"
+      },
+      {
+        "partner": "tour",
+        "label": "투어·입장권",
+        "q": "{city}"
+      }
+    ],
+    "world_en": [
+      {
+        "partner": "stay",
+        "label": "Find a hotel",
+        "q": "{city}"
+      },
+      {
+        "partner": "tour_en",
+        "label": "Tours & tickets",
+        "q": "{city}"
+      }
     ],
     "ski": [
-      { "partner": "tour", "label": "리프트권·렌탈", "q": "{name} 리프트권" },
-      { "partner": "stay", "label": "주변 숙소", "q": "{name}" }
+      {
+        "partner": "tour",
+        "label": "리프트권·렌탈",
+        "q": "{name} 리프트권"
+      },
+      {
+        "partner": "stay",
+        "label": "주변 숙소",
+        "q": "{name}"
+      }
+    ],
+    "ski_en": [
+      {
+        "partner": "stay",
+        "label": "Hotels nearby",
+        "q": "{name}, South Korea"
+      }
     ],
     "sea": [
-      { "partner": "stay", "label": "주변 숙소", "q": "{name}" },
-      { "partner": "tour", "label": "주변 즐길 거리", "q": "{name}" }
+      {
+        "partner": "stay",
+        "label": "주변 숙소",
+        "q": "{name}"
+      },
+      {
+        "partner": "tour",
+        "label": "주변 즐길 거리",
+        "q": "{name}"
+      }
+    ],
+    "sea_en": [
+      {
+        "partner": "stay",
+        "label": "Hotels nearby",
+        "q": "{name}, South Korea"
+      },
+      {
+        "partner": "tour_en",
+        "label": "Things to do",
+        "q": "{name}"
+      }
     ]
   },
   "ads": {
     "adsenseClient": "",
     "adsenseNote": "애드센스 게시자 ID(ca-pub-로 시작). 넣으면 배포 때 사이트 확인 태그와 ads.txt가 자동으로 만들어진다. 광고 단위를 만든 뒤 slots에 ID를 넣으면 광고가 나온다.",
-    "slots": { "home": "", "list": "" }
-  }
+    "slots": {
+      "home": "",
+      "list": ""
+    }
+  },
+  "disclosure_en": "Some links are affiliate links. If you book through them, ViewMundo may earn a commission at no extra cost to you."
 }

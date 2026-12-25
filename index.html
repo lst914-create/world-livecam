@@ -1,23 +1,27 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>거기어때 — 세계 관광지 라이브 카메라</title>
-<meta name="description" content="전 세계 주요 관광지의 공식 라이브 카메라를 나라와 도시별로 모아 보여줍니다.">
+<title>ViewMundo — Live cams from landmarks around the world</title>
+<meta name="description" content="Watch official live cams from famous places around the world, by country and city, with local time and weather.">
 <meta name="theme-color" content="#0c0d10">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="거기어때">
+<meta name="apple-mobile-web-app-title" content="ViewMundo">
 <link rel="canonical" href="https://lst914-create.github.io/world-livecam/">
+<link rel="alternate" hreflang="en" href="https://lst914-create.github.io/world-livecam/?lang=en">
+<link rel="alternate" hreflang="ko" href="https://lst914-create.github.io/world-livecam/?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://lst914-create.github.io/world-livecam/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="거기어때">
-<meta property="og:title" content="거기어때 — 세계 관광지 라이브 카메라">
-<meta property="og:description" content="나라와 도시를 고르면 그곳 관광지의 공식 라이브 카메라를 바로 볼 수 있습니다.">
+<meta property="og:site_name" content="ViewMundo">
+<meta property="og:title" content="ViewMundo — See the world right now">
+<meta property="og:description" content="Pick a country, then a city, and watch official live cams from its landmarks right now.">
 <meta property="og:url" content="https://lst914-create.github.io/world-livecam/">
 <meta property="og:image" content="https://lst914-create.github.io/world-livecam/og.png">
-<meta property="og:locale" content="ko_KR">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -26,12 +30,13 @@
 <body>
 <header class="top">
   <div class="wrap bar">
-    <a class="logo" href="#">거기<b>어때</b></a>
-    <nav class="topnav" aria-label="바로가기"><a href="#">세계</a><a href="#kr">국내 스키·바다</a><a href="guide/">여행지 안내</a></nav>
+    <a class="logo" href="#">View<b>Mundo</b></a>
+    <nav class="topnav" aria-label="Shortcuts"><a href="#" data-ko="세계">World</a><a href="#kr" data-ko="국내 스키·바다">Korea Ski &amp; Sea</a><a href="guide/" data-ko="여행지 안내">Travel guide</a></nav>
     <div class="search">
-      <input id="q" type="search" placeholder="나라, 도시, 관광지 검색" autocomplete="off" aria-label="검색">
+      <input id="q" type="search" placeholder="Search countries, cities, places" data-ko-placeholder="나라, 도시, 관광지 검색" autocomplete="off" aria-label="Search">
       <div class="results" id="results" hidden></div>
     </div>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="ko" lang="ko">한국어</button></div>
   </div>
 </header>
 
@@ -41,25 +46,25 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="logo" href="#">거기<b>어때</b></a>
-        <p>세계 관광지의 지금 모습을 공식 라이브 카메라로 보여줍니다.<br>영상은 각 채널의 YouTube 플레이어로 재생됩니다.</p>
+        <a class="logo" href="#">View<b>Mundo</b></a>
+        <p data-ko="세계 관광지의 지금 모습을 공식 라이브 카메라로 보여줍니다.<br>영상은 각 채널의 YouTube 플레이어로 재생됩니다.">Famous places around the world, right now, through official live cams.<br>Video plays in each channel's own YouTube player.</p>
       </div>
       <div>
-        <h4>운영 원칙</h4>
+        <h4 data-ko="운영 원칙">How we work</h4>
         <ul>
-          <li>방송사, 언론사, 관광청, 지자체, 시설 공식 채널, 카메라를 직접 운영하는 업체의 영상만 씁니다.</li>
-          <li>임베드가 허용된 영상만 YouTube 공식 플레이어로 재생합니다.</li>
-          <li>영상을 저장, 캡처, 재송출하지 않고 플레이어를 가리거나 바꾸지 않습니다.</li>
+          <li data-ko="방송사, 언론사, 관광청, 지자체, 시설 공식 채널, 카메라를 직접 운영하는 업체의 영상만 씁니다.">We only use streams from broadcasters, news outlets, tourism boards, local governments, official venue channels and companies that run their own cameras.</li>
+          <li data-ko="임베드가 허용된 영상만 YouTube 공식 플레이어로 재생합니다.">We only show videos whose owners allow embedding, in the official YouTube player.</li>
+          <li data-ko="영상을 저장, 캡처, 재송출하지 않고 플레이어를 가리거나 바꾸지 않습니다.">We never store, capture or rebroadcast video, and never cover or alter the player.</li>
         </ul>
       </div>
     </div>
-    <p class="small"><a href="guide/" style="text-decoration:underline">여행지 안내</a> · <a href="about.html" style="text-decoration:underline">서비스 소개 · 저작권 및 개인정보 안내 · 문의</a></p>
-    <p class="small">카메라 목록 기준일 <span id="updated"></span> · 라이브 영상은 보통 수 초에서 1분 정도 늦게 보입니다.</p>
+    <p class="small"><a href="guide/" style="text-decoration:underline" data-ko="여행지 안내">Travel guide</a> · <a href="about.html" style="text-decoration:underline" data-ko="서비스 소개 · 저작권 및 개인정보 안내 · 문의">About · Copyright &amp; privacy · Contact</a></p>
+    <p class="small"><span data-ko="카메라 목록 기준일">Cam list updated</span> <span id="updated"></span> · <span data-ko="라이브 영상은 보통 수 초에서 1분 정도 늦게 보입니다.">Live streams usually run a few seconds to a minute behind.</span></p>
   </div>
   <p class="wrap credit" id="windy-credit" hidden>Webcams provided by <a href="https://www.windy.com/" target="_blank" rel="noopener">windy.com</a> &mdash; <a href="https://www.windy.com/webcams/add" target="_blank" rel="noopener">add a webcam</a></p>
 </footer>
 
-<noscript><p class="wrap empty">이 사이트는 자바스크립트가 켜져 있어야 카메라를 보여 줄 수 있습니다.</p></noscript>
+<noscript><p class="wrap empty">This site needs JavaScript to show the cams. · 이 사이트는 자바스크립트가 켜져 있어야 카메라를 보여 줄 수 있습니다.</p></noscript>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script src="app.js"></script>
 </body>

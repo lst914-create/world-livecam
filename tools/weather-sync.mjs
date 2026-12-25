@@ -10,7 +10,7 @@
 // 실행: node tools/weather-sync.mjs   (키 필요 없음)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
-const UA = 'geogieottae/1.0 (+https://github.com/lst914-create/world-livecam)';
+const UA = 'viewmundo/1.0 (+https://github.com/lst914-create/world-livecam)';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const key = p => `${p.lat.toFixed(2)},${p.lon.toFixed(2)}`;
 const r1 = v => (v == null || Number.isNaN(v) ? null : Math.round(v * 10) / 10);
