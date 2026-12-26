@@ -4,12 +4,14 @@
 // 만드는 것 (out 폴더 안)
 // - 영어(기본): guide/index.html, guide/{나라}/index.html, guide/kr/index.html
 // - 한국어:     ko/guide/... (같은 구성). 두 언어 페이지는 hreflang으로 서로 연결한다.
+// - content/country/{나라}.{en|ko}.md 가 있으면 나라 페이지에 긴 안내 글로 넣는다
+// - content/articles/{slug}.{en|ko}.md 는 guide/articles/{slug}/ 글 페이지가 된다 (머리에 title:, desc:, date: 줄)
 // - sitemap.xml, robots.txt(사이트맵 줄 추가)
 // - monetize.json의 site.domain이 있으면 CNAME, ads.adsenseClient가 있으면 ads.txt
 // - index.html·about.html의 주소(canonical·og)를 실제 주소로 바꾸고, 애드센스 확인 태그를 넣는다
 //
 // 실행: node tools/build-pages.mjs [out]   (기본 out은 _site. 로컬에서 볼 때는 . 을 주면 된다)
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const OUT = process.argv[2] || '_site';
@@ -104,6 +106,44 @@ ${adBlock(L)}
 `;
 }
 
+// ---- 직접 쓴 긴 글 (content/) ----
+// 아주 작은 마크다운: ## / ### 제목, - 목록, 빈 줄로 문단, **굵게**, [글](주소)
+// 주소 앞 app:#... 은 라이브 화면, guide:japan 은 나라 안내, article:slug 는 다른 글로 바꾼다
+function readMd(f) {
+  if (!existsSync(f)) return null;
+  const raw = readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
+  const meta = {}; let body = raw;
+  const m = raw.match(/^---\n([\s\S]*?)\n---\n/);
+  if (m) { for (const line of m[1].split('\n')) { const i = line.indexOf(':'); if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim(); } body = raw.slice(m[0].length); }
+  return { meta, body };
+}
+function md(src, link) {
+  const inline = t => esc(t)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, txt, url) => `<a href="${link(url.replace(/&amp;/g, '&'))}">${txt}</a>`);
+  const out = []; let list = null, para = [];
+  const flush = () => { if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; } if (list) { out.push(`<ul>${list.map(li => `<li>${inline(li.t)}${li.sub.length ? `<ul>${li.sub.map(x => `<li>${inline(x)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>`); list = null; } };
+  for (const line of src.split('\n')) {
+    const t = line.trim();
+    if (!t) { flush(); continue; }
+    let h;
+    if ((h = t.match(/^(#{2,3})\s+(.*)$/))) { flush(); out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`); continue; }
+    if (t.startsWith('- ')) {
+      if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; }
+      if (/^\s{2,}- /.test(line) && list?.length) list[list.length - 1].sub.push(t.slice(2)); // 들여 쓴 줄은 한 단계 아래 목록
+      else (list ||= []).push({ t: t.slice(2), sub: [] });
+      continue;
+    }
+    if (list) flush();
+    para.push(t);
+  }
+  flush();
+  return out.join('\n');
+}
+const articleSlugs = existsSync('content/articles')
+  ? [...new Set(readdirSync('content/articles').filter(f => f.endsWith('.md')).map(f => f.replace(/\.(en|ko)\.md$/, '')))].sort()
+  : [];
+
 const crumb = (L, items) => `<nav class="crumb" aria-label="${L.t('위치', 'Breadcrumb')}">${items.map(([t, h]) => h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`).join('<i>/</i>')}</nav>`;
 const pages = [];
 const write = (path, html) => { const f = join(OUT, path); mkdirSync(join(f, '..'), { recursive: true }); writeFileSync(f, html); pages.push(path.replace(/index\.html$/, '')); };
@@ -111,6 +151,13 @@ const write = (path, html) => { const f = join(OUT, path); mkdirSync(join(f, '..
 function build(L) {
   const P = L.prefix, up = L.ko ? '../' : ''; // ko/ 아래는 한 단계 더 깊다
   const app = (root, hash = '') => `${root}${L.ko ? '?lang=ko' : '?lang=en'}${hash}`;
+  // depth: 글이 놓인 곳에서 guide/ 까지 올라가는 경로
+  const linker = (root, toGuide) => url =>
+    url.startsWith('app:') ? app(root, url.slice(4))
+    : url.startsWith('guide:') ? `${toGuide}${url.slice(6)}/`
+    : url.startsWith('article:') ? `${toGuide}articles/${url.slice(8)}/`
+    : esc(url);
+  const article = (slug) => readMd(`content/articles/${slug}.${L.lang}.md`);
 
   // 나라별
   for (const c of feeds.countries) {
@@ -120,6 +167,9 @@ function build(L) {
     const body = `${crumb(L, [[L.t('홈', 'Home'), app(root)], [L.t('여행지 안내', 'Travel guide'), '../'], [cn]])}
 <h1>${c.flag} ${esc(L.t(`${cn} 라이브 카메라와 여행 안내`, `${cn} live cams & travel guide`))}</h1>
 <p class="guide">${esc(L.gCountry(c.id))}</p>
+${(() => { const a = readMd(`content/country/${c.id}.${L.lang}.md`); return a ? `<article class="g-article">
+${md(a.body, linker(root, '../'))}
+</article>` : ''; })()}
 <p class="g-meta">${esc(L.region(c.region))} · ${L.t(`도시 ${c.cities.length}곳 · 공식 라이브 카메라 ${n}대`, `${plural(c.cities.length, 'city', 'cities')} · ${plural(n, 'official live cam')}`)} · <a href="${app(root, '#' + c.id)}">${L.t('라이브 지도에서 보기 →', 'Open on the live map →')}</a></p>
 ${c.cities.map(ci => { const cin = L.city(c, ci); return `<section class="g-city" id="${ci.id}">
   <h2>${esc(cin)}</h2>
@@ -156,6 +206,21 @@ ${korea.sections.map(s0 => { const sec = L.section(s0); return `<section class="
         'Ski resort webcams such as Alpensia, Mona Yongpyong and High1, and beach live cams in Gangneung, Busan and Ulleungdo, with snowfall, wave height and water temperature.'), body }));
   }
 
+  // 긴 글
+  for (const slug of articleSlugs) {
+    const a = article(slug);
+    if (!a) continue;
+    const root = up + '../../../';
+    const body = `${crumb(L, [[L.t('홈', 'Home'), app(root)], [L.t('여행지 안내', 'Travel guide'), '../../'], [a.meta.title]])}
+<article class="g-article g-post">
+<h1>${esc(a.meta.title)}</h1>
+${a.meta.date ? `<p class="g-meta">${esc(a.meta.date)} · ${SITE}</p>` : ''}
+${md(a.body, linker(root, '../../'))}
+</article>`;
+    write(`${P}guide/articles/${slug}/index.html`, page(L, { path: `guide/articles/${slug}/`, root,
+      title: `${a.meta.title} | ${SITE}`, desc: (a.meta.desc || '').slice(0, 155), body }));
+  }
+
   // 안내 첫 화면
   {
     const root = up + '../';
@@ -164,6 +229,7 @@ ${korea.sections.map(s0 => { const sec = L.section(s0); return `<section class="
 <h1>${L.t('여행지 안내', 'Travel guide')}</h1>
 <p class="guide">${L.t('가기 전에 지금 그곳의 날씨와 붐비는 정도를 눈으로 확인해 보세요. 나라마다 시차와 여행하기 좋은 철, 카메라로 보기 좋은 시간을 정리했습니다.',
   'See the weather and the crowds with your own eyes before you go. For each country we note the time difference, the best season to visit and the best time to watch the cams.')}</p>
+${articleSlugs.length ? `<section class="g-city"><h2>${L.t('읽을거리', 'Articles')}</h2><ul class="g-list">${articleSlugs.map(slug => { const a = article(slug); return a ? `<li><a href="articles/${slug}/"><b>${esc(a.meta.title)}</b></a><p>${esc(a.meta.desc || '')}</p></li>` : ''; }).join('')}</ul></section>` : ''}
 ${regions.map(r => `<section class="g-city"><h2>${esc(L.region(r))}</h2><ul class="g-list">${feeds.countries.filter(c => c.region === r).map(c =>
   `<li><a href="${c.id}/"><b>${c.flag} ${esc(L.country(c))}</b></a><span>${esc(c.cities.map(ci => L.city(c, ci)).join(' · '))}</span><p>${esc(L.gCountry(c.id))}</p></li>`).join('')}</ul></section>`).join('\n')}
 ${korea ? `<section class="g-city"><h2>🇰🇷 ${L.t('국내 스키장·해수욕장', 'South Korea: ski resorts &amp; beaches')}</h2><p>${L.t('스키장 슬로프와 동해·남해 바다를 예상 적설, 파도, 수온과 함께 봅니다.', 'Ski slopes and the east and south coasts, with expected snowfall, waves and water temperature.')} <a href="kr/">${L.t('국내 안내 보기 →', 'Open the Korea guide →')}</a></p></section>` : ''}`;

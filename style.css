@@ -281,6 +281,16 @@ h1,h2,h3{letter-spacing:-.025em;margin:0}
 .g-list li{padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .g-list li span{display:block;color:var(--mute);font-size:13px;margin:4px 0 6px}
 .g-list li p{margin:0;font-size:14px;line-height:1.6}
+/* 직접 쓴 긴 글 */
+.g-article{max-width:760px;line-height:1.8;font-size:16px;margin:0 0 24px}
+.g-article h2{font-size:21px;margin:30px 0 10px;letter-spacing:-.01em}
+.g-article h3{font-size:17px;margin:22px 0 8px}
+.g-article p{margin:0 0 14px}
+.g-article ul{margin:0 0 16px;padding-left:20px}
+.g-article li{margin:0 0 8px}
+.g-article li ul{margin:8px 0 0;padding-left:18px}
+.g-article a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}
+.g-post h1{margin-bottom:6px}
 /* 언어 전환 */
 .lang{display:flex;gap:2px;padding:3px;border:1px solid var(--line,#2a2c33);border-radius:999px;flex:none}
 .lang button{font:inherit;font-size:12px;font-weight:600;padding:5px 9px;border:0;border-radius:999px;background:none;color:var(--mute,#9aa0ab);cursor:pointer}
