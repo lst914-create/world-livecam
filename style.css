@@ -420,3 +420,37 @@ h1,h2,h3{letter-spacing:-.025em;margin:0}
 .t-check small{display:block;font-size:12px;color:var(--mute);margin-top:3px;text-decoration:none}
 .t-tip{margin-top:16px;background:rgba(255,196,107,.08);border:1px solid rgba(255,196,107,.25);border-radius:12px;padding:10px 14px;font-size:14px}
 .t-area .btn,.t-actions .btn{flex-direction:column;justify-content:center;height:auto;min-height:44px;padding:6px 16px;border-radius:14px}
+.ny-live{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:8px 0 28px}
+.ny-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.ny-k{margin:0;color:var(--acc);font-weight:700;font-size:14px;letter-spacing:.02em}
+.ny-head h2{margin:2px 0 0;font-size:clamp(22px,3vw,30px)}
+.ny-spot{margin:2px 0 0;color:var(--mute);font-size:14px}
+.ny-cd{margin:0;font-size:clamp(30px,5vw,48px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ny-player{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.ny-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ny-note{margin:12px 0 0;line-height:1.6}
+.ny-note:empty{display:none}
+.ny-ctl{margin:10px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ny-ctl small{color:var(--mute);font-size:12px}
+.ny-h2{font-size:21px;margin:28px 0 10px}
+.ny-tl{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:6px}
+.ny-tl li{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.ny-tl li.past{opacity:.5}
+.ny-tl li.next{border-color:var(--acc)}
+.ny-tl li.now{border-color:#ffc46b;background:rgba(255,196,107,.08)}
+.ny-tl time{font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}
+.ny-tl div{display:flex;flex-wrap:wrap;gap:6px 14px}
+.ny-c{display:inline-flex;align-items:center;gap:6px}
+.ny-play{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:11px;cursor:pointer;padding:0}
+.ny-play:hover{border-color:var(--acc);color:var(--acc)}
+@media (max-width:560px){.ny-tl li{grid-template-columns:1fr;gap:6px}.ny-live{padding:12px}}
+.nyb{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(120deg,rgba(255,75,62,.16),rgba(255,196,107,.12));border:1px solid rgba(255,196,107,.3)}
+.nyb em{font-style:normal;font-size:30px}
+.nyb span{flex:1;display:flex;flex-direction:column;gap:2px}
+.nyb b{font-size:18px}
+.nyb small{color:var(--mute);font-size:14px}
+.nyb i{font-style:normal;font-size:22px;color:var(--acc)}
+.lc-days li>span:first-of-type{font-size:13px;line-height:1.3;color:var(--mute)}
+.lc-days em{font-style:normal;font-size:24px;line-height:1.2}
+.g-spots li .ny-play{align-self:center}
+.g-city h2 a{color:inherit}

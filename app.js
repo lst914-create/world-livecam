@@ -485,6 +485,7 @@
       </div>
       <div class="mosaic">${feat.slice(0, 6).map(s => `<a href="${link(s)}">${tile(s)}</a>`).join('')}</div>
     </div></section>
+    ${nyBanner()}
     ${tripStrip()}
     ${nowSection()}
     <section class="wrap sec" id="vis-home" hidden></section>
@@ -866,6 +867,14 @@
       ${affOn() ? `<p class="credit">${disclosure()}</p>` : ''}
     </section>
     ${adSlot('list')}`;
+  }
+  // 12월 15일~1월 1일: 새해 카운트다운 페이지 안내
+  function nyBanner() {
+    const d = new Date(), m = d.getMonth(), day = d.getDate();
+    if (!((m === 11 && day >= 15) || (m === 0 && day <= 1))) return '';
+    const y = m === 11 ? d.getFullYear() + 1 : d.getFullYear();
+    return `<section class="wrap sec"><a class="nyb" href="${KO ? 'ko/' : ''}guide/new-year/"><em>🎆</em><span><b>${tr(`${y} 새해 카운트다운 라이브`, `New Year ${y} countdown live`)}</b>
+      <small>${tr('시드니부터 뉴욕까지, 자정을 맞는 도시의 라이브 카메라를 순서대로 자동으로 보여 줍니다.', 'From Sydney to New York, watch each city reach midnight on its live cam, automatically.')}</small></span><i>→</i></a></section>`;
   }
   function krBanner() {
     if (!kr) return '';
