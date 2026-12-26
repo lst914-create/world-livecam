@@ -97,7 +97,7 @@
     ]
   },
   "ads": {
-    "adsenseClient": "",
+    "adsenseClient": "ca-pub-4182318283479507",
     "adsenseNote": "애드센스 게시자 ID(ca-pub-로 시작). 넣으면 배포 때 사이트 확인 태그와 ads.txt가 자동으로 만들어진다. 광고 단위를 만든 뒤 slots에 ID를 넣으면 광고가 나온다.",
     "slots": {
       "home": "",
