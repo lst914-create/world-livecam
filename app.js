@@ -21,7 +21,7 @@
   // 메인 화면에 먼저 보여줄 대표 카메라(영상 ID)
   const FEATURED = ['dfVK7ld38Ys', 'ZxCeWQ3Lcig', 'nviU2HYj-Jc', 'J3xHBUgWRqc', '5uZa3-RMFos', 'IcTMxC_k57A', '6OgYfTMOmhY'];
 
-  let data, all = [], kr = null, kAll = [], mon = null, guide = null, views = [], region = '전체', player = null, ytResolve;
+  let data, all = [], kr = null, kAll = [], mon = null, guide = null, views = [], tripGuide = null, region = '전체', player = null, ytResolve;
   const apiReady = new Promise(r => (ytResolve = r));
   window.onYouTubeIframeAPIReady = () => ytResolve();
   // iframe_api가 이 파일보다 먼저 다 받아졌으면 위 콜백은 불리지 않는다
@@ -292,26 +292,108 @@
     return `<div class="t-now"><span class="wx-ic">${ic}</span><b>${deg(d.c.t)}</b><span>${esc(tx)} · ${tr('체감', 'feels like')} ${deg(d.c.a)}</span></div>
       <ul class="wx-days">${days}</ul><p class="t-note">${note}</p>`;
   }
-  function tripCard(t) {
-    const pl = tripPlace(t);
-    if (!pl) return '';
-    const { c, ci } = pl, st = tripStatus(t, ci.tz), to = t.to || t.from, n = dayDiff(t.from, to) + 1;
+  // 탭: 개요 · 코스 · 숙소 · 준비물 (trip-guide.json: 숙소 지역·2일 코스·나라별 플러그/통화)
+  const tripTab = {};
+  const L2 = o => (o ? (KO ? o.ko : o.en) || '' : '');
+  const addDays = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  function stayUrl(q, t) {
+    const u = new URL(tripUrl('stay', q) || 'https://www.booking.com/searchresults.html');
+    const to = t.to && t.to > t.from ? t.to : addDays(t.from, 1);
+    u.searchParams.set('checkin', t.from); u.searchParams.set('checkout', to);
+    return u.href;
+  }
+  function tabOverview(t, c, ci) {
     const d = wxGet(wxKey(ci)), vs = views.filter(v => v.cams.some(p => p.startsWith(`${c.id}/${ci.id}/`)));
-    const live = ci.spots.filter(x => x.type !== 'windy');
-    return `<article class="tcard" id="trip-${esc(t.id)}">
-      <div class="t-head"><div><h2>${c.flag} ${esc(ci.name)}<small>${esc(c.name)}</small></h2>
-        <p>${dfmt(t.from)}${to !== t.from ? ` – ${dfmt(to)}` : ''} · ${tr(`${n}일`, `${n} day${n > 1 ? 's' : ''}`)}</p></div>
-        <span class="t-badge ${st.cls}">${st.text}</span></div>
-      <dl class="t-facts"><div><dt>${tr('현지 시각', 'Local time')}</dt><dd><b data-tz="${esc(ci.tz)}" data-big="1">${local(ci.tz).t}</b></dd></div>
+    return `<dl class="t-facts"><div><dt>${tr('현지 시각', 'Local time')}</dt><dd><b data-tz="${esc(ci.tz)}" data-big="1">${local(ci.tz).t}</b></dd></div>
         <div><dt>${tr('시차', 'Time difference')}</dt><dd>${gapText(ci.tz)}</dd></div>
         ${d && d.sr ? `<div><dt>${tr('오늘 일출 · 일몰', 'Sunrise · sunset today')}</dt><dd>${d.sr} · ${d.ss}</dd></div>` : ''}</dl>
       <section class="t-sec"><h3>${tr('날씨', 'Weather')}</h3>${d ? tripWx(d, t) : `<p class="wx-off">${wxData ? tr('날씨 정보가 없습니다.', 'No weather for this place.') : tr('날씨를 불러오는 중…', 'Loading weather…')}</p>`}</section>
       ${vs.length && wxData ? `<section class="t-sec"><h3>${tr('오늘 보일까?', 'Visible today?')}</h3><div class="vgrid">${vs.map(visCard).join('')}</div></section>` : ''}
       <section class="t-sec"><h3>${tr(`지금 ${esc(ci.name)} 모습`, `${esc(ci.name)} right now`)}</h3>
         <div class="cams">${ci.spots.slice(0, 4).map(camCard).join('')}</div>
-        ${ci.spots.length > 4 ? `<p class="vc-links"><a href="#${c.id}/${ci.id}">${tr(`카메라 ${ci.spots.length}대 모두 보기 →`, `See all ${ci.spots.length} cams →`)}</a></p>` : ''}</section>
-      ${live[0] ? tripBox(live[0], ci.name) : ''}
-      <p class="vc-links t-foot">${c.snap ? '' : `<a href="${KO ? 'ko/' : ''}guide/${c.id}/">${tr(`${esc(c.name)} 여행 안내 읽기`, `Read the ${esc(c.name)} guide`)}</a>`}<button type="button" class="t-del" data-trip-del="${esc(t.id)}">${tr('이 여행 지우기', 'Remove this trip')}</button></p>
+        ${ci.spots.length > 4 ? `<p class="vc-links"><a href="#${c.id}/${ci.id}">${tr(`카메라 ${ci.spots.length}대 모두 보기 →`, `See all ${ci.spots.length} cams →`)}</a></p>` : ''}</section>`;
+  }
+  const SLOT = { am: ['🌤️', '오전', 'Morning'], pm: ['☀️', '오후', 'Afternoon'], sunset: ['🌇', '해 질 녘', 'Sunset'], night: ['🌃', '밤', 'Evening'] };
+  function tabCourse(t, c, ci) {
+    const g = tripGuide && tripGuide.cities[`${c.id}/${ci.id}`], n = dayDiff(t.from, t.to || t.from) + 1;
+    const d = wxGet(wxKey(ci));
+    const tours = (tripLinks(ci.spots[0]) || []).filter(l => !/booking/i.test(l.site));
+    const tourBtns = tours.length ? `<p class="t-actions">${tours.map(l => `<a class="btn" href="${esc(l.href)}" target="_blank" rel="${relAff()}">${esc(l.label)}<small>${esc(l.site)}</small></a>`).join('')}</p>` : '';
+    if (!g) return `<p class="t-note">${tr(`${esc(ci.name)} 추천 코스는 준비 중입니다. 우선 카메라가 있는 명소부터 둘러보세요.`, `A suggested route for ${esc(ci.name)} is coming soon. Start with the landmarks that have cams.`)}</p>
+      <ol class="t-steps">${ci.spots.filter(x => x.type !== 'windy').map(x => `<li><span class="t-slot">📍</span><div><p>${esc(x.name)}</p><a href="${link(x)}">${tr('지금 모습 보기', 'See it now')} ▶</a></div></li>`).join('')}</ol>
+      ${c.snap ? '' : `<p class="vc-links"><a href="${KO ? 'ko/' : ''}guide/${c.id}/">${tr(`${esc(c.name)} 여행 안내 읽기 →`, `Read the ${esc(c.name)} guide →`)}</a></p>`}${tourBtns}`;
+    const days = g.days.slice(0, Math.max(1, n));
+    return `${days.map((day, i) => `<section class="t-day"><h3>${tr(`${i + 1}일째`, `Day ${i + 1}`)}${n > 1 ? ` <small>${dfmt(addDays(t.from, i))}</small>` : ''}</h3>
+      <ol class="t-steps">${day.map(st => { const [ic, ko, en] = SLOT[st.t] || SLOT.am; const cam = st.c != null && ci.spots[st.c];
+        return `<li><span class="t-slot">${ic}<small>${tr(ko, en)}${st.t === 'sunset' && d && d.ss ? `<br>${tr('일몰', 'sunset')} ${d.ss}` : ''}</small></span><div><p>${esc(L2(st))}</p>${cam ? `<a href="${link(cam)}">${tr('지금 모습 보기', 'See it now')} ▶</a>` : ''}</div></li>`; }).join('')}</ol></section>`).join('')}
+      ${n > g.days.length && g.daytrips ? `<section class="t-day"><h3>${tr('남은 날에는: 당일치기', 'More days: day trips')}</h3><ul class="t-trips">${g.daytrips.map(x => `<li>${x.h ? `<a href="${x.h}">${esc(L2(x))} →</a>` : esc(L2(x))}</li>`).join('')}</ul></section>` : ''}
+      <p class="t-note">${tr('일몰 시각은 오늘 기준이며 여행 날에는 조금 다를 수 있습니다. 예약이 필요한 곳은 미리 확인하세요.', 'Sunset times are for today and shift slightly by your travel dates. Check ahead for places that need booking.')}</p>${tourBtns}`;
+  }
+  function tabStay(t, c, ci) {
+    const g = tripGuide && tripGuide.cities[`${c.id}/${ci.id}`];
+    const areas = g ? g.stay : [{ area: { ko: `${ci.name} 시내`, en: `Central ${ci.name}` }, q: KO ? (ci.alt || ci.name) : ci.name, for: { ko: '도시 중심부에서 찾아보세요.', en: 'Search around the city centre.' } }];
+    return `<p class="t-note" style="margin:0 0 12px">${tr('특정 호텔을 광고하지 않고, 머물기 좋은 지역을 추천합니다. 여행 날짜를 넣은 검색으로 바로 연결되니 가격과 후기를 비교해 고르세요.', 'We recommend areas, not specific hotels. Each button opens a search with your dates already filled in, so you can compare prices and reviews.')}</p>
+      <div class="t-areas">${areas.map((a, i) => `<div class="t-area"><b>${i === 0 && g ? `<span class="t-pick">${tr('추천', 'Top pick')}</span>` : ''}${esc(L2(a.area))}</b><p>${esc(L2(a.for))}</p>
+        <a class="btn" href="${esc(stayUrl(a.q, t))}" target="_blank" rel="${relAff()}">${tr('이 지역 숙소 보기', 'See places to stay')}<small>Booking.com · ${dfmt(t.from)}${t.to && t.to !== t.from ? `–${dfmt(t.to)}` : ''}</small></a></div>`).join('')}</div>
+      <p class="credit">${affOn() ? disclosure() : tr('예약 사이트로 이동합니다.', 'Opens a booking site.')}</p>`;
+  }
+  // 준비물: 나라 정보 + 여행 날 예보(없으면 지금 예보)로 옷차림을 고른다. 체크 상태는 이 브라우저에만.
+  const checks = id => { try { return new Set(JSON.parse(localStorage.getItem('tc:' + id) || '[]')); } catch { return new Set(); } };
+  function tabPack(t, c, ci) {
+    const info = tripGuide && tripGuide.countries[c.id], d = wxGet(wxKey(ci)), done = checks(t.id);
+    const home = KO && c.id === 'korea';
+    const to = t.to || t.from;
+    let wxLine = '', wear = [];
+    if (d) {
+      const inTrip = d.d.filter(x => x.date >= t.from && x.date <= to), use = inTrip.length ? inTrip : d.d;
+      const hi = Math.max(...use.map(x => x.max)), lo = Math.min(...use.map(x => x.min)), rain = use.reduce((a, x) => a + (x.r || 0), 0), snow = use.reduce((a, x) => a + (x.sn || 0), 0);
+      wxLine = `${inTrip.length ? tr('여행 날 예보', 'Forecast for your dates') : tr('지금 예보(앞으로 4일)', 'Current 4-day forecast')}: ${tr('최저', 'low')} ${deg(lo)} · ${tr('최고', 'high')} ${deg(hi)}${rain >= 1 ? ` · ${tr('비', 'rain')} ${Math.round(rain)}mm` : ''}`
+        + (inTrip.length ? '' : ` — ${tr('출발 약 4일 전부터 여행 날짜 예보로 바뀝니다.', 'switches to your dates about four days before you leave.')}`);
+      if (hi >= 28) wear.push(['hot', tr('반팔·통풍 잘 되는 옷', 'Light, breathable clothes')], ['sun', tr('선크림·모자·선글라스', 'Sunscreen, hat and sunglasses')], ['water', tr('물병', 'A water bottle')]);
+      else if (hi >= 20) wear.push(['mild', tr('얇은 긴팔·반팔', 'T-shirts and light long sleeves')]);
+      if (lo <= -3) wear.push(['freeze', tr('두꺼운 패딩', 'A heavy down coat')], ['acc', tr('장갑·목도리·털모자', 'Gloves, scarf and a warm hat')], ['pack', tr('핫팩', 'Hand warmers')]);
+      else if (lo < 5) wear.push(['cold', tr('코트나 두꺼운 재킷, 니트', 'A coat or warm jacket and a sweater')], ['acc', tr('장갑·목도리', 'Gloves and a scarf')]);
+      else if (lo < 10) wear.push(['cold', tr('코트나 두꺼운 재킷, 니트', 'A coat or warm jacket and a sweater')]);
+      else if (lo < 20) wear.push(['cool', tr('가벼운 겉옷(카디건·바람막이)', 'A light jacket or cardigan')]);
+      if (rain >= 1) wear.push(['rain', tr('접이식 우산·방수 신발', 'A folding umbrella and waterproof shoes')]);
+      if (snow >= 1) wear.push(['snow', tr('미끄럼 방지 신발', 'Shoes with good grip for snow and ice')]);
+    }
+    const groups = [
+      [tr('서류와 돈', 'Documents & money'), [
+        home ? ['id', '신분증'] : ['passport', tr('여권(남은 유효기간 확인)', 'Passport (check the expiry date)')],
+        ['booking', tr('항공권·숙소 예약 확인', 'Flight and hotel confirmations')],
+        home ? null : ['ins', tr('여행자 보험', 'Travel insurance')],
+        home ? null : ['card', tr(`해외 결제 카드와 약간의 현지 돈${info ? ` (${info.cur.ko})` : ''}`, `A card that works abroad and some local cash${info ? ` (${info.cur.en})` : ''}`)],
+      ]],
+      [tr('전자기기', 'Electronics'), [
+        ['charger', tr('휴대폰 충전기·보조배터리', 'Phone charger and power bank')],
+        home ? null : ['adapter', info ? `${tr('어댑터', 'Adapter')}: ${tr(`${info.plug}형 · ${info.volt}`, `type ${info.plug} · ${info.volt}`)}` : tr('여행용 어댑터', 'Travel adapter'), info ? L2(info.adapter) : ''],
+        home ? null : ['data', tr('데이터(eSIM·유심·로밍)', 'Mobile data (eSIM, SIM or roaming)')],
+      ]],
+      [tr('옷차림', 'Clothing'), wear.length ? wear : [['layers', tr('겹쳐 입을 옷', 'Layers you can add or remove')]]],
+      [tr('그 밖에', 'Also'), [['meds', tr('상비약(소화제·진통제·밴드)', 'Basic medicines and plasters')], ['shoes', tr('오래 걸어도 편한 신발', 'Comfortable walking shoes')], ['bag', tr('작은 가방(소지품 보관)', 'A small bag for daily essentials')]]],
+    ];
+    const items = groups.map(([h, list]) => [h, list.filter(Boolean)]);
+    const total = items.reduce((a, [, l]) => a + l.length, 0), got = items.reduce((a, [, l]) => a + l.filter(x => done.has(x[0])).length, 0);
+    return `${wxLine ? `<p class="t-wxline">${wxLine}</p>` : ''}
+      <p class="t-prog"><span style="width:${total ? Math.round(got / total * 100) : 0}%"></span></p><p class="t-note" style="margin-top:6px">${tr(`${total}개 중 ${got}개 챙김`, `${got} of ${total} packed`)}</p>
+      ${items.map(([h, list]) => `<section class="t-sec"><h3>${h}</h3><ul class="t-check">${list.map(([k, label, note]) => `<li><label><input type="checkbox" data-tc="${esc(t.id)}" value="${k}"${done.has(k) ? ' checked' : ''}><span>${esc(label)}${note ? `<small>${esc(note)}</small>` : ''}</span></label></li>`).join('')}</ul></section>`).join('')}
+      ${info && L2(info.pay) ? `<p class="t-tip">💡 ${esc(L2(info.pay))}</p>` : ''}`;
+  }
+  const TABS = [['over', '개요', 'Overview'], ['course', '추천 코스', 'Itinerary'], ['stay', '숙소', 'Where to stay'], ['pack', '준비물', 'Packing']];
+  function tripCard(t) {
+    const pl = tripPlace(t);
+    if (!pl) return '';
+    const { c, ci } = pl, st = tripStatus(t, ci.tz), to = t.to || t.from, n = dayDiff(t.from, to) + 1;
+    const tab = tripTab[t.id] || 'over';
+    const body = tab === 'course' ? tabCourse(t, c, ci) : tab === 'stay' ? tabStay(t, c, ci) : tab === 'pack' ? tabPack(t, c, ci) : tabOverview(t, c, ci);
+    return `<article class="tcard" id="trip-${esc(t.id)}">
+      <div class="t-head"><div><h2>${c.flag} ${esc(ci.name)}<small>${esc(c.name)}</small></h2>
+        <p>${dfmt(t.from)}${to !== t.from ? ` – ${dfmt(to)}` : ''} · ${tr(`${n}일`, `${n} day${n > 1 ? 's' : ''}`)}</p></div>
+        <span class="t-badge ${st.cls}">${st.text}</span></div>
+      <div class="t-tabs" role="tablist">${TABS.map(([k, ko, en]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-ttab="${esc(t.id)}:${k}">${tr(ko, en)}</button>`).join('')}</div>
+      <div class="t-body">${body}</div>
+      <p class="vc-links t-foot">${c.snap ? '' : `<a href="${KO ? 'ko/' : ''}guide/${c.id}/">${tr(`${esc(c.name)} 여행 안내`, `${esc(c.name)} guide`)}</a>`}<button type="button" class="t-del" data-trip-del="${esc(t.id)}">${tr('이 여행 지우기', 'Remove this trip')}</button></p>
     </article>`;
   }
   function tripForm(pre) {
@@ -873,8 +955,15 @@
       const u = new URL(location.href); u.searchParams.delete('lang');
       if (u.href !== location.href) location.replace(u.href); else location.reload();
     }
+    const tt = e.target.closest('[data-ttab]');
+    if (tt) {
+      const [id, k] = tt.dataset.ttab.split(':'); tripTab[id] = k;
+      const t = trips().find(x => x.id === id), el = $('trip-' + id);
+      if (t && el) { el.outerHTML = tripCard(t); fillWx(); }
+      return;
+    }
     const del = e.target.closest('[data-trip-del]');
-    if (del) { saveTrips(trips().filter(t => t.id !== del.dataset.tripDel)); routeTrip(); return; }
+    if (del) { saveTrips(trips().filter(t => t.id !== del.dataset.tripDel)); try { localStorage.removeItem('tc:' + del.dataset.tripDel); } catch {} routeTrip(); return; }
     const z = e.target.closest('[data-zoom]');
     if (z && zoomTo) zoomTo(z.dataset.zoom);
     const mp = e.target.closest('#map [data-c]');
@@ -899,6 +988,14 @@
     if (e.target.closest('.results a')) { $('results').hidden = true; $('q').value = ''; }
   });
   document.addEventListener('change', e => {
+    if (e.target.dataset && e.target.dataset.tc) {
+      const id = e.target.dataset.tc, set = checks(id);
+      e.target.checked ? set.add(e.target.value) : set.delete(e.target.value);
+      try { localStorage.setItem('tc:' + id, JSON.stringify([...set])); } catch {}
+      const t = trips().find(x => x.id === id), el = $('trip-' + id);
+      if (t && el) el.outerHTML = tripCard(t);
+      return;
+    }
     if (e.target.id === 't-c') $('t-ci').innerHTML = cityOpts(data.countries.find(x => x.id === e.target.value));
     if (e.target.id === 't-from' && $('t-to')) { $('t-to').min = e.target.value; if ($('t-to').value && $('t-to').value < e.target.value) $('t-to').value = e.target.value; }
   });
@@ -956,9 +1053,9 @@
   // windy.json은 배포 때 tools/windy-sync.mjs가 만든다. 없으면 YouTube 라이브만 보여 줌.
   const getJson = f => fetch(f).then(r => (r.ok ? r.json() : null)).catch(() => null);
   applyStatic();
-  Promise.all([fetch('feeds.json').then(r => r.json()), getJson('windy.json'), getJson('korea.json'), getJson('monetize.json'), getJson('guides.json'), getJson('i18n/en.json'), getJson('views.json')])
-    .then(([d, w, k, m, g, en, vw]) => {
-      mon = m; EN = en; views = (vw && vw.targets) || [];
+  Promise.all([fetch('feeds.json').then(r => r.json()), getJson('windy.json'), getJson('korea.json'), getJson('monetize.json'), getJson('guides.json'), getJson('i18n/en.json'), getJson('views.json'), getJson('trip-guide.json')])
+    .then(([d, w, k, m, g, en, vw, tg]) => {
+      mon = m; EN = en; views = (vw && vw.targets) || []; tripGuide = tg;
       guide = KO || !en ? g : en.guides;
       if (w) for (const c of w.countries) if (!d.countries.some(x => x.id === c.id)) d.countries.push(Object.assign(c, { snap: true }));
       localize(d, k);
