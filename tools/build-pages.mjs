@@ -188,10 +188,12 @@ if (domain) writeFileSync(join(OUT, 'CNAME'), domain + '\n');
 if (client) writeFileSync(join(OUT, 'ads.txt'), `google.com, ${client.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`);
 
 // 첫 화면·소개 화면의 주소와 확인 태그
-for (const f of ['index.html', 'about.html']) {
+// 개인 도메인이면 사이트가 루트(/)에 놓이므로 404.html의 /world-livecam/ 경로도 / 로 바꾼다
+for (const f of ['index.html', 'about.html', '404.html']) {
   const p = join(OUT, f);
   if (!existsSync(p)) continue;
   let h = readFileSync(p, 'utf8').split(DEFAULT).join(BASE);
+  if (domain) h = h.split('"/world-livecam/').join('"/');
   if (adMeta && !h.includes('google-adsense-account')) h = h.replace('</head>', `${adMeta}\n</head>`);
   writeFileSync(p, h);
 }
