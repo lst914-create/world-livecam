@@ -250,6 +250,115 @@
   }
   const visSlot = s => views.filter(v => v.cams.includes(vPath(s))).map(v => `<section class="wxbox visbox" data-vis="${v.id}" hidden></section>`).join('');
 
+  /* ---------- 내 여행: 여행지와 날짜를 이 브라우저에만 저장(어디에도 전송하지 않음) ---------- */
+  const trips = () => { try { return JSON.parse(localStorage.getItem('trips') || '[]').filter(t => t && t.c && t.ci && t.from); } catch { return []; } };
+  const saveTrips = list => { try { localStorage.setItem('trips', JSON.stringify(list.slice(0, 8))); } catch {} };
+  const tripPlace = t => { const c = data.countries.find(x => x.id === t.c); const ci = c && c.cities.find(x => x.id === t.ci); return ci ? { c, ci } : null; };
+  const ymd = (ms, tz) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
+  const dayDiff = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
+  const DATEF = new Intl.DateTimeFormat(LOCALE, { month: 'short', day: 'numeric', weekday: 'short', timeZone: 'UTC' });
+  const dfmt = d => DATEF.format(new Date(d + 'T12:00:00Z'));
+  // 시간대의 지금 UTC 오프셋(분)
+  const tzOff = tz => {
+    const now = new Date();
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(now).map(x => [x.type, x.value]));
+    return Math.round((Date.UTC(+p.year, p.month - 1, +p.day, +p.hour % 24, +p.minute) - Math.floor(now / 6e4) * 6e4) / 6e4);
+  };
+  function gapText(tz) {
+    const m = tzOff(tz) + new Date().getTimezoneOffset();
+    if (!m) return tr('내 시각과 같음', 'Same time as you');
+    const a = Math.abs(m), h = Math.floor(a / 60), mm = a % 60;
+    const len = KO ? `${h ? h + '시간' : ''}${mm ? ` ${mm}분` : ''}`.trim() : `${h ? h + ' h' : ''}${mm ? ` ${mm} min` : ''}`.trim();
+    return m > 0 ? tr(`내 시각보다 ${len} 빠름`, `${len} ahead of you`) : tr(`내 시각보다 ${len} 늦음`, `${len} behind you`);
+  }
+  // 남은 날: 여행지 현지 날짜 기준
+  function tripStatus(t, tz) {
+    const today = ymd(Date.now(), tz), to = t.to || t.from;
+    const d = dayDiff(today, t.from);
+    if (d > 0) return { cls: 'soon', text: `D-${d}` };
+    if (today <= to) return { cls: 'on', text: tr(`여행 중 · ${1 - d}일째`, `On the trip · day ${1 - d}`) };
+    return { cls: 'past', text: tr('지난 여행', 'Past trip') };
+  }
+  function tripWx(d, t) {
+    const to = t.to || t.from, last = d.d[d.d.length - 1].date;
+    const days = d.d.map((x, i) => {
+      const [ic, tx] = wsym(x.s), inT = x.date >= t.from && x.date <= to;
+      return `<li class="${inT ? 'in' : ''}"><b>${i ? DOW.format(new Date(x.date + 'T12:00:00Z')) : tr('오늘', 'Today')}</b><span title="${esc(tx)}">${ic}</span>
+        <span>${deg(x.max)} <i>${deg(x.min)}</i></span><small>${inT ? tr('여행 날', 'Trip day') : x.r ? tr(`강수 ${x.r}mm`, `${x.r} mm rain`) : tr('비 소식 없음', 'No rain')}</small></li>`;
+    }).join('');
+    const note = t.from > last ? tr(`여행 날짜의 예보는 출발 약 4일 전부터 나옵니다. 지금은 현재 날씨와 앞으로 4일 예보입니다.`, `Forecasts for your dates appear about four days before you leave. For now this is the current weather and the next four days.`)
+      : tr('테두리 친 날이 여행 날입니다.', 'Outlined days are your trip days.');
+    const [ic, tx] = wsym(d.c.s);
+    return `<div class="t-now"><span class="wx-ic">${ic}</span><b>${deg(d.c.t)}</b><span>${esc(tx)} · ${tr('체감', 'feels like')} ${deg(d.c.a)}</span></div>
+      <ul class="wx-days">${days}</ul><p class="t-note">${note}</p>`;
+  }
+  function tripCard(t) {
+    const pl = tripPlace(t);
+    if (!pl) return '';
+    const { c, ci } = pl, st = tripStatus(t, ci.tz), to = t.to || t.from, n = dayDiff(t.from, to) + 1;
+    const d = wxGet(wxKey(ci)), vs = views.filter(v => v.cams.some(p => p.startsWith(`${c.id}/${ci.id}/`)));
+    const live = ci.spots.filter(x => x.type !== 'windy');
+    return `<article class="tcard" id="trip-${esc(t.id)}">
+      <div class="t-head"><div><h2>${c.flag} ${esc(ci.name)}<small>${esc(c.name)}</small></h2>
+        <p>${dfmt(t.from)}${to !== t.from ? ` – ${dfmt(to)}` : ''} · ${tr(`${n}일`, `${n} day${n > 1 ? 's' : ''}`)}</p></div>
+        <span class="t-badge ${st.cls}">${st.text}</span></div>
+      <dl class="t-facts"><div><dt>${tr('현지 시각', 'Local time')}</dt><dd><b data-tz="${esc(ci.tz)}" data-big="1">${local(ci.tz).t}</b></dd></div>
+        <div><dt>${tr('시차', 'Time difference')}</dt><dd>${gapText(ci.tz)}</dd></div>
+        ${d && d.sr ? `<div><dt>${tr('오늘 일출 · 일몰', 'Sunrise · sunset today')}</dt><dd>${d.sr} · ${d.ss}</dd></div>` : ''}</dl>
+      <section class="t-sec"><h3>${tr('날씨', 'Weather')}</h3>${d ? tripWx(d, t) : `<p class="wx-off">${wxData ? tr('날씨 정보가 없습니다.', 'No weather for this place.') : tr('날씨를 불러오는 중…', 'Loading weather…')}</p>`}</section>
+      ${vs.length && wxData ? `<section class="t-sec"><h3>${tr('오늘 보일까?', 'Visible today?')}</h3><div class="vgrid">${vs.map(visCard).join('')}</div></section>` : ''}
+      <section class="t-sec"><h3>${tr(`지금 ${esc(ci.name)} 모습`, `${esc(ci.name)} right now`)}</h3>
+        <div class="cams">${ci.spots.slice(0, 4).map(camCard).join('')}</div>
+        ${ci.spots.length > 4 ? `<p class="vc-links"><a href="#${c.id}/${ci.id}">${tr(`카메라 ${ci.spots.length}대 모두 보기 →`, `See all ${ci.spots.length} cams →`)}</a></p>` : ''}</section>
+      ${live[0] ? tripBox(live[0], ci.name) : ''}
+      <p class="vc-links t-foot">${c.snap ? '' : `<a href="${KO ? 'ko/' : ''}guide/${c.id}/">${tr(`${esc(c.name)} 여행 안내 읽기`, `Read the ${esc(c.name)} guide`)}</a>`}<button type="button" class="t-del" data-trip-del="${esc(t.id)}">${tr('이 여행 지우기', 'Remove this trip')}</button></p>
+    </article>`;
+  }
+  function tripForm(pre) {
+    const cs = [...data.countries].sort((a, b) => a.name.localeCompare(b.name, LOCALE));
+    const c0 = (pre && data.countries.find(x => x.id === pre.c)) || null;
+    const today = ymd(Date.now(), Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC');
+    return `<form class="tform" id="trip-form"><h2>${tr('여행 추가', 'Add a trip')}</h2>
+      <div class="tf-row"><label>${tr('나라', 'Country')}<select id="t-c" required><option value="">${tr('나라 고르기', 'Choose a country')}</option>
+        ${cs.map(c => `<option value="${c.id}"${c === c0 ? ' selected' : ''}>${c.flag} ${esc(c.name)}</option>`).join('')}</select></label>
+      <label>${tr('도시', 'City')}<select id="t-ci" required>${cityOpts(c0, pre && pre.ci)}</select></label></div>
+      <div class="tf-row"><label>${tr('출발', 'From')}<input type="date" id="t-from" required min="${today}"></label>
+      <label>${tr('돌아오는 날', 'To')}<input type="date" id="t-to" min="${today}"></label></div>
+      <button type="submit" class="btn">${tr('저장', 'Save')}</button>
+      <p class="t-note">${tr('여행 정보는 이 브라우저에만 저장되고 어디에도 보내지 않습니다.', 'Your trips are stored only in this browser and never sent anywhere.')}</p></form>`;
+  }
+  const cityOpts = (c, sel) => c ? c.cities.map(ci => `<option value="${ci.id}"${ci.id === sel ? ' selected' : ''}>${esc(ci.name)}</option>`).join('') : `<option value="">${tr('먼저 나라를 고르세요', 'Choose a country first')}</option>`;
+  function tripView(pre) {
+    const list = trips().sort((a, b) => (a.from < b.from ? -1 : 1));
+    const live = list.filter(t => tripPlace(t) && tripStatus(t, tripPlace(t).ci.tz).cls !== 'past'), past = list.filter(t => !live.includes(t));
+    return `<section class="wrap">
+      ${crumb([[tr('내 여행', 'My trips')]])}
+      <div class="c-head"><div><h1>${tr('내 여행', 'My trips')}</h1><p>${tr('여행지와 날짜를 넣어 두면 남은 날, 시차, 날씨, 라이브 카메라를 한 화면에서 볼 수 있습니다.', 'Add where and when you are going, and see the countdown, time difference, weather and live cams on one screen.')}</p></div></div>
+      ${pre || !list.length ? tripForm(pre) : `<p><a class="btn" href="#trip/new">${tr('+ 여행 추가', '+ Add a trip')}</a></p>`}
+      ${live.map(tripCard).join('')}
+      ${past.length ? `<h2 class="t-past">${tr('지난 여행', 'Past trips')}</h2>${past.map(tripCard).join('')}` : ''}
+    </section>`;
+  }
+  function tripStrip() {
+    const list = trips().filter(t => tripPlace(t) && tripStatus(t, tripPlace(t).ci.tz).cls !== 'past').sort((a, b) => (a.from < b.from ? -1 : 1)).slice(0, 3);
+    if (!list.length) return `<section class="wrap"><a class="tcta" href="#trip/new"><b>${tr('✈️ 여행 계획이 있나요?', '✈️ Planning a trip?')}</b>
+      <span>${tr('여행지와 날짜를 넣어 두면 남은 날, 시차, 날씨, 라이브 카메라를 한 화면에서 볼 수 있어요.', 'Add where and when, and get the countdown, time difference, weather and live cams on one screen.')}</span><em>${tr('내 여행 만들기 →', 'Add a trip →')}</em></a></section>`;
+    return `<section class="wrap sec"><div class="sec-h"><div><h2>${tr('내 여행', 'My trips')}</h2></div><a class="btn" href="#trip">${tr('자세히', 'Open')}</a></div>
+      <div class="tstrip">${list.map(t => { const { c, ci } = tripPlace(t), st = tripStatus(t, ci.tz);
+        return `<a class="tmini" href="#trip"><span class="t-badge ${st.cls}">${st.text}</span><b>${c.flag} ${esc(ci.name)}</b><span>${dfmt(t.from)}</span>${wxSlot(ci)}${clock(ci.tz)}</a>`; }).join('')}</div></section>`;
+  }
+  function routeTrip() {
+    const [, a, c, ci] = decodeURIComponent(location.hash.slice(1)).split('/');
+    const pre = a === 'new' ? { c, ci } : null;
+    const draw = () => { $('view').innerHTML = tripView(pre); };
+    draw();
+    document.title = `${tr('내 여행', 'My trips')} — ${SITE}`;
+    if (!wxData) loadWx().then(() => { if (location.hash.startsWith('#trip') && !document.activeElement?.closest('#trip-form')) draw(); });
+    fillWx([]);
+    scrollTo(0, 0);
+  }
+  const addTripLink = (c, ci) => `<a class="tadd" href="#trip/new/${c.id}/${ci.id}">${tr('＋ 내 여행에 추가', '＋ Add to my trips')}</a>`;
+
   /* ---------- 즐겨찾기 (이 브라우저에만 저장, 어디에도 전송하지 않음) ---------- */
   const sid = s => s.type === 'windy' ? 'w:' + s.windy : s.video;
   const favs = () => { try { return JSON.parse(localStorage.getItem('fav') || '[]'); } catch { return []; } };
@@ -294,6 +403,7 @@
       </div>
       <div class="mosaic">${feat.slice(0, 6).map(s => `<a href="${link(s)}">${tile(s)}</a>`).join('')}</div>
     </div></section>
+    ${tripStrip()}
     ${nowSection()}
     <section class="wrap sec" id="vis-home" hidden></section>
     ${KO ? krBanner() : ''}
@@ -431,7 +541,7 @@
       <div class="c-head"><div><h1><span>${c.flag}</span>${esc(only ? only.name : c.name)}</h1>
         <p>${only ? tr(`${esc(c.name)} · 카메라 ${only.spots.length}대`, `${esc(c.name)} · ${only.spots.length} cam${only.spots.length > 1 ? 's' : ''}`)
           : tr(`${c.region} · 도시 ${c.cities.length}곳 · 카메라 ${n}대`, `${esc(regionName(c.region))} · ${c.cities.length} ${c.cities.length > 1 ? 'cities' : 'city'} · ${n} cam${n > 1 ? 's' : ''}`)}</p></div>
-        <div class="c-wx">${wxSlot(only || c.cities[0])}${clock((only || c).tz)}</div></div>
+        <div class="c-wx">${wxSlot(only || c.cities[0])}${clock((only || c).tz)}${only ? addTripLink(c, only) : ''}</div></div>
       ${guideText(c, only)}
       <nav class="chips" aria-label="${tr('도시', 'Cities')}"><a href="#${c.id}" aria-current="${!only}">${tr('전체', 'All')}</a>${c.cities.map(ci =>
         `<a href="#${c.id}/${ci.id}" aria-current="${ci === only}">${esc(ci.name)} <small>${ci.spots.length}</small></a>`).join('')}</nav>
@@ -458,7 +568,7 @@
       <div class="watch"><div>
         <div class="stage" id="stage"><div id="player"></div></div>
         <div class="ctrl"><button type="button" id="sound" aria-pressed="false">${tr('소리 켜기', 'Sound on')}</button>
-          <button type="button" id="fs">${tr('전체 화면', 'Full screen')}</button>${favBtn(s)}${shareBtn}<span>${tr('YouTube 라이브 영상 · 음소거로 자동 재생됩니다', 'YouTube live stream · plays muted automatically')}</span></div>
+          <button type="button" id="fs">${tr('전체 화면', 'Full screen')}</button>${favBtn(s)}${shareBtn}${s.country === kr ? '' : addTripLink(s.country, s.city)}<span>${tr('YouTube 라이브 영상 · 음소거로 자동 재생됩니다', 'YouTube live stream · plays muted automatically')}</span></div>
         <p class="livewarn" id="livewarn" hidden>${tr('지금은 생방송이 아니라 지난 방송을 다시 보여 주고 있을 수 있습니다. 화면 속 시각과 날씨가 현재와 다를 수 있어요.',
           'This may be a replay rather than a live broadcast, so the time and weather on screen may differ from now.')}</p>
         <div class="w-title"><div><h1>${esc(s.name)}</h1><p>${where(s)}</p></div>
@@ -698,6 +808,7 @@
     try { player && player.destroy(); } catch {}
     player = null;
     if (cid === 'kr' && kr) return routeKr(ciid, n);
+    if (cid === 'trip') return routeTrip();
     const c = data.countries.find(x => x.id === cid);
     const ci = c && c.cities.find(x => x.id === ciid);
     const s = ci && ci.spots[+n];
@@ -762,6 +873,8 @@
       const u = new URL(location.href); u.searchParams.delete('lang');
       if (u.href !== location.href) location.replace(u.href); else location.reload();
     }
+    const del = e.target.closest('[data-trip-del]');
+    if (del) { saveTrips(trips().filter(t => t.id !== del.dataset.tripDel)); routeTrip(); return; }
     const z = e.target.closest('[data-zoom]');
     if (z && zoomTo) zoomTo(z.dataset.zoom);
     const mp = e.target.closest('#map [data-c]');
@@ -784,6 +897,20 @@
     }
     if (!e.target.closest('.search')) $('results').hidden = true;
     if (e.target.closest('.results a')) { $('results').hidden = true; $('q').value = ''; }
+  });
+  document.addEventListener('change', e => {
+    if (e.target.id === 't-c') $('t-ci').innerHTML = cityOpts(data.countries.find(x => x.id === e.target.value));
+    if (e.target.id === 't-from' && $('t-to')) { $('t-to').min = e.target.value; if ($('t-to').value && $('t-to').value < e.target.value) $('t-to').value = e.target.value; }
+  });
+  document.addEventListener('submit', e => {
+    if (e.target.id !== 'trip-form') return;
+    e.preventDefault();
+    const c = $('t-c').value, ci = $('t-ci').value, from = $('t-from').value;
+    let to = $('t-to').value || from;
+    if (!c || !ci || !from) return;
+    if (to < from) to = from;
+    saveTrips([{ id: Date.now().toString(36), c, ci, from, to }, ...trips()]);
+    location.hash = '#trip';
   });
   $('q').addEventListener('input', e => search(e.target.value));
   $('q').addEventListener('keydown', e => {

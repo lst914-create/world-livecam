@@ -91,7 +91,7 @@ ${adMeta}
 <body class="show-${L.lang}">
 <header class="top"><div class="wrap bar">
   <a class="logo" href="${app}">View<b>Mundo</b></a>
-  <nav class="topnav" aria-label="${L.t('바로가기', 'Shortcuts')}"><a href="${app}">${L.t('라이브 지도', 'Live map')}</a><a href="${root}${L.prefix}guide/">${L.t('여행지 안내', 'Travel guide')}</a><a href="${app}#kr">${L.t('국내 스키·바다', 'Korea Ski &amp; Sea')}</a></nav>
+  <nav class="topnav" aria-label="${L.t('바로가기', 'Shortcuts')}"><a href="${app}">${L.t('라이브 지도', 'Live map')}</a><a href="${root}${L.prefix}guide/">${L.t('여행지 안내', 'Travel guide')}</a><a href="${app}#kr">${L.t('국내 스키·바다', 'Korea Ski &amp; Sea')}</a><a href="${app}#trip">${L.t('내 여행', 'My trips')}</a></nav>
   <div class="lang" role="group" aria-label="Language"><a class="lb" lang="en" href="${root}${path}">EN</a><a class="lb" lang="ko" href="${root}ko/${path}">한국어</a></div>
 </div></header>
 <main class="wrap gpage">
