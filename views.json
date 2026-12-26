@@ -2,102 +2,240 @@
   "note": "'보일까 지수' 대상. type: mountain(산 정상이 보여야 함, 낮에만) / skyline(낮은 구름·안개만 문제, 밤에도 의미 있음) / aurora(어둡고 맑고 지자기 활동). cams는 feeds.json의 '나라/도시/번호'. 점수는 tools/weather-sync.mjs가 MET Norway 구름 예보(낮은·중간·높은 구름, 안개)로 매시간 계산한다.",
   "targets": [
     {
-      "id": "mt-fuji", "type": "mountain", "lat": 35.36, "lon": 138.73,
-      "name": { "ko": "후지산", "en": "Mt. Fuji" },
-      "cams": ["japan/fuji/0", "japan/fuji/2", "japan/fuji/8", "japan/fuji/9", "japan/hakone/1", "japan/shonan/0"],
+      "id": "mt-fuji",
+      "type": "mountain",
+      "lat": 35.36,
+      "lon": 138.73,
+      "name": {
+        "ko": "후지산",
+        "en": "Mt. Fuji",
+        "ja": "富士山",
+        "es": "Monte Fuji"
+      },
+      "cams": [
+        "japan/fuji/0",
+        "japan/fuji/2",
+        "japan/fuji/8",
+        "japan/fuji/9",
+        "japan/hakone/1",
+        "japan/shonan/0"
+      ],
       "tip": {
         "ko": "후지산은 공기가 차고 건조한 겨울(12~2월) 아침에 가장 잘 보입니다. 여름에는 구름에 가리는 날이 많고, 맑은 날에도 낮이 되면 산허리에 구름이 올라오는 일이 많아 이른 아침을 노리는 것이 좋습니다.",
-        "en": "Mt. Fuji is easiest to see on cold, dry winter mornings (December to February). In summer it is often hidden by cloud, and even on fine days cloud tends to build around the mountain by midday, so early morning is the best bet."
+        "en": "Mt. Fuji is easiest to see on cold, dry winter mornings (December to February). In summer it is often hidden by cloud, and even on fine days cloud tends to build around the mountain by midday, so early morning is the best bet.",
+        "ja": "富士山がいちばん見えやすいのは、空気が冷たく乾いた冬（12〜2月）の朝です。夏は雲に隠れる日が多く、晴れた日でも昼に近づくと山腹に雲が湧きやすいので、早朝をねらいましょう。",
+        "es": "El monte Fuji se ve mejor en las mañanas frías y secas de invierno (de diciembre a febrero). En verano suele esconderse entre nubes, e incluso los días buenos las nubes tienden a formarse alrededor de la montaña hacia el mediodía, así que lo mejor es madrugar."
       }
     },
     {
-      "id": "taipei-101", "type": "skyline", "lat": 25.03, "lon": 121.56,
-      "name": { "ko": "타이베이 101", "en": "Taipei 101" },
-      "cams": ["taiwan/taipei/0", "taiwan/taipei/4"],
+      "id": "taipei-101",
+      "type": "skyline",
+      "lat": 25.03,
+      "lon": 121.56,
+      "name": {
+        "ko": "타이베이 101",
+        "en": "Taipei 101",
+        "ja": "台北101",
+        "es": "Taipei 101"
+      },
+      "cams": [
+        "taiwan/taipei/0",
+        "taiwan/taipei/4"
+      ],
       "tip": {
         "ko": "높이 508m인 타이베이 101은 낮은 구름이 깔리면 꼭대기가 사라집니다. 북동 계절풍이 부는 겨울에는 흐리고 비 오는 날이 잦고, 가을이 대체로 가장 맑습니다. 밤에는 층마다 다른 색 조명이 켜집니다.",
-        "en": "At 508 m, the top of Taipei 101 disappears when low cloud rolls in. Winter, with the north-east monsoon, brings many grey, drizzly days, and autumn is usually the clearest season. At night the tower is lit in a different colour for each day of the week."
+        "en": "At 508 m, the top of Taipei 101 disappears when low cloud rolls in. Winter, with the north-east monsoon, brings many grey, drizzly days, and autumn is usually the clearest season. At night the tower is lit in a different colour for each day of the week.",
+        "ja": "高さ508mの台北101は、低い雲が流れ込むと上部が見えなくなります。北東の季節風が吹く冬は曇りや小雨の日が多く、秋がいちばん晴れやすい季節です。夜は曜日ごとに違う色でライトアップされます。",
+        "es": "Con 508 m, la parte alta de Taipei 101 desaparece cuando entran nubes bajas. El invierno, con el monzón del noreste, trae muchos días grises y de llovizna, y el otoño suele ser la estación más despejada. De noche la torre se ilumina de un color distinto cada día de la semana."
       }
     },
     {
-      "id": "victoria-harbour", "type": "skyline", "lat": 22.27, "lon": 114.15,
-      "name": { "ko": "빅토리아 피크에서 본 홍콩 항구", "en": "Victoria Harbour from The Peak" },
-      "cams": ["hong-kong/hong-kong-city/0"],
+      "id": "victoria-harbour",
+      "type": "skyline",
+      "lat": 22.27,
+      "lon": 114.15,
+      "name": {
+        "ko": "빅토리아 피크에서 본 홍콩 항구",
+        "en": "Victoria Harbour from The Peak",
+        "ja": "ピークから望むビクトリア・ハーバー",
+        "es": "El puerto Victoria desde el Pico"
+      },
+      "cams": [
+        "hong-kong/hong-kong-city/0"
+      ],
       "tip": {
         "ko": "봄(3~4월)에는 습한 안개가 자주 끼어 피크에서 항구가 하얗게 가려집니다. 가을과 초겨울이 가장 맑고, 매일 저녁 8시에는 항구 양쪽 건물이 함께 빛나는 '심포니 오브 라이트'가 열립니다.",
-        "en": "In spring (March and April), damp fog often hides the harbour from The Peak. Autumn and early winter are the clearest seasons, and every evening at 8 pm the buildings on both sides of the harbour light up together for the Symphony of Lights."
+        "en": "In spring (March and April), damp fog often hides the harbour from The Peak. Autumn and early winter are the clearest seasons, and every evening at 8 pm the buildings on both sides of the harbour light up together for the Symphony of Lights.",
+        "ja": "春（3〜4月）は湿った霧でピークからハーバーが見えないことがよくあります。秋から初冬がいちばん澄んだ季節で、毎晩20時にはハーバー両岸のビルが一斉に光るシンフォニー・オブ・ライツが始まります。",
+        "es": "En primavera (marzo y abril), una niebla húmeda suele tapar el puerto visto desde el Pico. El otoño y el principio del invierno son las épocas más despejadas, y cada noche a las 20:00 los edificios de ambas orillas se iluminan a la vez en la Symphony of Lights."
       }
     },
     {
-      "id": "mt-moiwa", "type": "skyline", "lat": 43.03, "lon": 141.32,
-      "name": { "ko": "삿포로 모이와산 야경", "en": "Sapporo from Mt. Moiwa" },
-      "cams": ["japan/sapporo/1"],
+      "id": "mt-moiwa",
+      "type": "skyline",
+      "lat": 43.03,
+      "lon": 141.32,
+      "name": {
+        "ko": "삿포로 모이와산 야경",
+        "en": "Sapporo from Mt. Moiwa",
+        "ja": "もいわ山から望む札幌",
+        "es": "Sapporo desde el monte Moiwa"
+      },
+      "cams": [
+        "japan/sapporo/1"
+      ],
       "tip": {
         "ko": "모이와산 정상(531m)에서는 삿포로 시내가 한눈에 내려다보입니다. 겨울에는 눈구름이 낮게 깔리는 날이 많지만, 눈이 그친 맑은 밤에는 눈에 반사된 불빛 덕분에 야경이 특히 밝습니다.",
-        "en": "The 531 m summit of Mt. Moiwa looks out over the whole of Sapporo. In winter, low snow clouds often hide the view, but on a clear night after snowfall the city lights reflect off the snow and the night view is especially bright."
+        "en": "The 531 m summit of Mt. Moiwa looks out over the whole of Sapporo. In winter, low snow clouds often hide the view, but on a clear night after snowfall the city lights reflect off the snow and the night view is especially bright.",
+        "ja": "標高531mのもいわ山山頂からは札幌の街が一望できます。冬は低い雪雲で見えないことも多いですが、雪のあとの晴れた夜は街の灯りが雪に反射して、夜景がひときわ明るく見えます。",
+        "es": "Desde la cima del monte Moiwa, a 531 m, se ve todo Sapporo. En invierno las nubes bajas de nieve suelen tapar la vista, pero en una noche despejada después de nevar las luces de la ciudad se reflejan en la nieve y la vista nocturna es especialmente brillante."
       }
     },
     {
-      "id": "reykjavik-aurora", "type": "aurora", "lat": 64.15, "lon": -21.94,
-      "name": { "ko": "레이캬비크 오로라", "en": "Northern lights over Reykjavík" },
-      "cams": ["iceland/reykjavik/0"],
+      "id": "reykjavik-aurora",
+      "type": "aurora",
+      "lat": 64.15,
+      "lon": -21.94,
+      "name": {
+        "ko": "레이캬비크 오로라",
+        "en": "Northern lights over Reykjavík",
+        "ja": "レイキャビクのオーロラ",
+        "es": "Auroras boreales sobre Reikiavik"
+      },
+      "cams": [
+        "iceland/reykjavik/0"
+      ],
       "tip": {
         "ko": "오로라를 보려면 세 가지가 맞아야 합니다. 하늘이 충분히 어둡고(9월~4월 중순 밤), 구름이 없고, 지자기 활동(Kp 지수)이 어느 정도 있어야 합니다. 이 지수는 구름 예보와 NOAA의 Kp 예보를 함께 봅니다. 오로라 자체는 예측이 어려우니 가능성으로만 참고하세요.",
-        "en": "Three things have to line up: a dark enough sky (nights from September to mid-April), no cloud, and some geomagnetic activity (the Kp index). This index combines the cloud forecast with NOAA's Kp forecast. Auroras themselves are hard to predict, so treat it as a chance, not a promise."
+        "en": "Three things have to line up: a dark enough sky (nights from September to mid-April), no cloud, and some geomagnetic activity (the Kp index). This index combines the cloud forecast with NOAA's Kp forecast. Auroras themselves are hard to predict, so treat it as a chance, not a promise.",
+        "ja": "条件は3つ。十分に暗い空（9月〜4月中旬の夜）、雲がないこと、そして地磁気の活動（Kp指数）です。この指数は雲の予報とNOAAのKp予報を組み合わせたもの。オーロラそのものは予測が難しいので、「約束」ではなく「チャンス」と考えてください。",
+        "es": "Tienen que coincidir tres cosas: un cielo lo bastante oscuro (noches de septiembre a mediados de abril), ausencia de nubes y algo de actividad geomagnética (el índice Kp). Este índice combina la previsión de nubes con la previsión Kp de la NOAA. Las auroras son difíciles de predecir, así que tómalo como una posibilidad, no como una promesa."
       }
     },
     {
-      "id": "golden-gate", "type": "skyline", "lat": 37.81, "lon": -122.48,
-      "name": { "ko": "샌프란시스코 금문교", "en": "Golden Gate Bridge" },
-      "cams": ["usa/san-francisco/1"],
+      "id": "golden-gate",
+      "type": "skyline",
+      "lat": 37.81,
+      "lon": -122.48,
+      "name": {
+        "ko": "샌프란시스코 금문교",
+        "en": "Golden Gate Bridge",
+        "ja": "ゴールデンゲートブリッジ",
+        "es": "Puente Golden Gate"
+      },
+      "cams": [
+        "usa/san-francisco/1"
+      ],
       "tip": {
         "ko": "금문교는 바다 안개로 유명합니다. 특히 여름(6~8월)에는 오후부터 다음 날 아침까지 안개가 다리를 덮는 날이 많습니다. 안개가 가장 적은 철은 9~10월이고, 하루 중에는 한낮이 가장 잘 보입니다.",
-        "en": "The Golden Gate is famous for its sea fog. In summer (June to August), fog often covers the bridge from the afternoon until the next morning. September and October are the least foggy months, and the middle of the day is usually the clearest time."
+        "en": "The Golden Gate is famous for its sea fog. In summer (June to August), fog often covers the bridge from the afternoon until the next morning. September and October are the least foggy months, and the middle of the day is usually the clearest time.",
+        "ja": "ゴールデンゲートは海霧で有名です。夏（6〜8月）は午後から翌朝まで霧が橋を覆うことがよくあります。霧がいちばん少ないのは9〜10月で、たいてい日中がいちばんよく見えます。",
+        "es": "El Golden Gate es famoso por su niebla marina. En verano (de junio a agosto), la niebla suele cubrir el puente desde la tarde hasta la mañana siguiente. Septiembre y octubre son los meses con menos niebla, y el mediodía suele ser el momento más despejado."
       }
     },
     {
-      "id": "popocatepetl", "type": "mountain", "lat": 19.02, "lon": -98.62,
-      "name": { "ko": "포포카테페틀 화산", "en": "Popocatépetl volcano" },
-      "cams": ["mexico/popocatepetl/0"],
+      "id": "popocatepetl",
+      "type": "mountain",
+      "lat": 19.02,
+      "lon": -98.62,
+      "name": {
+        "ko": "포포카테페틀 화산",
+        "en": "Popocatépetl volcano",
+        "ja": "ポポカテペトル山",
+        "es": "Volcán Popocatépetl"
+      },
+      "cams": [
+        "mexico/popocatepetl/0"
+      ],
       "tip": {
         "ko": "해발 약 5,400m의 활화산입니다. 건기(11~4월)의 이른 아침이 가장 잘 보이고, 우기(6~9월)에는 오후마다 구름이 산을 덮습니다. 이 지수는 날씨만 봅니다. 화산 활동과 경보 단계는 멕시코 국가재난관리청(CENAPRED)을 확인하세요.",
-        "en": "An active volcano about 5,400 m high. Early mornings in the dry season (November to April) give the clearest views, while in the rainy season (June to September) cloud covers it most afternoons. This index only looks at the weather; for volcanic activity and alert levels, check CENAPRED, Mexico's disaster prevention centre."
+        "en": "An active volcano about 5,400 m high. Early mornings in the dry season (November to April) give the clearest views, while in the rainy season (June to September) cloud covers it most afternoons. This index only looks at the weather; for volcanic activity and alert levels, check CENAPRED, Mexico's disaster prevention centre.",
+        "ja": "標高約5,400mの活火山。乾季（11〜4月）の早朝がいちばんよく見え、雨季（6〜9月）はほとんどの午後に雲がかかります。この指数は天気だけを見ています。火山活動や警戒レベルは、メキシコの防災センターCENAPREDで確認してください。",
+        "es": "Un volcán activo de unos 5.400 m. Las mañanas de la estación seca (de noviembre a abril) ofrecen las vistas más claras, mientras que en la temporada de lluvias (de junio a septiembre) las nubes lo cubren casi todas las tardes. Este índice solo tiene en cuenta el tiempo; para la actividad volcánica y el semáforo de alerta, consulta el CENAPRED."
       }
     },
     {
-      "id": "grouse-mountain", "type": "skyline", "lat": 49.38, "lon": -123.08,
-      "name": { "ko": "밴쿠버 그라우스 마운틴", "en": "Grouse Mountain, Vancouver" },
-      "cams": ["canada/vancouver/0"],
+      "id": "grouse-mountain",
+      "type": "skyline",
+      "lat": 49.38,
+      "lon": -123.08,
+      "name": {
+        "ko": "밴쿠버 그라우스 마운틴",
+        "en": "Grouse Mountain, Vancouver",
+        "ja": "バンクーバー、グラウス・マウンテン",
+        "es": "Grouse Mountain, Vancouver"
+      },
+      "cams": [
+        "canada/vancouver/0"
+      ],
       "tip": {
         "ko": "해발 약 1,200m라서 낮은 구름이 깔리면 정상이 구름 속에 들어갑니다. 비가 잦은 가을·겨울보다 여름(7~8월)이 맑은 날이 훨씬 많고, 구름이 도시 아래로 깔리면 구름 위에 서 있는 듯한 풍경이 펼쳐지기도 합니다.",
-        "en": "At about 1,200 m, the summit sits inside the cloud when it is low. Summer (July and August) has far more clear days than the rainy autumn and winter, and when the cloud lies below the summit you can sometimes look out over a sea of cloud."
+        "en": "At about 1,200 m, the summit sits inside the cloud when it is low. Summer (July and August) has far more clear days than the rainy autumn and winter, and when the cloud lies below the summit you can sometimes look out over a sea of cloud.",
+        "ja": "標高約1,200mの山頂は、雲が低いと雲の中に入ってしまいます。雨の多い秋冬より夏（7〜8月）のほうが晴れる日がずっと多く、雲が山頂より下にあるときは雲海が見渡せることもあります。",
+        "es": "A unos 1.200 m, la cima queda dentro de las nubes cuando están bajas. El verano (julio y agosto) tiene muchos más días despejados que el lluvioso otoño e invierno, y cuando las nubes quedan por debajo de la cima a veces se ve un mar de nubes."
       }
     },
     {
-      "id": "geirangerfjord", "type": "mountain", "lat": 62.1, "lon": 7.21,
-      "name": { "ko": "게이랑에르 피오르", "en": "Geirangerfjord" },
-      "cams": ["norway/geiranger/0"],
+      "id": "geirangerfjord",
+      "type": "mountain",
+      "lat": 62.1,
+      "lon": 7.21,
+      "name": {
+        "ko": "게이랑에르 피오르",
+        "en": "Geirangerfjord",
+        "ja": "ガイランゲルフィヨルド",
+        "es": "Fiordo de Geiranger"
+      },
+      "cams": [
+        "norway/geiranger/0"
+      ],
       "tip": {
         "ko": "피오르를 둘러싼 1,500m 안팎의 산들은 낮은 구름에 자주 가려집니다. 노르웨이 서부는 어느 철이든 비가 잦고 날씨가 빨리 바뀌므로, 맑게 갠 시간을 골라 전망대에 오르는 것이 좋습니다.",
-        "en": "The mountains around the fjord, many around 1,500 m high, are often hidden by low cloud. Western Norway is wet in every season and the weather changes fast, so pick a clear spell to head up to the viewpoints."
+        "en": "The mountains around the fjord, many around 1,500 m high, are often hidden by low cloud. Western Norway is wet in every season and the weather changes fast, so pick a clear spell to head up to the viewpoints.",
+        "ja": "フィヨルドを囲む1,500m前後の山々は、低い雲に隠れることがよくあります。ノルウェー西部は一年中雨が多く天気も変わりやすいので、晴れ間をねらって展望台へ向かいましょう。",
+        "es": "Las montañas que rodean el fiordo, muchas de unos 1.500 m, suelen esconderse tras nubes bajas. El oeste de Noruega es húmedo en todas las estaciones y el tiempo cambia rápido, así que aprovecha un rato despejado para subir a los miradores."
       }
     },
     {
-      "id": "lions-head", "type": "skyline", "lat": -33.93, "lon": 18.39,
-      "name": { "ko": "케이프타운 라이언스 헤드", "en": "Lion's Head, Cape Town" },
-      "cams": ["south-africa/cape-town/0"],
+      "id": "lions-head",
+      "type": "skyline",
+      "lat": -33.93,
+      "lon": 18.39,
+      "name": {
+        "ko": "케이프타운 라이언스 헤드",
+        "en": "Lion's Head, Cape Town",
+        "ja": "ケープタウン、ライオンズ・ヘッド",
+        "es": "Lion's Head, Ciudad del Cabo"
+      },
+      "cams": [
+        "south-africa/cape-town/0"
+      ],
       "tip": {
         "ko": "케이프타운의 산들은 남동풍이 불면 '테이블보'라고 부르는 구름에 덮입니다. 여름(12~2월)은 건조하지만 바람이 세고, 겨울(6~8월)에는 비와 낮은 구름이 잦습니다.",
-        "en": "Cape Town's mountains are often wrapped in a cloud known as the 'tablecloth' when the south-easterly wind blows. Summer (December to February) is dry but windy, while winter (June to August) brings rain and low cloud."
+        "en": "Cape Town's mountains are often wrapped in a cloud known as the 'tablecloth' when the south-easterly wind blows. Summer (December to February) is dry but windy, while winter (June to August) brings rain and low cloud.",
+        "ja": "ケープタウンの山々は、南東の風が吹くと「テーブルクロス」と呼ばれる雲に包まれることがよくあります。夏（12〜2月）は乾燥していますが風が強く、冬（6〜8月）は雨と低い雲が多くなります。",
+        "es": "Las montañas de Ciudad del Cabo suelen envolverse en una nube conocida como el «mantel» cuando sopla el viento del sureste. El verano (de diciembre a febrero) es seco pero ventoso, y el invierno (de junio a agosto) trae lluvia y nubes bajas."
       }
     },
     {
-      "id": "willis-tower", "type": "skyline", "lat": 41.88, "lon": -87.64,
-      "name": { "ko": "시카고 윌리스 타워 스카이덱", "en": "Willis Tower Skydeck, Chicago" },
-      "cams": ["usa/chicago/0"],
+      "id": "willis-tower",
+      "type": "skyline",
+      "lat": 41.88,
+      "lon": -87.64,
+      "name": {
+        "ko": "시카고 윌리스 타워 스카이덱",
+        "en": "Willis Tower Skydeck, Chicago",
+        "ja": "シカゴ、ウィリス・タワー スカイデッキ",
+        "es": "Skydeck de la Willis Tower, Chicago"
+      },
+      "cams": [
+        "usa/chicago/0"
+      ],
       "tip": {
         "ko": "스카이덱은 지상 약 400m에 있어 낮은 구름이나 미시간 호수의 안개가 깔리면 바깥이 하얗게 됩니다. 맑은 날에는 미시간 호수 건너편까지 내다보입니다.",
-        "en": "The Skydeck is about 400 m above the street, so low cloud or fog drifting in from Lake Michigan can turn the view white. On a clear day you can see far across Lake Michigan."
+        "en": "The Skydeck is about 400 m above the street, so low cloud or fog drifting in from Lake Michigan can turn the view white. On a clear day you can see far across Lake Michigan.",
+        "ja": "スカイデッキは地上約400m。ミシガン湖から流れ込む低い雲や霧で、景色が真っ白になることがあります。晴れた日にはミシガン湖のはるか遠くまで見渡せます。",
+        "es": "El Skydeck está a unos 400 m sobre la calle, así que las nubes bajas o la niebla que llegan del lago Míchigan pueden dejar la vista en blanco. Un día despejado se ve muy lejos sobre el lago Míchigan."
       }
     }
   ]

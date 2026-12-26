@@ -1,0 +1,2686 @@
+{
+ "countries": {
+  "japan": "Japón",
+  "korea": "Corea del Sur",
+  "taiwan": "Taiwán",
+  "hong-kong": "Hong Kong",
+  "thailand": "Tailandia",
+  "indonesia": "Indonesia",
+  "turkey": "Turquía",
+  "israel": "Israel",
+  "uk": "Reino Unido",
+  "ireland": "Irlanda",
+  "france": "Francia",
+  "spain": "España",
+  "italy": "Italia",
+  "germany": "Alemania",
+  "switzerland": "Suiza",
+  "netherlands": "Países Bajos",
+  "czechia": "Chequia",
+  "croatia": "Croacia",
+  "slovenia": "Eslovenia",
+  "portugal": "Portugal",
+  "sweden": "Suecia",
+  "norway": "Noruega",
+  "iceland": "Islandia",
+  "usa": "Estados Unidos",
+  "canada": "Canadá",
+  "mexico": "México",
+  "cayman": "Islas Caimán",
+  "brazil": "Brasil",
+  "south-africa": "Sudáfrica",
+  "australia": "Australia"
+ },
+ "cities": {
+  "japan/osaka": "Osaka",
+  "japan/tokyo": "Tokio",
+  "japan/kyoto": "Kioto",
+  "japan/nara": "Nara",
+  "japan/miyajima": "Hiroshima y Miyajima",
+  "japan/fuji": "Monte Fuji",
+  "japan/sapporo": "Sapporo",
+  "japan/okinawa": "Okinawa",
+  "japan/hakone": "Hakone",
+  "japan/shonan": "Shonan y Hayama",
+  "korea/seoul": "Seúl",
+  "korea/busan": "Busan",
+  "korea/pohang": "Pohang",
+  "korea/gangneung": "Gangneung",
+  "korea/daejeon": "Daejeon",
+  "taiwan/taipei": "Taipéi",
+  "taiwan/taoyuan": "Taoyuan",
+  "hong-kong/hong-kong-city": "Hong Kong",
+  "thailand/koh-samui": "Koh Samui",
+  "thailand/bangkok": "Bangkok",
+  "thailand/koh-phangan": "Koh Phangan",
+  "indonesia/bali": "Bali",
+  "turkey/istanbul": "Estambul",
+  "israel/jerusalem": "Jerusalén",
+  "uk/london": "Londres",
+  "uk/weymouth": "Weymouth y Costa Jurásica",
+  "uk/bournemouth": "Bournemouth y Poole",
+  "ireland/dublin": "Dublín",
+  "france/paris": "París",
+  "france/cannes": "Cannes",
+  "france/saint-malo": "Saint-Malo",
+  "france/lourdes": "Lourdes",
+  "spain/costa-brava": "Costa Brava",
+  "spain/mallorca": "Mallorca",
+  "italy/venice": "Venecia",
+  "italy/rome": "Roma",
+  "italy/florence": "Florencia",
+  "italy/gallipoli": "Gallipoli",
+  "italy/lampedusa": "Lampedusa",
+  "germany/munich": "Múnich",
+  "germany/hamburg": "Hamburgo",
+  "germany/warnemuende": "Warnemünde",
+  "switzerland/lucerne": "Lucerna",
+  "netherlands/amsterdam": "Ámsterdam",
+  "czechia/prague": "Praga",
+  "croatia/hvar": "Hvar",
+  "slovenia/kranjska-gora": "Kranjska Gora",
+  "portugal/madeira": "Madeira",
+  "sweden/stockholm": "Estocolmo",
+  "norway/geiranger": "Geiranger",
+  "iceland/reykjavik": "Reikiavik",
+  "usa/new-york": "Nueva York",
+  "usa/washington": "Washington D. C.",
+  "usa/chicago": "Chicago",
+  "usa/niagara": "Cataratas del Niágara",
+  "usa/miami": "Miami",
+  "usa/las-vegas": "Las Vegas",
+  "usa/los-angeles": "Los Ángeles",
+  "usa/san-francisco": "San Francisco",
+  "usa/honolulu": "Honolulu",
+  "usa/philadelphia": "Filadelfia",
+  "usa/new-orleans": "Nueva Orleans",
+  "usa/jersey-shore": "Jersey Shore",
+  "usa/key-west": "Cayo Hueso (Key West)",
+  "usa/maui": "Maui",
+  "usa/lake-tahoe": "Lago Tahoe",
+  "canada/banff": "Banff y Canmore",
+  "canada/vancouver": "Vancouver",
+  "mexico/cancun": "Cancún",
+  "mexico/mexico-city": "Ciudad de México",
+  "mexico/queretaro": "Querétaro",
+  "mexico/bacalar": "Bacalar",
+  "mexico/popocatepetl": "Volcán Popocatépetl",
+  "cayman/george-town": "Gran Caimán",
+  "brazil/rio": "Río de Janeiro",
+  "south-africa/cape-town": "Ciudad del Cabo",
+  "australia/sydney": "Sídney"
+ },
+ "regions": {
+  "전체": "Todo",
+  "아시아": "Asia",
+  "유럽": "Europa",
+  "북미": "Norteamérica",
+  "중남미": "Latinoamérica",
+  "아프리카": "África",
+  "오세아니아": "Oceanía"
+ },
+ "kinds": {
+  "방송사": "Televisión",
+  "캠 운영사": "Operador de cámaras",
+  "시설 공식": "Lugar oficial",
+  "관광청": "Oficina de turismo",
+  "언론사": "Medio de comunicación",
+  "지자체": "Gobierno local",
+  "리조트 공식": "Resort oficial",
+  "정부기관": "Organismo público",
+  "연구기관": "Instituto de investigación"
+ },
+ "channels": {
+  "테레비 오사카 뉴스": "TV Osaka News",
+  "FNN 프라임 온라인": "FNN Prime Online",
+  "센소지 공식": "Senso-ji (oficial)",
+  "교토시 관광협회": "Asociación de Turismo de Kioto",
+  "나라TV": "Nara TV",
+  "HOME 히로시마 뉴스": "HOME Hiroshima News",
+  "미야지마 관광협회": "Asociación de Turismo de Miyajima",
+  "케이블TV 가와구치코": "Cable TV Kawaguchiko",
+  "후지큐 후지야마NAVI": "Fujikyu Fujiyama NAVI",
+  "교도통신 LiveCamera": "Kyodo News LiveCamera",
+  "STV 삿포로TV": "STV Sapporo TV",
+  "모이와산 로프웨이 공식": "Teleférico del monte Moiwa (oficial)",
+  "류큐신보": "Ryukyu Shimpo",
+  "타이베이시 관광국": "Turismo de Taipéi",
+  "타오위안시 관광": "Turismo de Taoyuan",
+  "루르드 성모 성지 공식": "Santuario de Nuestra Señora de Lourdes (oficial)",
+  "Tele1 중앙스위스 방송": "Tele1 Suiza Central",
+  "크란스카 고라 관광": "Turismo de Kranjska Gora",
+  "게이랑에르 피오르 크루즈항": "Puerto de cruceros de Geirangerfjord",
+  "플로리다주 할리우드시": "Ciudad de Hollywood (Florida)",
+  "밴프 센터": "Banff Centre"
+ },
+ "spots": {
+  "6OgYfTMOmhY": "Cartel de Glico en Dotonbori",
+  "dOKOq-jU1b8": "Del puente Tenmabashi al castillo de Osaka",
+  "YZMZSqz9fx8": "Shinsaibashi",
+  "dfVK7ld38Ys": "Cruce de Shibuya",
+  "u7kCTaCX_J4": "Estación de Shinjuku",
+  "HjRZNBm1kms": "Templo Senso-ji, Asakusa",
+  "kGG1CaeQ9oM": "Puente Rainbow, Odaiba",
+  "J3xHBUgWRqc": "Gion, calle Hanamikoji",
+  "vR7q44PEhrM": "Camino del Filósofo",
+  "ABJKHT5ZrF4": "Terminal de autobuses de la estación de Kioto",
+  "2WB7nCKjijg": "Puente Togetsukyo, Arashiyama",
+  "JLlY6Cg17cc": "Bosque de bambú de Arashiyama",
+  "evMpyQnPwxQ": "Fushimi Inari, camino trasero",
+  "01nT87VRcQk": "Santuario Kitano Tenmangu",
+  "qZ2ghbe3zc0": "Mercado Nishiki (en vivo 11:00–18:00)",
+  "niQh-vFZBs4": "Calle Nene-no-Michi, Higashiyama",
+  "zppA64fWxfE": "Santuario Tanzan",
+  "ihLs7YihtSM": "Miyajima",
+  "Pk8Q-69MWSU": "Entrada del santuario de Itsukushima",
+  "1cnReFAU04k": "El Fuji desde el lago Kawaguchi",
+  "0KMeH_vh0Bk": "Azotea de la estación Fujisan",
+  "ViHMZfmURiw": "El Fuji desde Fuji, Shizuoka (4K)",
+  "nh0TUmU-Sko": "El Fuji desde la aldea ninja de Oshino",
+  "_6nLps25Kws": "El Fuji desde la Fujiyama Tower",
+  "Sv9hcJ3k5h4": "Teleférico panorámico de Kawaguchiko (4K)",
+  "4zTR72UGZ04": "Crucero por el lago Kawaguchi",
+  "JGyGoXlKZmw": "Resort del lago Motosu",
+  "F2NbYrc-gBU": "El Fuji desde el lago Yamanaka",
+  "so_3HK9HIdg": "El Fuji desde el lago Shoji",
+  "bdUbACCWmoY": "Parque Oishi, lago Kawaguchi",
+  "I1kJB1jdGo0": "Estación JR de Sapporo",
+  "0W-sxbJ-6AM": "Mirador de la cima del monte Moiwa",
+  "z3OUPSoABJk": "Centro de Sapporo",
+  "VZSrCwBZBbw": "Mirador del trampolín de Okurayama",
+  "Vq_jei3SjHU": "Kokusai-dori, Naha",
+  "YCtAXDnsyYY": "Crucero turístico de Hakone",
+  "4Hro9QIrsYA": "Paso de Jukkoku (hacia el Fuji)",
+  "jBPc3TGZin8": "Paso de Jukkoku (hacia la bahía de Suruga)",
+  "tuNC0ot0j9I": "Enoshima y el Fuji desde Hayama",
+  "IcTMxC_k57A": "Palacio Gyeongbokgung y Gwanghwamun",
+  "C3hW1VrwmNc": "Plaza de la estación de Seúl",
+  "AKcsJqkcRP0": "Lago Seokchon",
+  "GRwcf4_ZDYo": "Lotte World",
+  "OCfFNf1oUFo": "Río Han, puente Jamsil",
+  "UYUDqPD8uCM": "Puente Gwangan",
+  "r06QHbh05qM": "Plaza del amanecer de Homigot",
+  "YdIEGiAV9hU": "Playa de Gangmun",
+  "CQO1Ka7HqCg": "Parque Científico Expo, plaza Hanbit",
+  "z_fY1pj1VBw": "Taipei 101 desde la montaña del Elefante",
+  "Ndo_8RuefH4": "Muelle de Dadaocheng",
+  "215ahZ_0rTg": "Templo Zhinan, Maokong",
+  "34h_Cy_n0Ok": "Mirador de la montaña Jiantan",
+  "uvwfYzwY8tg": "Taipei 101 desde Bishanyan",
+  "fP4ecxfsJos": "Parque ribereño de Dajia",
+  "XUWjAsajKXg": "Calle antigua de Daxi",
+  "AF550Wx7Ba0": "Houcihu",
+  "pSQ0e-ZTZ5g": "Parque de esculturas de Cihu",
+  "GUCaVR88ZFU": "Embalse de Shimen",
+  "neaiCec1kec": "Pasarela de Xiao Wulai",
+  "YkIUZjVlhv4": "Centro de visitantes de Lalashan",
+  "3JzbzXqusDg": "Mirador del fuerte Malun, Baling",
+  "oFJ6gCaBb_Q": "Puente de Daxi",
+  "tn07-5zWlug": "El puerto Victoria desde el Pico",
+  "3N3ZwIB_X4Y": "Crystal Bay, Lamai",
+  "aoVBpEaz_ew": "Crystal Bay Resort",
+  "54qgxiqQQb8": "Fisherman's Village, Bophut",
+  "ueGevhUuqZc": "Gran Buda",
+  "Ly-1wKKtO9E": "Vista al mar de Lamai",
+  "ffoc6Wpa7n8": "Soi Green Mango, Chaweng",
+  "UemFRPrl1hk": "Sukhumvit Soi 11",
+  "MW3fisTCXRQ": "Playa de Koh Phangan",
+  "L1duJDAqbJY": "Panorámica de la península de Bukit",
+  "mrSFjdir0cM": "Cuerno de Oro, Gálata y la Torre de la Doncella",
+  "LAo1ww3zkkQ": "Muro de las Lamentaciones",
+  "zMCea32gpmg": "Paso de cebra de Abbey Road",
+  "83sCcioKwWk": "Tower Bridge",
+  "P-NlDyi02LM": "London Bridge y el Támesis",
+  "oKHp1joZDMU": "Playa de Weymouth",
+  "Ee4dRpBkMX4": "Playa de Chesil",
+  "zqVnJDJIBgA": "Lyme Regis",
+  "TuLMVhuSXCg": "Playa de Boscombe",
+  "mNiI7CbnxyQ": "Muelle de Poole",
+  "3nyPER2kzqk": "Ciudad de Dublín",
+  "QI-PPEW2Bgc": "Torre Eiffel y vista de Montparnasse",
+  "z6BNMoj9Pyo": "Playa del Boulevard du Midi",
+  "VNOV8KgGR0c": "Playa de Saint-Malo",
+  "ESNa1vdHcYY": "Gruta de Lourdes",
+  "wiVzU1mcCTA": "Playa de Tamariu",
+  "jtdyLykT_XY": "Playa de Mallorca",
+  "nviU2HYj-Jc": "Puente de Rialto",
+  "7-XBRpKSv4Q": "Bacino di San Marco",
+  "zKGzYuT5tg0": "Gran Canal (Ca' Angeli)",
+  "C9EKnYzYt9o": "Alrededores de La Fenice",
+  "9r4CJfpflmA": "Puente de los Descalzos",
+  "CJLrYIS7NFg": "Campo Santa Maria Formosa",
+  "gzgrofStPJ0": "Dorsoduro",
+  "GQbUdGhHw_o": "Puente de las Guglie y Strada Nova",
+  "r8N6IsoIkTk": "Gran Canal (vista desde un restaurante)",
+  "tdE-Uu87XmE": "Gran Canal (San Cassiano)",
+  "gXm3PGF4z0s": "Cúpula de la basílica de San Pedro",
+  "IZtH_58-jKI": "Vista desde Monte Mario",
+  "n3dsS2bCPcY": "Ciudad de Florencia",
+  "wWNriS9CSFE": "Playa de la Purità",
+  "NJ5hYg9Ii2I": "Puerto de Lampedusa",
+  "VAS9A0LRGHA": "Marienplatz",
+  "GF1DYvxDq44": "Puerto de Hamburgo",
+  "OmyDLXvaus4": "El puerto desde la iglesia de San Miguel",
+  "EYdVPJ_wvHo": "Faro y puerto de Warnemünde",
+  "QIt1FaDMnQc": "Lago de Lucerna y casco antiguo",
+  "Gd9d4q6WvUY": "Plaza Dam",
+  "kvYMIaXclIE": "Panorámica de Praga",
+  "jH43yXDmclA": "Puerto de Hvar",
+  "-Huu1iNTpfk": "Centro de Kranjska Gora",
+  "77yKd4QyWR4": "Lago Jasna",
+  "BSrovWF5pc4": "Planica",
+  "pl2bOOZe5S4": "Puerto deportivo de Funchal",
+  "8M0xbcTO9a4": "Porto Moniz (360°)",
+  "-fYPQ44qgXM": "Playa de Calheta",
+  "4wK1tTqO3gk": "Avenida Arriaga, Funchal",
+  "PujA-AJpbek": "Playa de Reis Magos",
+  "agY6ZaM1G_o": "Panorámica de Estocolmo",
+  "yMSc-qqW3To": "Fiordo de Geiranger",
+  "exshoGpNXZk": "Cielo de auroras en Reikiavik",
+  "ZxCeWQ3Lcig": "Times Square norte (4K)",
+  "KHy_n-EMWY8": "Cruce de Times Square",
+  "o5Ie_LpZ9uk": "Estatua de la Libertad",
+  "VGnFLdQW39A": "Recorrido por Nueva York",
+  "hWcg3CuCEYA": "Herald Square",
+  "tErYxn2UM5Y": "Puente de Brooklyn",
+  "ZYQlLQHz2Mg": "Memorial del 11-S",
+  "vYedsV6r2l0": "Manhattan desde Lincoln Harbor",
+  "pv-2pVViNwc": "Times Square, Duffy Square (4K)",
+  "VXo0VqVcbK4": "Times Square, 1560 Broadway",
+  "mG2gAWY_Guw": "Monumento a Washington",
+  "W9ghgZD6Ugw": "Skydeck de la Willis Tower",
+  "qx7gry390YA": "Cataratas del Niágara",
+  "NGkc-2iuhCw": "Bahía Vizcaína y MacArthur Causeway",
+  "cmkAbDUEoyA": "Paseo de Hollywood Beach",
+  "TKFGGr8UpaU": "El Strip de Las Vegas",
+  "EO_1LWqsCNE": "Venice Beach",
+  "YHWJd_DNgKY": "Hollywood",
+  "CXYr04BWvmc": "Bay Bridge",
+  "BSWhGNXxT9A": "Golden Gate y vista de la ciudad",
+  "_VqvVJfmyfs": "Treasure Island",
+  "YN_hKunSIg0": "Playa de Waikiki",
+  "EE0L-iPdoeU": "Horizonte de Filadelfia",
+  "xqdukYhcGEU": "Calle del Barrio Francés",
+  "QxFFjXu_zqs": "Vista desde un balcón del Barrio Francés",
+  "V71MwYtM6OY": "Seaside Heights",
+  "-Y7U1t8iTgk": "Wildwood",
+  "iHJbTrQSZys": "Puerto de Cayo Hueso",
+  "fwX04Gsb8W4": "Playa de Napili",
+  "GL_2CrLwSDA": "Playa de Wailea",
+  "YXji6UQ0bwY": "Playa de Kaanapali",
+  "G1zgkkguCyc": "Playa de Kea Lani",
+  "8HOmVCLZszY": "Estación de esquí Palisades Tahoe",
+  "HghxOQ12dy4": "Banff Centre, valle de Spray",
+  "_0wPODlF9wU": "Calle principal de Canmore",
+  "4sQQk4GcV8E": "Grouse Mountain",
+  "NeHO46kDJ20": "Zona Hotelera de Cancún",
+  "dNy02FTUQIE": "Basílica de Nuestra Señora de Guadalupe",
+  "m0cDJ8kSjxY": "Palacio de Bellas Artes",
+  "_3HCFccLKCw": "Panorámica del Zócalo",
+  "5Sadz_2hqR0": "Ángel de la Independencia, Reforma",
+  "92JfXBmN2aw": "Vista de la ciudad de Querétaro",
+  "gdvIf1oDHmA": "Plaza de Armas",
+  "-tPAmM2OCns": "Laguna de Bacalar",
+  "xytHO8TgCBE": "Volcán Popocatépetl",
+  "YeEMPcYCbgQ": "Playa de Gran Caimán",
+  "A9Ztonz1Lgs": "Playa de Copacabana",
+  "mWJXvFSirAc": "Copacabana, Posto 3",
+  "Bz9Hkrk1NcY": "Panorámica de Copacabana",
+  "4Zu64CmAjMo": "Sea Point y Lion's Head",
+  "5uZa3-RMFos": "Bahía de Sídney"
+ },
+ "guides": {
+  "countries": {
+   "japan": "Cada ciudad tiene su carácter, de la Osaka de neón a la Kioto de templos. Japón está en UTC+9, sin horario de verano; Dotonbori y Shibuya brillan más al anochecer (18:00–22:00 hora local).",
+   "korea": "Los palacios y lagos de Seúl y los miradores del amanecer de la costa este, con cámaras oficiales. Las pistas de esquí y las playas tienen su propia sección, «Corea: esquí y playas». UTC+9.",
+   "taiwan": "Taipei 101 de noche, pueblos de té en las colinas y calles antiguas. Taiwán está en UTC+8 todo el año.",
+   "hong-kong": "El puerto Victoria visto desde el Pico luce más desde el atardecer hasta las 21:00. UTC+8.",
+   "thailand": "Sobre todo cámaras de playas en islas: agua transparente en la estación seca (nov–abr) y nubes de lluvia pasajeras en la húmeda. UTC+7.",
+   "indonesia": "Bali está en UTC+8. La estación seca, de abril a octubre, es la mejor época para ir.",
+   "turkey": "Estambul se extiende entre Europa y Asia. UTC+3 todo el año.",
+   "israel": "Los lugares sagrados de la Ciudad Vieja de Jerusalén, en vivo. UTC+2 (UTC+3 en verano).",
+   "uk": "Lugares emblemáticos de Londres y playas de la costa sur. UTC+0 (UTC+1 en verano).",
+   "ireland": "La vida de Dublín a orillas del Liffey. UTC+0 (UTC+1 en verano).",
+   "france": "Del horizonte de París a las playas de la Riviera y los pueblos amurallados de Bretaña. UTC+1 (UTC+2 en verano).",
+   "spain": "Cámaras de playas del Mediterráneo, útiles para ver el mar antes de un viaje de verano. UTC+1 (UTC+2 en verano).",
+   "italy": "Los canales de Venecia, la gran cúpula de Roma y las playas del sur. UTC+1 (UTC+2 en verano).",
+   "germany": "La plaza del casco antiguo de Múnich y las ciudades portuarias del norte. UTC+1 (UTC+2 en verano).",
+   "switzerland": "Un casco antiguo frente a un lago y los Alpes. UTC+1 (UTC+2 en verano).",
+   "netherlands": "La concurrida plaza central de Ámsterdam. UTC+1 (UTC+2 en verano).",
+   "czechia": "El mar de tejados rojos de Praga. UTC+1 (UTC+2 en verano).",
+   "croatia": "El puerto de una isla del Adriático. UTC+1 (UTC+2 en verano).",
+   "slovenia": "Pueblos y lagos de montaña en los Alpes Julianos. UTC+1 (UTC+2 en verano).",
+   "portugal": "Madeira, isla volcánica del Atlántico con clima suave todo el año. UTC+0 (UTC+1 en verano).",
+   "sweden": "En invierno oscurece hacia las 15:00; en verano hay luz hasta muy tarde. UTC+1 (UTC+2 en verano).",
+   "norway": "Pueblos de fiordo donde entran y salen cruceros de mayo a septiembre. UTC+1 (UTC+2 en verano).",
+   "iceland": "De septiembre a abril, la aurora puede aparecer en noches despejadas. UTC+0 todo el año.",
+   "usa": "De Times Square a las playas de Hawái. La costa este está en UTC−5 y la oeste en UTC−8 (una hora más en verano).",
+   "canada": "Las Rocosas y la costa oeste. Banff está en UTC−7 y Vancouver en UTC−8 (una hora más en verano).",
+   "mexico": "Resorts del Caribe, el centro histórico de la Ciudad de México y un volcán activo. El centro del país está en UTC−6; Cancún, en UTC−5.",
+   "cayman": "Una isla británica del Caribe con estación seca de diciembre a abril. UTC−5.",
+   "brazil": "Río está en UTC−3. En el hemisferio sur, de diciembre a febrero es pleno verano.",
+   "south-africa": "Ciudad del Cabo está en UTC+2. De diciembre a febrero es la temporada alta de verano.",
+   "australia": "Sídney está en UTC+10 (UTC+11 en verano, de octubre a abril). Las estaciones son al revés que en el norte."
+  },
+  "cities": {
+   "japan/osaka": "La capital gastronómica de Kansai. El cartel de Glico en Dotonbori sigue lleno pasadas las 22:00, y la zona del castillo se llena en la época de los cerezos.",
+   "japan/tokyo": "Shibuya y Shinjuku, entre los cruces más concurridos del mundo, además del barrio tradicional de Asakusa y Odaiba, en la bahía. Las tardes laborables, de 18:00 a 20:00, son la hora punta.",
+   "japan/kyoto": "Templos y callejuelas de la antigua capital. En la floración de los cerezos (finales de marzo–principios de abril) y en otoño (mediados–finales de noviembre) hay gente desde primera hora: mira las cámaras antes de ir.",
+   "japan/nara": "La antigua capital famosa por su parque de ciervos. El santuario Tanzan está en las colinas, a las afueras, y es especialmente bonito en otoño.",
+   "japan/miyajima": "La isla del torii «flotante» del santuario de Itsukushima. Con marea baja se puede llegar andando hasta la puerta, así que mira la marea en la cámara primero.",
+   "japan/fuji": "El monte Fuji suele esconderse entre nubes. Las mañanas despejadas de invierno ofrecen las mejores vistas: mira una cámara junto a los lagos antes de salir.",
+   "japan/sapporo": "La capital de Hokkaido tiene mucha nieve de diciembre a marzo y celebra el Festival de la Nieve a principios de febrero. La vista nocturna desde el monte Moiwa es de las mejores de Japón.",
+   "japan/okinawa": "El sur subtropical de Japón. Kokusai-dori es la calle principal de Naha, de 1,6 km, llena de tiendas y restaurantes; la temporada de lluvias va de mediados de mayo a finales de junio.",
+   "japan/hakone": "Un destino de aguas termales cerca de Tokio. Los cruceros del lago Ashi y el paso de Jukkoku tienen vistas del Fuji los días claros; hace unos 5 °C menos que en la ciudad.",
+   "japan/shonan": "La costa al sur de Tokio. Desde Hayama, el Fuji aparece detrás de Enoshima los días claros, con siluetas al atardecer muy famosas.",
+   "korea/seoul": "El palacio Gyeongbokgung y la plaza Gwanghwamun, además del lago Seokchon y Lotte World en Jamsil. El lago se llena en la época de los cerezos, a principios de abril.",
+   "korea/busan": "Una ciudad de playa famosa por el puente Gwangan iluminado. Algunos fines de semana hay espectáculos de drones sobre la playa de Gwangalli.",
+   "korea/pohang": "Homigot, el extremo oriental de la península, es conocido por la escultura de la «Mano de la Armonía» y su festival del primer amanecer del año.",
+   "korea/gangneung": "La ciudad de playa más conocida de la costa este. La playa de Gangmun se une a la de Gyeongpo, y cerca está la calle del café de Anmok.",
+   "korea/daejeon": "La plaza Hanbit del Parque Científico Expo, sede de la Expo de Daejeon de 1993, con la torre Hanbit y una fuente musical.",
+   "taiwan/taipei": "Taipei 101, la ribera del Tamsui y Maokong, tierra de té. La vista del 101 desde la montaña del Elefante es la clásica.",
+   "taiwan/taoyuan": "Sede del aeropuerto de Taipéi, con lugares cercanos como la calle antigua de Daxi, el parque de Cihu y el embalse de Shimen.",
+   "hong-kong/hong-kong-city": "El puerto Victoria y sus rascacielos desde el Pico. El espectáculo de luces «Symphony of Lights» empieza a las 20:00 cada noche.",
+   "thailand/koh-samui": "Una isla turística del golfo de Tailandia: las playas de Chaweng y Lamai, el pueblo pesquero de Bophut y el Gran Buda. De octubre a diciembre es la época más lluviosa.",
+   "thailand/bangkok": "La capital de Tailandia. Sukhumvit es una avenida llena de hoteles, restaurantes y centros comerciales con vida hasta muy tarde.",
+   "thailand/koh-phangan": "Famosa por su Full Moon Party; el resto de las noches, las playas están tranquilas.",
+   "indonesia/bali": "La península de Bukit, en el sur de Bali, está llena de resorts sobre acantilados y playas de surf, con atardeceres famosos sobre el mar.",
+   "turkey/istanbul": "Donde Europa se encuentra con Asia: el Cuerno de Oro, el puente de Gálata y la Torre de la Doncella. Las siluetas de las mezquitas al atardecer son inolvidables.",
+   "israel/jerusalem": "El Muro de las Lamentaciones es el lugar de oración más sagrado del judaísmo. Del atardecer del viernes a la noche del sábado, el sábado judío cambia el ambiente.",
+   "uk/london": "El paso de cebra de Abbey Road de la portada de los Beatles, el Tower Bridge y el Támesis. En Abbey Road verás turistas posando entre el tráfico.",
+   "uk/weymouth": "La Costa Jurásica es Patrimonio de la Humanidad: la playa de Weymouth, la playa de guijarros de Chesil y Lyme Regis, llena de fósiles.",
+   "uk/bournemouth": "Uno de los balnearios clásicos de Inglaterra, con largas playas de arena y un muelle que se llenan en verano.",
+   "ireland/dublin": "La capital de Irlanda, con pubs y tiendas a orillas del río Liffey.",
+   "france/paris": "Una panorámica de la Torre Eiffel y Montparnasse. Al anochecer, la torre centellea cinco minutos a cada hora en punto.",
+   "france/cannes": "El balneario de la Riviera famoso por su festival de cine, cada mayo; en verano las playas se llenan.",
+   "france/saint-malo": "Un puerto amurallado de Bretaña con algunas de las mareas más grandes de Europa: el paisaje cambia por completo con la marea.",
+   "france/lourdes": "Un lugar de peregrinación católica. De abril a octubre hay procesiones de velas cada noche.",
+   "spain/costa-brava": "La costa rocosa al norte de Barcelona, con aguas transparentes escondidas en pequeñas calas.",
+   "spain/mallorca": "Una isla de vacaciones del Mediterráneo; las playas están muy llenas de junio a septiembre.",
+   "italy/venice": "Una ciudad sobre el agua: el puente de Rialto, el Bacino di San Marco y el Gran Canal. En otoño e invierno, el «acqua alta» puede inundar las plazas.",
+   "italy/rome": "La cúpula de San Pedro y vistas sobre Roma. El Vaticano está más lleno en Semana Santa y Navidad.",
+   "italy/florence": "La ciudad del Renacimiento: el Duomo y un mar de tejados de terracota.",
+   "italy/gallipoli": "Un pueblo costero de Apulia, en el tacón de la bota italiana, muy querido por su agua cristalina del Jónico en verano.",
+   "italy/lampedusa": "La isla más meridional de Italia, con la playa turquesa de los Conejos.",
+   "germany/munich": "Marienplatz y su famoso carillón, que suena a las 11:00 y a las 12:00 (también a las 17:00 de marzo a octubre). En diciembre, un mercado navideño llena la plaza.",
+   "germany/hamburg": "El mayor puerto de Alemania, con portacontenedores y barcos turísticos entrando y saliendo.",
+   "germany/warnemuende": "Un pueblo del Báltico donde atracan cruceros, con su faro a la entrada del puerto.",
+   "switzerland/lucerne": "El puente de la Capilla, el casco antiguo y el lago de Lucerna; los días claros se ven el Pilatus y el Rigi.",
+   "netherlands/amsterdam": "La plaza Dam, con el Palacio Real y el Monumento Nacional, llena de visitantes y bicicletas todo el día.",
+   "czechia/prague": "La «ciudad de las cien torres». En diciembre hay mercado navideño en la plaza de la Ciudad Vieja.",
+   "croatia/hvar": "Una de las islas más soleadas del Adriático; en verano, los yates llenan el puerto.",
+   "slovenia/kranjska-gora": "Un pueblo de esquí y senderismo al pie de los Alpes Julianos, con el lago Jasna y los famosos trampolines de Planica.",
+   "portugal/madeira": "La «Perla del Atlántico»: el puerto deportivo de Funchal, las piscinas de lava de Porto Moniz y la playa de Calheta.",
+   "sweden/stockholm": "Construida sobre 14 islas, la «Venecia del Norte». El casco antiguo, Gamla Stan, se asoma al mar.",
+   "norway/geiranger": "El fiordo de Geiranger, Patrimonio de la Humanidad. En temporada de cruceros (mayo–septiembre), grandes barcos se adentran en el fiordo.",
+   "iceland/reykjavik": "La capital más septentrional del mundo. Esta cámara apunta al cielo, así que en noches despejadas de invierno quizá veas la aurora; consulta también una previsión de auroras.",
+   "usa/new-york": "Times Square, la Estatua de la Libertad y las calles de Manhattan. En Nochevieja, Times Square se llena para la bajada de la bola a medianoche.",
+   "usa/washington": "El Monumento a Washington en el National Mall, con más gente durante el festival de los cerezos, a finales de marzo y principios de abril.",
+   "usa/chicago": "Chicago desde el Skydeck de la Willis Tower, en el piso 103; los días claros se ven cuatro estados al otro lado del lago Míchigan.",
+   "usa/niagara": "Las grandes cataratas de la frontera entre EE. UU. y Canadá, iluminadas de noche y con fuegos artificiales algunas noches de verano.",
+   "usa/miami": "La bahía Vizcaína y el paseo de la playa. De junio a noviembre es temporada de huracanes.",
+   "usa/las-vegas": "El Strip de hoteles casino, que se transforma cuando se encienden los neones por la noche.",
+   "usa/los-angeles": "Venice Beach, famosa por sus artistas callejeros y skaters, y Hollywood.",
+   "usa/san-francisco": "Los puentes Golden Gate y Bay Bridge y el horizonte de la ciudad. Las tardes de verano, la niebla «Karl» suele cubrir el puente.",
+   "usa/honolulu": "La playa de Waikiki, en Oʻahu, con Diamond Head al fondo; hay gente todo el año.",
+   "usa/philadelphia": "La histórica ciudad de la Declaración de Independencia: el Ayuntamiento y los rascacielos del centro.",
+   "usa/new-orleans": "La cuna del jazz. Balcones del Barrio Francés, con más ambiente durante el Mardi Gras, en febrero–marzo.",
+   "usa/jersey-shore": "La escapada de verano de Nueva Jersey, con paseos marítimos y muelles de atracciones en sus pueblos de playa.",
+   "usa/key-west": "La ciudad más al sur de los EE. UU. continentales, famosa por ver el atardecer en Mallory Square.",
+   "usa/maui": "La segunda isla más grande de Hawái. De diciembre a abril llegan las ballenas jorobadas y a veces sus soplos se ven en la cámara.",
+   "usa/lake-tahoe": "Un lago de montaña entre California y Nevada; en invierno esta cámara muestra pistas de esquí.",
+   "canada/banff": "La puerta de las Rocosas canadienses, con Banff, el vecino Canmore y vistas de pistas de esquí.",
+   "canada/vancouver": "Donde el mar se encuentra con la montaña. Desde Grouse Mountain se ve la ciudad y el océano.",
+   "mexico/cancun": "El resort clásico del Caribe; las playas de la Zona Hotelera están más claras en la estación seca, de diciembre a abril.",
+   "mexico/mexico-city": "El Zócalo, el Palacio de Bellas Artes, la Basílica de Guadalupe y el Ángel de la Independencia en Reforma.",
+   "mexico/queretaro": "Una ciudad Patrimonio de la Humanidad de arquitectura colonial alrededor de la Plaza de Armas.",
+   "mexico/bacalar": "La «laguna de los siete colores», cuyo tono cambia con la profundidad.",
+   "mexico/popocatepetl": "Un volcán activo al sureste de la Ciudad de México; a menudo se le ve echando humo en la cámara.",
+   "cayman/george-town": "Una playa de Gran Caimán con agua clara y arrecifes de coral, favorita de los buceadores.",
+   "brazil/rio": "La playa de Copacabana y el Posto 3. En Nochevieja, millones de personas se reúnen en la arena para ver los fuegos artificiales.",
+   "south-africa/cape-town": "La ciudad portuaria a los pies de la Montaña de la Mesa: el paseo de Sea Point y Lion's Head.",
+   "australia/sydney": "La bahía de Sídney con la Ópera y el Harbour Bridge, una de las primeras grandes ciudades en recibir el Año Nuevo con fuegos artificiales."
+  }
+ },
+ "trip": {
+  "japan/tokyo": {
+   "stay": [
+    [
+     "Shinjuku",
+     "Para la primera visita: el mayor nudo ferroviario, con vida hasta tarde."
+    ],
+    [
+     "Ginza y estación de Tokio",
+     "Más tranquilo y elegante; fácil para tomar el shinkansen a otras ciudades."
+    ],
+    [
+     "Asakusa y Ueno",
+     "Ambiente del viejo Tokio y mejores precios; cómodo para el aeropuerto de Narita."
+    ]
+   ],
+   "days": [
+    [
+     "Senso-ji en Asakusa; la puerta Kaminarimon está tranquila a primera hora.",
+     "Paseo por el parque Ueno y el mercado Ameyoko, y luego a Akihabara.",
+     "Atardecer tras el puente Rainbow desde la costa de Odaiba.",
+     "Cena en Odaiba o Ginza, con el puente iluminado."
+    ],
+    [
+     "Los senderos del bosque del santuario Meiji y la calle Takeshita en Harajuku.",
+     "Bajando por Omotesando hasta el cruce de Shibuya.",
+     "Atardecer desde el mirador Shibuya Sky (entradas con hora).",
+     "Yakitori en los callejones de Omoide Yokocho, Shinjuku."
+    ]
+   ],
+   "daytrips": [
+    "Aguas termales de Hakone",
+    "Monte Fuji y lago Kawaguchi",
+    "Kamakura y Enoshima"
+   ]
+  },
+  "japan/osaka": {
+   "stay": [
+    [
+     "Namba y Shinsaibashi",
+     "El corazón de la comida y las compras, con tren directo al aeropuerto de Kansai."
+    ],
+    [
+     "Umeda (estación de Osaka)",
+     "Lo mejor para excursiones a Kioto, Kobe y Nara."
+    ],
+    [
+     "Tennoji",
+     "Mejores precios, con el tren expreso Haruka al aeropuerto."
+    ]
+   ],
+   "days": [
+    [
+     "El castillo de Osaka y el jardín Nishinomaru.",
+     "Almuerzo en el mercado Kuromon y la galería comercial de Shinsaibashi.",
+     "El mirador Floating Garden del Umeda Sky Building.",
+     "El cartel de Glico en Dotonbori, con takoyaki y okonomiyaki."
+    ],
+    [
+     "El acuario Kaiyukan.",
+     "Shinsekai y la torre Tsutenkaku.",
+     "Atardecer sobre la ciudad desde el mirador Abeno Harukas.",
+     "Kushikatsu en Shinsekai."
+    ]
+   ],
+   "daytrips": [
+    "Kioto",
+    "Parque de Nara",
+    "Hiroshima y Miyajima"
+   ]
+  },
+  "japan/kyoto": {
+   "stay": [
+    [
+     "Alrededor de la estación de Kioto",
+     "Aquí empiezan todos los autobuses y trenes; la base más fácil."
+    ],
+    [
+     "Kawaramachi y Gion",
+     "Buena comida y paseos nocturnos por callejuelas antiguas."
+    ],
+    [
+     "Arashiyama",
+     "Ryokan tranquilos, aguas termales y el bosque de bambú al amanecer."
+    ]
+   ],
+   "days": [
+    [
+     "Los toriis rojos de Fushimi Inari, más tranquilos a primera hora.",
+     "Kiyomizu-dera, y luego bajando por Ninenzaka y Nene-no-michi.",
+     "Atardecer en la calle Hanamikoji de Gion.",
+     "Cena junto al río Kamo y en el callejón de Pontocho."
+    ],
+    [
+     "El bosque de bambú de Arashiyama, antes de que llegue la gente.",
+     "Cruza el puente Togetsukyo y sigue hasta Kinkaku-ji.",
+     "El mercado Nishiki (muchos puestos cierran hacia las 18:00).",
+     "Vista nocturna desde el Skyway en lo alto de la estación de Kioto."
+    ]
+   ],
+   "daytrips": [
+    "Nara",
+    "Osaka"
+   ]
+  },
+  "japan/fuji": {
+   "stay": [
+    [
+     "Orilla del lago Kawaguchi",
+     "Ryokan y aguas termales con vistas al Fuji."
+    ],
+    [
+     "Fujiyoshida",
+     "Cerca de la estación Fujisan; práctico y económico."
+    ],
+    [
+     "Lago Yamanaka",
+     "Para una estancia tranquila junto al lago."
+    ]
+   ],
+   "days": [
+    [
+     "El parque Oishi del lago Kawaguchi justo después del amanecer, cuando el Fuji se ve más claro.",
+     "El teleférico panorámico de Kawaguchiko y un crucero por el lago.",
+     "El Fuji encendido por el atardecer desde la orilla norte del lago.",
+     "Un baño en las aguas termales de tu ryokan."
+    ],
+    [
+     "La pagoda de cinco pisos del parque Arakurayama Sengen, con el Fuji detrás.",
+     "Los estanques de manantial de Oshino Hakkai.",
+     "La orilla del lago Yamanaka.",
+     "Cena de fideos hoto en Fujiyoshida."
+    ]
+   ],
+   "daytrips": [
+    "Hakone"
+   ]
+  },
+  "japan/sapporo": {
+   "stay": [
+    [
+     "Susukino",
+     "Ramen, barbacoa de cordero y vida nocturna."
+    ],
+    [
+     "Alrededor de la estación de Sapporo",
+     "Trenes fáciles al aeropuerto de New Chitose y a Otaru."
+    ],
+    [
+     "Parque Odori",
+     "Céntrico para pasear; sede del Festival de la Nieve en febrero."
+    ]
+   ],
+   "days": [
+    [
+     "Cuencos de arroz con marisco en el mercado Nijo y la Torre del Reloj.",
+     "El parque Odori y la Torre de TV.",
+     "Atardecer y vista nocturna desde la cima del teleférico del monte Moiwa.",
+     "El callejón del ramen de Susukino."
+    ],
+    [
+     "El mirador del trampolín de Okurayama.",
+     "Tren al canal de Otaru (unos 40 minutos).",
+     "Las farolas de gas encendiéndose a lo largo del canal de Otaru.",
+     "De vuelta en Sapporo, barbacoa de cordero jingisukan."
+    ]
+   ]
+  },
+  "korea/seoul": {
+   "stay": [
+    [
+     "Myeongdong y Ayuntamiento",
+     "Céntrico para hacer turismo, con autobuses directos al aeropuerto."
+    ],
+    [
+     "Jongno (Insadong y Bukchon)",
+     "A pie de los palacios; también casas hanok de huéspedes."
+    ],
+    [
+     "Hongdae",
+     "Ambiente joven y noches animadas, en la línea de tren del aeropuerto."
+    ]
+   ],
+   "days": [
+    [
+     "El palacio Gyeongbokgung y el cambio de guardia de la puerta.",
+     "Por la aldea Bukchon Hanok hasta Insadong.",
+     "Atardecer desde la N Seoul Tower en Namsan.",
+     "Comida callejera en Myeongdong."
+    ],
+    [
+     "Tortitas de judía mungo y yukhoe en el mercado Gwangjang.",
+     "Un paseo alrededor del lago Seokchon y la Lotte World Tower.",
+     "Atardecer desde el mirador Seoul Sky.",
+     "Las luces de los puentes en el parque Jamsil Hangang."
+    ]
+   ],
+   "daytrips": [
+    "Costa de Gangneung",
+    "Busan"
+   ]
+  },
+  "korea/busan": {
+   "stay": [
+    [
+     "Haeundae",
+     "Hoteles con vista al mar y paseos por la playa."
+    ],
+    [
+     "Seomyeon",
+     "El nudo del metro, lleno de sitios para comer."
+    ],
+    [
+     "Nampo-dong",
+     "Cerca del mercado Jagalchi y la aldea cultural Gamcheon."
+    ]
+   ],
+   "days": [
+    [
+     "La playa de Haeundae y el sendero de Dongbaekseom.",
+     "La cápsula aérea y el tren costero del Haeundae Blueline Park.",
+     "Atardecer en la playa de Gwangalli.",
+     "El puente Gwangan iluminado de noche."
+    ],
+    [
+     "La aldea cultural Gamcheon.",
+     "El mercado de pescado Jagalchi y la comida callejera de la plaza BIFF.",
+     "Las callejuelas sobre el acantilado de la aldea Huinnyeoul, en Yeongdo.",
+     "Vista nocturna desde la Torre de Busan en el parque Yongdusan."
+    ]
+   ]
+  },
+  "taiwan/taipei": {
+   "stay": [
+    [
+     "Ximending",
+     "Animado, económico y con vida hasta tarde."
+    ],
+    [
+     "Zhongshan",
+     "Calles tranquilas de cafés, con buen acceso al MRT."
+    ],
+    [
+     "Xinyi (Taipei 101)",
+     "Hoteles de lujo y centros comerciales, cerca de la montaña del Elefante."
+    ]
+   ],
+   "days": [
+    [
+     "El cambio de guardia en el Memorial de Chiang Kai-shek.",
+     "Xiaolongbao y granizado de mango en la calle Yongkang.",
+     "El mirador de la montaña del Elefante; empieza a subir una hora antes del atardecer.",
+     "El mercado nocturno de Raohe."
+    ],
+    [
+     "El Museo Nacional del Palacio.",
+     "El teleférico de Maokong y una casa de té.",
+     "Atardecer junto al río en el muelle de Dadaocheng.",
+     "El mercado nocturno de Ningxia."
+    ]
+   ],
+   "daytrips": [
+    "Jiufen y Shifen (tren y autobús)",
+    "Taoyuan"
+   ]
+  },
+  "hong-kong/hong-kong-city": {
+   "stay": [
+    [
+     "Tsim Sha Tsui",
+     "Frente al puerto, con buen transporte."
+    ],
+    [
+     "Central y Sheung Wan",
+     "Calles con estilo y la estación del Peak Tram."
+    ],
+    [
+     "Mong Kok y Jordan",
+     "Mejores precios, mercados y mercados nocturnos."
+    ]
+   ],
+   "days": [
+    [
+     "Las escaleras mecánicas de Central a Mid-Levels y Hollywood Road.",
+     "El Peak Tram hasta el Pico Victoria.",
+     "Atardecer sobre el puerto desde el Pico; mira antes el índice de visibilidad por si hay niebla.",
+     "La Symphony of Lights a las 20:00 desde el paseo de Tsim Sha Tsui."
+    ],
+    [
+     "Cruza el puerto Victoria en el Star Ferry.",
+     "El Ladies' Market y el mercado de peces de colores de Mong Kok.",
+     "El paseo del distrito cultural de West Kowloon.",
+     "El mercado nocturno de Temple Street."
+    ]
+   ]
+  },
+  "thailand/bangkok": {
+   "stay": [
+    [
+     "Sukhumvit",
+     "Restaurantes y centros comerciales a lo largo del BTS Skytrain."
+    ],
+    [
+     "Ribera del Chao Phraya",
+     "Hoteles con vista al río y barcos al Gran Palacio."
+    ],
+    [
+     "Siam",
+     "Entre los grandes centros comerciales, en el intercambiador del BTS."
+    ]
+   ],
+   "days": [
+    [
+     "El Gran Palacio y Wat Phra Kaew (hombros y rodillas cubiertos).",
+     "El Buda reclinado de Wat Pho y un masaje tailandés.",
+     "Wat Arun al atardecer desde la otra orilla.",
+     "El mercado nocturno Asiatique, junto al río."
+    ],
+    [
+     "El mercado de fin de semana de Chatuchak (sábado y domingo).",
+     "Escapa del calor en los centros comerciales de Siam.",
+     "Atardecer sobre la ciudad desde un bar en una azotea.",
+     "Noche en Sukhumvit Soi 11."
+    ]
+   ],
+   "daytrips": [
+    "Koh Samui (en avión)"
+   ]
+  },
+  "indonesia/bali": {
+   "stay": [
+    [
+     "Seminyak",
+     "Restaurantes, beach clubs y atardeceres."
+    ],
+    [
+     "Ubud",
+     "Arrozales, selva, yoga y cultura."
+    ],
+    [
+     "Uluwatu y Nusa Dua",
+     "Resorts sobre acantilados y playas tranquilas."
+    ]
+   ],
+   "days": [
+    [
+     "Las terrazas de arroz de Tegallalang, cerca de Ubud, antes del calor.",
+     "El palacio de Ubud, el mercado y el Bosque de los Monos.",
+     "Un paseo por la cresta de Campuhan.",
+     "Una danza tradicional en el palacio de Ubud."
+    ],
+    [
+     "Playa de Seminyak o Canggu (clases de surf).",
+     "Las playas bajo los acantilados de la península de Bukit.",
+     "Atardecer y danza Kecak en los acantilados del templo de Uluwatu.",
+     "Cena de marisco en la playa de Jimbaran."
+    ]
+   ]
+  },
+  "turkey/istanbul": {
+   "stay": [
+    [
+     "Sultanahmet",
+     "A pie de Santa Sofía y la Mezquita Azul."
+    ],
+    [
+     "Beyoğlu y Gálata",
+     "Cafés, vida nocturna y la avenida İstiklal."
+    ],
+    [
+     "Karaköy",
+     "Zona de moda junto al agua, con ferris cómodos."
+    ]
+   ],
+   "days": [
+    [
+     "Santa Sofía.",
+     "La Mezquita Azul y el Gran Bazar.",
+     "Atardecer sobre el Cuerno de Oro desde el puente de Gálata.",
+     "Las callejuelas alrededor de la Torre de Gálata."
+    ],
+    [
+     "El palacio de Topkapı.",
+     "Un crucero por el Bósforo.",
+     "Atardecer sobre la Torre de la Doncella desde Üsküdar.",
+     "La avenida İstiklal."
+    ]
+   ]
+  },
+  "uk/london": {
+   "stay": [
+    [
+     "Westminster y South Bank",
+     "A pie del Big Ben y el London Eye."
+    ],
+    [
+     "Covent Garden y Soho",
+     "Entre teatros y restaurantes."
+    ],
+    [
+     "King's Cross",
+     "Eurostar, trenes regionales y muchas líneas de metro."
+    ]
+   ],
+   "days": [
+    [
+     "El cambio de guardia en el palacio de Buckingham (consulta las fechas).",
+     "La abadía de Westminster, el Big Ben y un paseo por South Bank.",
+     "El London Eye.",
+     "Un musical en el West End."
+    ],
+    [
+     "Una foto en el paso de cebra de Abbey Road y luego la Torre de Londres.",
+     "Cruza el Tower Bridge hasta el Borough Market.",
+     "Atardecer sobre el Támesis desde el Sky Garden (gratis, con reserva).",
+     "Pubs y restaurantes en Soho."
+    ]
+   ]
+  },
+  "france/paris": {
+   "stay": [
+    [
+     "Le Marais",
+     "Callejuelas y cafés en el centro, todo a pie."
+    ],
+    [
+     "Saint-Germain",
+     "El encanto clásico de la Rive Gauche."
+    ],
+    [
+     "Ópera",
+     "Grandes almacenes, transporte y autobuses al aeropuerto."
+    ]
+   ],
+   "days": [
+    [
+     "El Louvre (reserva con hora).",
+     "Las Tullerías, y subiendo por los Campos Elíseos hasta el Arco de Triunfo.",
+     "La Torre Eiffel desde el Trocadéro.",
+     "Al anochecer, la torre centellea cinco minutos a cada hora en punto."
+    ],
+    [
+     "Montmartre y el Sacré-Cœur.",
+     "El Museo de Orsay.",
+     "Un crucero por el Sena.",
+     "Cena en Le Marais."
+    ]
+   ]
+  },
+  "italy/rome": {
+   "stay": [
+    [
+     "Centro histórico",
+     "A pie de casi todo."
+    ],
+    [
+     "Monti",
+     "Un barrio con aire de pueblo junto al Coliseo."
+    ],
+    [
+     "Alrededor de Termini",
+     "Trenes al aeropuerto y mejores precios (cuidado de noche)."
+    ]
+   ],
+   "days": [
+    [
+     "El Coliseo y el Foro Romano (reserva necesaria).",
+     "De la Fontana di Trevi al Panteón.",
+     "Atardecer sobre la Piazza del Popolo desde la terraza del Pincio.",
+     "La Piazza Navona."
+    ],
+    [
+     "Los Museos Vaticanos y la Capilla Sixtina (reserva necesaria).",
+     "La basílica de San Pedro y la subida a la cúpula.",
+     "Colinas sobre la ciudad: Monte Mario o el Janículo.",
+     "Cena en las callejuelas del Trastévere."
+    ]
+   ],
+   "daytrips": [
+    "Florencia (tren de alta velocidad)"
+   ]
+  },
+  "italy/venice": {
+   "stay": [
+    [
+     "San Marco",
+     "En el centro; la plaza para ti solo al amanecer."
+    ],
+    [
+     "Cannaregio",
+     "Cerca de la estación, más tranquilo y económico."
+    ],
+    [
+     "Dorsoduro",
+     "Museos y calles tranquilas junto a los canales."
+    ]
+   ],
+   "days": [
+    [
+     "La plaza y la basílica de San Marcos, temprano.",
+     "El puente y el mercado de Rialto.",
+     "Atardecer sobre el Gran Canal desde el puente de la Academia.",
+     "Noche en el Bacino di San Marco."
+    ],
+    [
+     "Vaporetto a los talleres de vidrio de Murano.",
+     "La colorida Burano.",
+     "En el barco de vuelta a las islas principales.",
+     "Cicchetti en un bacaro de Cannaregio."
+    ]
+   ]
+  },
+  "czechia/prague": {
+   "stay": [
+    [
+     "Ciudad Vieja",
+     "A pie de la plaza y el puente de Carlos."
+    ],
+    [
+     "Malá Strana",
+     "Un barrio antiguo y tranquilo bajo el castillo."
+    ],
+    [
+     "Ciudad Nueva",
+     "Buen transporte y mejores precios."
+    ]
+   ],
+   "days": [
+    [
+     "El reloj astronómico de la Ciudad Vieja (las figuras se mueven a cada hora).",
+     "Cruza el puente de Carlos hasta Malá Strana.",
+     "Atardecer en el puente de Carlos.",
+     "La Ciudad Vieja de noche."
+    ],
+    [
+     "El castillo de Praga y la catedral de San Vito.",
+     "Un paseo por la colina de Petřín.",
+     "Atardecer sobre los puentes desde la cervecería al aire libre de Letná.",
+     "Una cervecería tradicional."
+    ]
+   ]
+  },
+  "usa/new-york": {
+   "stay": [
+    [
+     "Midtown",
+     "Times Square y Broadway, con metro cómodo."
+    ],
+    [
+     "Bajo Manhattan",
+     "Más barato el fin de semana; cerca del ferri a la Estatua de la Libertad."
+    ],
+    [
+     "Long Island City",
+     "Vistas de Manhattan y mejores precios, a una o dos paradas."
+    ]
+   ],
+   "days": [
+    [
+     "Ferri a la Estatua de la Libertad (reserva necesaria).",
+     "El Memorial del 11-S, y luego cruzar a pie el puente de Brooklyn.",
+     "Atardecer sobre Manhattan desde el paseo de DUMBO.",
+     "Times Square."
+    ],
+    [
+     "Un paseo por Central Park.",
+     "El Met o el MoMA.",
+     "Atardecer desde un mirador (Top of the Rock, Empire State o Summit).",
+     "Un musical de Broadway."
+    ]
+   ]
+  },
+  "usa/san-francisco": {
+   "stay": [
+    [
+     "Union Square",
+     "Tranvías de cable, compras y transporte (algunas calles cercanas son conflictivas de noche)."
+    ],
+    [
+     "Fisherman's Wharf",
+     "Para familias; cerca salen los ferris a Alcatraz."
+    ],
+    [
+     "Nob Hill",
+     "Hoteles tranquilos en lo alto de la colina, en la línea del tranvía."
+    ]
+   ],
+   "days": [
+    [
+     "Un tranvía de cable hasta Fisherman's Wharf.",
+     "La isla de Alcatraz (reserva imprescindible).",
+     "El Golden Gate desde Crissy Field; mira antes el índice de visibilidad por si hay niebla.",
+     "Chinatown y North Beach."
+    ],
+    [
+     "Cruza a pie el puente Golden Gate.",
+     "Ferri a Sausalito.",
+     "Atardecer sobre toda la ciudad desde Twin Peaks.",
+     "Las luces del Bay Bridge desde el Embarcadero."
+    ]
+   ]
+  },
+  "australia/sydney": {
+   "stay": [
+    [
+     "Circular Quay y The Rocks",
+     "Junto a la Ópera y el puente; el centro de los ferris."
+    ],
+    [
+     "Darling Harbour",
+     "Para familias, con acuario y restaurantes."
+    ],
+    [
+     "Bondi",
+     "Vida de playa y el paseo costero."
+    ]
+   ],
+   "days": [
+    [
+     "Una visita guiada a la Ópera de Sídney.",
+     "El Real Jardín Botánico hasta Mrs Macquarie's Chair.",
+     "Atardecer desde la pasarela del Harbour Bridge.",
+     "Las luces del puerto en Circular Quay."
+    ],
+    [
+     "El paseo costero de Bondi a Coogee.",
+     "Ferri a Manly.",
+     "La Ópera desde el ferri de vuelta.",
+     "Cena en Darling Harbour."
+    ]
+   ]
+  },
+  "japan/nara": {
+   "stay": [
+    [
+     "Alrededor de la estación Kintetsu Nara",
+     "A pie del parque de Nara, con trenes directos a Osaka y Kioto."
+    ],
+    [
+     "Naramachi",
+     "Callejuelas de antiguos comerciantes, casas tradicionales y noches tranquilas."
+    ],
+    [
+     "Alrededor de la estación JR Nara",
+     "Mejores precios y cómodo con el JR Pass."
+    ]
+   ],
+   "days": [
+    [
+     "Los ciervos del parque de Nara y la pagoda de Kofuku-ji.",
+     "La sala del Gran Buda de Todai-ji y los caminos de faroles de Kasuga Taisha.",
+     "Atardecer sobre la ciudad desde la terraza del Nigatsu-do de Todai-ji (gratis).",
+     "Cena en las callejuelas de Naramachi."
+    ],
+    [
+     "El santuario Tanzan en Sakurai, famoso por los colores del otoño (autobús desde la estación de Sakurai).",
+     "Hase-dera, el «templo de las flores»."
+    ]
+   ],
+   "daytrips": [
+    "Osaka",
+    "Kioto"
+   ]
+  },
+  "japan/miyajima": {
+   "stay": [
+    [
+     "En Miyajima",
+     "Una isla tranquila y ryokan cuando se van los excursionistas."
+    ],
+    [
+     "Alrededor de la estación de Hiroshima",
+     "Shinkansen y transporte urbano."
+    ],
+    [
+     "Cerca del Parque de la Paz",
+     "A pie de los lugares de la ciudad; salen barcos rápidos a Miyajima."
+    ]
+   ],
+   "days": [
+    [
+     "El Parque Memorial de la Paz de Hiroshima y la Cúpula de la Bomba Atómica.",
+     "El Museo Memorial de la Paz, con okonomiyaki estilo Hiroshima para comer.",
+     "Ferri a Miyajima y el torii flotante del santuario de Itsukushima (con marea alta está en el agua; con marea baja se llega andando).",
+     "El torii iluminado y un paseo entre los ciervos de la isla."
+    ],
+    [
+     "El teleférico al monte Misen.",
+     "Momiji manju y ostras a la parrilla en la calle comercial Omotesando."
+    ]
+   ],
+   "daytrips": [
+    "Osaka"
+   ]
+  },
+  "japan/okinawa": {
+   "stay": [
+    [
+     "Naha, Kokusai-dori",
+     "Cerca del aeropuerto, con monorraíl y mucho para comer."
+    ],
+    [
+     "Resorts de playa de Onna",
+     "Resorts frente al mar, a mitad de la isla en coche."
+    ],
+    [
+     "Chatan, American Village",
+     "Tiendas, restaurantes y atardeceres en la playa."
+    ]
+   ],
+   "days": [
+    [
+     "El castillo de Shuri (en reconstrucción tras el incendio de 2019; consulta qué está abierto).",
+     "Kokusai-dori y el mercado público de Makishi.",
+     "La playa de Naminoue.",
+     "Comida de Okinawa y música folclórica en Kokusai-dori."
+    ],
+    [
+     "En coche al acuario Churaumi (unas 2 horas desde Naha).",
+     "El puente de Kouri y las playas de la isla de Kouri.",
+     "Los acantilados de Manzamo en Onna.",
+     "American Village en Chatan."
+    ]
+   ]
+  },
+  "japan/hakone": {
+   "stay": [
+    [
+     "Hakone-Yumoto",
+     "La puerta de las aguas termales, donde llegan los trenes de Tokio."
+    ],
+    [
+     "Gora",
+     "Ryokan tranquilos entre el tren de montaña y el funicular."
+    ],
+    [
+     "Lago Ashi",
+     "Vistas del lago y del Fuji."
+    ]
+   ],
+   "days": [
+    [
+     "El tren de montaña Hakone Tozan hasta Gora.",
+     "El teleférico a Owakudani (puede parar si aumenta la actividad volcánica).",
+     "Un crucero en barco pirata por el lago Ashi y el torii del santuario de Hakone junto al agua.",
+     "Las aguas termales de tu ryokan."
+    ],
+    [
+     "Vistas del Fuji desde el paso de Jukkoku.",
+     "El Museo al Aire Libre de Hakone."
+    ]
+   ],
+   "daytrips": [
+    "Monte Fuji y lago Kawaguchi",
+    "Tokio"
+   ]
+  },
+  "japan/shonan": {
+   "stay": [
+    [
+     "Alrededor de la estación de Kamakura",
+     "A pie de templos y santuarios; trenes fáciles a Tokio."
+    ],
+    [
+     "Enoshima y Katase",
+     "El mar, la isla y playas de surf."
+    ],
+    [
+     "Zushi y Hayama",
+     "Playas tranquilas y atardeceres con el Fuji."
+    ]
+   ],
+   "days": [
+    [
+     "El Gran Buda de Kamakura (Kotoku-in).",
+     "Hase-dera, y luego el pequeño tren Enoden hasta Enoshima.",
+     "Atardecer tras el Fuji desde la orilla de Hayama o Enoshima (días claros de invierno).",
+     "La Enoshima Sea Candle iluminada."
+    ]
+   ],
+   "daytrips": [
+    "Tokio",
+    "Hakone"
+   ]
+  },
+  "korea/pohang": {
+   "stay": [
+    [
+     "Playa de Yeongildae",
+     "Paseos por la playa, vistas nocturnas y restaurantes."
+    ],
+    [
+     "Guryongpo",
+     "Cerca de Homigot para el amanecer; un pueblo con puerto pesquero."
+    ]
+   ],
+   "days": [
+    [
+     "Amanecer en la Mano de la Armonía, Homigot.",
+     "La calle histórica de Guryongpo (con gwamegi en invierno).",
+     "Space Walk, la escultura transitable del parque Hwanho.",
+     "La playa de Yeongildae y su pabellón de noche."
+    ]
+   ],
+   "daytrips": [
+    "Gyeongju (unos 40 minutos en coche)",
+    "Busan"
+   ]
+  },
+  "korea/gangneung": {
+   "stay": [
+    [
+     "Playas de Gyeongpo y Gangmun",
+     "Alojamiento con vista al mar y paseos por la playa."
+    ],
+    [
+     "Alrededor de la estación de Gangneung",
+     "Cómodo para el KTX, cerca del mercado."
+    ],
+    [
+     "Calle del café de Anmok",
+     "Cafés frente al mar."
+    ]
+   ],
+   "days": [
+    [
+     "El lago Gyeongpo y el pabellón Gyeongpodae.",
+     "Ojukheon y el mercado central de Gangneung.",
+     "La calle del café de la playa de Anmok.",
+     "Un paseo al atardecer por la playa de Gangmun."
+    ],
+    [
+     "Amanecer en Jeongdongjin, junto a la estación.",
+     "El mercado de pescado de Jumunjin."
+    ]
+   ],
+   "daytrips": [
+    "Seúl"
+   ]
+  },
+  "korea/daejeon": {
+   "stay": [
+    [
+     "Aguas termales de Yuseong",
+     "Hoteles termales cerca del parque Expo."
+    ],
+    [
+     "Dunsan-dong",
+     "Restaurantes, tiendas y metro."
+    ],
+    [
+     "Estación de Daejeon y Eunhaeng-dong",
+     "El KTX y las calles de panaderías del casco antiguo."
+    ]
+   ],
+   "days": [
+    [
+     "El Museo Nacional de Ciencia.",
+     "La torre Hanbit del Parque Científico Expo.",
+     "El puente Expo sobre el Gapcheon.",
+     "El casco antiguo de Eunhaeng-dong y su famosa panadería."
+    ]
+   ]
+  },
+  "taiwan/taoyuan": {
+   "stay": [
+    [
+     "Zhongli",
+     "Tren de alta velocidad, trenes y un mercado nocturno."
+    ],
+    [
+     "Cerca del aeropuerto de Taoyuan",
+     "Ideal la noche antes de un vuelo temprano."
+    ],
+    [
+     "Daxi",
+     "La calle antigua y la carretera a las montañas."
+    ]
+   ],
+   "days": [
+    [
+     "La calle antigua de Daxi y el puente de Daxi.",
+     "El parque de esculturas conmemorativas de Cihu.",
+     "El embalse de Shimen.",
+     "El mercado nocturno turístico de Zhongli."
+    ],
+    [
+     "La pasarela de Xiao Wulai (carreteras de montaña; ve en coche o en tour).",
+     "Los árboles gigantes de Lalashan."
+    ]
+   ],
+   "daytrips": [
+    "Taipéi"
+   ]
+  },
+  "thailand/koh-samui": {
+   "stay": [
+    [
+     "Chaweng",
+     "La playa más animada, con vida nocturna."
+    ],
+    [
+     "Lamai",
+     "Una playa larga y algo más tranquila."
+    ],
+    [
+     "Bophut",
+     "El encantador Fisherman's Village."
+    ]
+   ],
+   "days": [
+    [
+     "El templo del Gran Buda (hombros y rodillas cubiertos).",
+     "La playa de Chaweng.",
+     "El Fisherman's Village de Bophut (mercado callejero los viernes).",
+     "Chaweng de noche."
+    ],
+    [
+     "Excursión en barco al Parque Nacional Marino de Ang Thong (día completo).",
+     "La playa de Lamai."
+    ]
+   ],
+   "daytrips": [
+    "Koh Phangan (en barco)"
+   ]
+  },
+  "thailand/koh-phangan": {
+   "stay": [
+    [
+     "Haad Rin",
+     "La playa de la Full Moon Party; ruidosa de noche."
+    ],
+    [
+     "Thong Nai Pan",
+     "Bahías tranquilas en el noreste."
+    ],
+    [
+     "Srithanu",
+     "Retiros de yoga y atardeceres hacia el oeste."
+    ]
+   ],
+   "days": [
+    [
+     "Una playa tranquila como Bottle Beach.",
+     "Una cascada del interior, como Phaeng.",
+     "Atardecer desde la costa oeste (Srithanu o Haad Yao).",
+     "La Full Moon Party en Haad Rin, alrededor de la luna llena (consulta las fechas)."
+    ]
+   ],
+   "daytrips": [
+    "Koh Samui (en barco)"
+   ]
+  },
+  "israel/jerusalem": {
+   "stay": [
+    [
+     "Ciudad Vieja",
+     "En medio de los lugares sagrados."
+    ],
+    [
+     "Mamilla y el centro",
+     "Justo fuera de la Ciudad Vieja, con muchos restaurantes."
+    ],
+    [
+     "Colonia Alemana",
+     "Un barrio tranquilo con cafés."
+    ]
+   ],
+   "days": [
+    [
+     "El Muro de las Lamentaciones (ropa discreta).",
+     "La iglesia del Santo Sepulcro y la Vía Dolorosa.",
+     "La Ciudad Vieja desde el monte de los Olivos.",
+     "Noche en el mercado Mahane Yehuda."
+    ],
+    [
+     "Yad Vashem, el memorial del Holocausto.",
+     "El Museo de Israel (los manuscritos del mar Muerto).",
+     "El espectáculo nocturno en la Torre de David."
+    ]
+   ],
+   "daytrips": [
+    "El mar Muerto y Masada"
+   ]
+  },
+  "uk/weymouth": {
+   "stay": [
+    [
+     "Paseo marítimo de Weymouth",
+     "Playa de arena, puerto y estación de tren."
+    ],
+    [
+     "Lyme Regis",
+     "Un pequeño pueblo portuario en la costa de los fósiles."
+    ],
+    [
+     "Dorchester",
+     "Un antiguo pueblo de mercado, céntrico para recorrer la costa."
+    ]
+   ],
+   "days": [
+    [
+     "La playa de Weymouth y el puerto viejo.",
+     "La isla de Portland y el largo banco de guijarros de Chesil Beach.",
+     "Atardecer en Chesil Beach.",
+     "Fish and chips en un pub del puerto."
+    ],
+    [
+     "El arco de roca de Durdle Door y la cala de Lulworth.",
+     "Busca fósiles en la playa de Lyme Regis (consulta las mareas)."
+    ]
+   ],
+   "daytrips": [
+    "Bournemouth y Poole"
+   ]
+  },
+  "uk/bournemouth": {
+   "stay": [
+    [
+     "Centro y muelle de Bournemouth",
+     "El paseo, restaurantes y la estación."
+    ],
+    [
+     "Boscombe",
+     "Una playa y un muelle más tranquilos."
+    ],
+    [
+     "Sandbanks (Poole)",
+     "Una península de playa exclusiva."
+    ]
+   ],
+   "days": [
+    [
+     "El paseo marítimo de Bournemouth.",
+     "Poole Quay y Sandbanks, y luego el ferri de cadena a Studland.",
+     "El muelle de Boscombe.",
+     "El centro de Bournemouth."
+    ],
+    [
+     "El sendero de acantilado de Studland a Old Harry Rocks."
+    ]
+   ],
+   "daytrips": [
+    "Weymouth y la Costa Jurásica",
+    "Londres (unas 2 horas en tren)"
+   ]
+  },
+  "ireland/dublin": {
+   "stay": [
+    [
+     "Temple Bar",
+     "En medio de los pubs y la música (ruidoso de noche)."
+    ],
+    [
+     "St Stephen's Green",
+     "Parque y tiendas, algo más tranquilo."
+    ],
+    [
+     "Smithfield",
+     "Mejores precios, cerca del Guinness Storehouse."
+    ]
+   ],
+   "days": [
+    [
+     "La biblioteca del Trinity College y el Libro de Kells.",
+     "Grafton Street hasta St Stephen's Green.",
+     "El Ha'penny Bridge sobre el Liffey.",
+     "Música irlandesa en un pub de Temple Bar."
+    ],
+    [
+     "El Guinness Storehouse.",
+     "La cárcel de Kilmainham (reserva necesaria).",
+     "El tren DART al puerto y el sendero de acantilados de Howth."
+    ]
+   ]
+  },
+  "france/cannes": {
+   "stay": [
+    [
+     "La Croisette",
+     "Hoteles frente a la playa en el bulevar del festival."
+    ],
+    [
+     "Le Suquet",
+     "El casco antiguo en la colina."
+    ],
+    [
+     "Cerca de la estación",
+     "Trenes fáciles a Niza y Antibes."
+    ]
+   ],
+   "days": [
+    [
+     "La Croisette y el Palacio de Festivales.",
+     "Las playas al oeste del puerto viejo.",
+     "Atardecer sobre el mar desde Le Suquet.",
+     "Restaurantes junto al puerto viejo."
+    ],
+    [
+     "Barco a la isla Sainte-Marguerite, en las islas de Lérins.",
+     "Senderos de bosque y costa en la isla."
+    ]
+   ],
+   "daytrips": [
+    "Niza",
+    "Antibes",
+    "Grasse, la ciudad del perfume"
+   ]
+  },
+  "france/saint-malo": {
+   "stay": [
+    [
+     "Intra-Muros",
+     "Murallas y playas a pie."
+    ],
+    [
+     "Le Sillon",
+     "Hoteles en la larga playa."
+    ],
+    [
+     "Dinard",
+     "Un elegante balneario al otro lado del estuario."
+    ]
+   ],
+   "days": [
+    [
+     "Una vuelta por las murallas.",
+     "Cruza a pie a la isla de Grand Bé con marea baja (consulta siempre las mareas).",
+     "La playa del Sillon.",
+     "Galettes, crepes y sidra."
+    ]
+   ],
+   "daytrips": [
+    "Mont-Saint-Michel (una hora en coche)",
+    "Cancale, por sus ostras"
+   ]
+  },
+  "france/lourdes": {
+   "stay": [
+    [
+     "Cerca del Santuario",
+     "A pie del Santuario y la procesión nocturna."
+    ],
+    [
+     "Cerca de la estación",
+     "Cómodo para los trenes."
+    ]
+   ],
+   "days": [
+    [
+     "La gruta de Massabielle.",
+     "Las basílicas y el río Gave.",
+     "La procesión de antorchas (cada noche, normalmente de abril a octubre)."
+    ]
+   ],
+   "daytrips": [
+    "El circo de Gavarnie, en los Pirineos",
+    "El observatorio del Pic du Midi"
+   ]
+  },
+  "spain/costa-brava": {
+   "stay": [
+    [
+     "Tamariu y las calas pequeñas",
+     "Calas tranquilas de agua cristalina."
+    ],
+    [
+     "Palafrugell",
+     "El centro para recorrer los pueblos de la costa."
+    ],
+    [
+     "Girona",
+     "Una ciudad medieval con AVE a Barcelona."
+    ]
+   ],
+   "days": [
+    [
+     "El pueblo pesquero blanco de Calella de Palafrugell.",
+     "El camino de ronda sobre los acantilados.",
+     "La cala de Tamariu.",
+     "Marisco junto al mar."
+    ],
+    [
+     "El casco antiguo y las murallas de Girona.",
+     "El Teatro-Museo Dalí de Figueres."
+    ]
+   ],
+   "daytrips": [
+    "Barcelona"
+   ]
+  },
+  "spain/mallorca": {
+   "stay": [
+    [
+     "Casco antiguo de Palma",
+     "La catedral, restaurantes y el aeropuerto cerca."
+    ],
+    [
+     "Sóller",
+     "Montañas, un puerto y un tren de época."
+    ],
+    [
+     "Alcúdia",
+     "Playas largas y poco profundas para familias."
+    ]
+   ],
+   "days": [
+    [
+     "La catedral de Palma (La Seu).",
+     "Las callejuelas del casco antiguo y el castillo de Bellver.",
+     "El paseo marítimo del puerto de Palma.",
+     "El barrio de Santa Catalina."
+    ],
+    [
+     "El tren de madera de época de Palma a Sóller.",
+     "Port de Sóller.",
+     "Atardecer en la playa."
+    ]
+   ]
+  },
+  "italy/florence": {
+   "stay": [
+    [
+     "Alrededor del Duomo",
+     "Todo a pie."
+    ],
+    [
+     "Santa Croce",
+     "Ideal para cenar y pasear de noche."
+    ],
+    [
+     "Oltrarno",
+     "El barrio de los artesanos al otro lado del río, algo más tranquilo."
+    ]
+   ],
+   "days": [
+    [
+     "La Galería Uffizi (reserva necesaria).",
+     "Sube a la cúpula de Brunelleschi (reserva necesaria).",
+     "Atardecer sobre la ciudad desde el Piazzale Michelangelo.",
+     "Cena en el Oltrarno."
+    ],
+    [
+     "El David de Miguel Ángel en la Galería de la Academia (reserva necesaria).",
+     "Cruza el Ponte Vecchio hasta el Palacio Pitti y los jardines de Boboli.",
+     "San Miniato al Monte.",
+     "La plaza de Santa Croce."
+    ]
+   ],
+   "daytrips": [
+    "Pisa",
+    "Siena",
+    "Roma (tren de alta velocidad)"
+   ]
+  },
+  "italy/gallipoli": {
+   "stay": [
+    [
+     "La isla del casco antiguo",
+     "Callejuelas dentro de las murallas y atardeceres sobre el mar."
+    ],
+    [
+     "El lado de las playas",
+     "Cerca de las playas del sur."
+    ]
+   ],
+   "days": [
+    [
+     "Las murallas y la catedral del casco antiguo.",
+     "La playa de la Purità.",
+     "Atardecer sobre el mar Jónico desde las murallas del oeste del casco antiguo.",
+     "Marisco junto al puerto."
+    ]
+   ],
+   "daytrips": [
+    "Lecce, la ciudad barroca",
+    "Otranto"
+   ]
+  },
+  "italy/lampedusa": {
+   "stay": [
+    [
+     "El pueblo de Lampedusa",
+     "El puerto, restaurantes y el único pueblo de la isla."
+    ],
+    [
+     "Fuera del pueblo",
+     "Vistas al mar tranquilas."
+    ]
+   ],
+   "days": [
+    [
+     "La playa de los Conejos (reserva de tortugas; en verano puede requerir reserva).",
+     "Una excursión en barco por las calas de la isla.",
+     "Los acantilados del oeste de la isla.",
+     "Un paseo al atardecer por la Via Roma."
+    ]
+   ]
+  },
+  "germany/munich": {
+   "stay": [
+    [
+     "Altstadt (Marienplatz)",
+     "A pie de los monumentos y las cervecerías."
+    ],
+    [
+     "Alrededor de la Hauptbahnhof",
+     "Trenes al aeropuerto y regionales, mucha oferta."
+    ],
+    [
+     "Schwabing",
+     "Cafés junto al Jardín Inglés."
+    ]
+   ],
+   "days": [
+    [
+     "El carillón del Nuevo Ayuntamiento en Marienplatz.",
+     "La Residenz y los surfistas del Eisbach en el Jardín Inglés.",
+     "El casco antiguo desde la torre de San Pedro (Alter Peter).",
+     "La Hofbräuhaus."
+    ],
+    [
+     "El palacio de Nymphenburg.",
+     "BMW Welt y el Parque Olímpico."
+    ]
+   ],
+   "daytrips": [
+    "Castillo de Neuschwanstein (reserva necesaria)",
+    "Salzburgo"
+   ]
+  },
+  "germany/hamburg": {
+   "stay": [
+    [
+     "Altstadt y Hauptbahnhof",
+     "Cerca del transporte y los monumentos."
+    ],
+    [
+     "HafenCity",
+     "La Elbphilharmonie y el nuevo barrio portuario."
+    ],
+    [
+     "St. Pauli",
+     "Vida nocturna y el puerto."
+    ]
+   ],
+   "days": [
+    [
+     "El Ayuntamiento y luego la torre de la iglesia de San Miguel.",
+     "Los almacenes de Speicherstadt y Miniatur Wunderland (mejor con reserva).",
+     "La Plaza de la Elbphilharmonie (gratis, con entrada).",
+     "La Reeperbahn en St. Pauli."
+    ],
+    [
+     "El Fischmarkt del domingo por la mañana.",
+     "Un crucero por el puerto.",
+     "Un paseo alrededor de los lagos Alster."
+    ]
+   ],
+   "daytrips": [
+    "Warnemünde"
+   ]
+  },
+  "germany/warnemuende": {
+   "stay": [
+    [
+     "En primera línea de playa",
+     "Sobre la arena del Báltico."
+    ],
+    [
+     "Alter Strom",
+     "El canal de los barcos pesqueros y restaurantes."
+    ]
+   ],
+   "days": [
+    [
+     "El faro y la amplia playa de arena.",
+     "A lo largo del canal Alter Strom.",
+     "Atardecer y cruceros desde el espigón oeste.",
+     "Un bocadillo de pescado (Fischbrötchen)."
+    ]
+   ],
+   "daytrips": [
+    "El casco antiguo de Rostock",
+    "Hamburgo"
+   ]
+  },
+  "switzerland/lucerne": {
+   "stay": [
+    [
+     "Casco antiguo",
+     "A pie del puente de la Capilla y las callejuelas."
+    ],
+    [
+     "Junto al lago",
+     "Hoteles con vistas al lago y las montañas."
+    ],
+    [
+     "Cerca de la estación",
+     "Cerca de los trenes de montaña y los barcos."
+    ]
+   ],
+   "days": [
+    [
+     "El puente de la Capilla y el casco antiguo.",
+     "El Monumento al León y la muralla de Musegg.",
+     "Un crucero por el lago de Lucerna.",
+     "Un paseo por la orilla del lago."
+    ],
+    [
+     "El monte Pilatus (tren cremallera normalmente de mayo a noviembre; teleféricos todo el año).",
+     "El monte Rigi o el Titlis."
+    ]
+   ]
+  },
+  "netherlands/amsterdam": {
+   "stay": [
+    [
+     "Anillo de canales",
+     "Antiguas casas junto a los canales."
+    ],
+    [
+     "Jordaan",
+     "Cafés, bares tradicionales y callejuelas tranquilas."
+    ],
+    [
+     "Barrio de los Museos",
+     "Museos y el parque; algo más tranquilo."
+    ]
+   ],
+   "days": [
+    [
+     "El Rijksmuseum.",
+     "El Museo Van Gogh (reserva con hora).",
+     "Un barco por los canales.",
+     "Un bruin café en el Jordaan."
+    ],
+    [
+     "La Casa de Ana Frank (reserva en línea imprescindible).",
+     "La plaza Dam y el mercado de flores.",
+     "A'DAM Lookout."
+    ]
+   ],
+   "daytrips": [
+    "Los molinos de Zaanse Schans",
+    "Los jardines de tulipanes de Keukenhof (primavera)"
+   ]
+  },
+  "croatia/hvar": {
+   "stay": [
+    [
+     "Ciudad de Hvar",
+     "El puerto y la vida nocturna."
+    ],
+    [
+     "Stari Grad",
+     "Un casco antiguo más tranquilo, con el ferri de coches al continente."
+    ],
+    [
+     "Jelsa",
+     "Un pequeño puerto y playas para familias."
+    ]
+   ],
+   "days": [
+    [
+     "La Fortaleza Española (Fortica).",
+     "La plaza de San Esteban y el puerto.",
+     "Atardecer desde la fortaleza o el puerto.",
+     "Bares y restaurantes del puerto."
+    ],
+    [
+     "Taxi acuático a las islas Pakleni.",
+     "Baños en las calas de las islas (la lavanda florece en junio y julio)."
+    ]
+   ]
+  },
+  "slovenia/kranjska-gora": {
+   "stay": [
+    [
+     "Centro del pueblo",
+     "A pie de las pistas y los restaurantes."
+    ],
+    [
+     "Cerca del lago Jasna",
+     "Lago y bosque, en la carretera al Vršič."
+    ]
+   ],
+   "days": [
+    [
+     "El lago Jasna.",
+     "En coche por el paso de Vršič (abre solo cuando se va la nieve).",
+     "El valle de Planica.",
+     "Cena en el pueblo (esquí en invierno)."
+    ]
+   ],
+   "daytrips": [
+    "El lago Bled (unos 40 minutos en coche)"
+   ]
+  },
+  "portugal/madeira": {
+   "stay": [
+    [
+     "Funchal",
+     "La capital, con restaurantes y autobuses."
+    ],
+    [
+     "Calheta",
+     "La soleada playa del suroeste."
+    ],
+    [
+     "Porto Moniz",
+     "El pueblo de las piscinas de lava del noroeste."
+    ]
+   ],
+   "days": [
+    [
+     "El Mercado dos Lavradores.",
+     "Teleférico a Monte y bajada en carro de mimbre.",
+     "El puerto deportivo de Funchal.",
+     "Las puertas pintadas de la Rua de Santa Maria, en el casco antiguo."
+    ],
+    [
+     "Amanecer en el Pico do Arieiro (a menudo por encima de las nubes).",
+     "Un paseo por una levada.",
+     "Las piscinas de lava de Porto Moniz."
+    ]
+   ]
+  },
+  "sweden/stockholm": {
+   "stay": [
+    [
+     "Gamla stan",
+     "En las callejuelas del casco antiguo."
+    ],
+    [
+     "Norrmalm",
+     "La Estación Central, tiendas y el tren al aeropuerto."
+    ],
+    [
+     "Södermalm",
+     "Cafés, tiendas vintage y miradores."
+    ]
+   ],
+   "days": [
+    [
+     "Gamla stan y el Palacio Real.",
+     "El Museo Vasa en Djurgården.",
+     "El mirador de Monteliusvägen en Södermalm.",
+     "Cena en Södermalm."
+    ],
+    [
+     "La torre del Ayuntamiento.",
+     "Un barco por el archipiélago y una fika."
+    ]
+   ]
+  },
+  "norway/geiranger": {
+   "stay": [
+    [
+     "El pueblo de Geiranger",
+     "Junto al fiordo."
+    ],
+    [
+     "Hellesylt",
+     "El otro puerto del ferri del fiordo."
+    ]
+   ],
+   "days": [
+    [
+     "El mirador de Dalsnibba (la carretera suele abrir de finales de primavera a septiembre).",
+     "Un ferri por el fiordo junto a la cascada de las Siete Hermanas.",
+     "El mirador de la carretera de las Águilas (Ørnesvingen).",
+     "Una tarde tranquila en el pueblo."
+    ]
+   ]
+  },
+  "iceland/reykjavik": {
+   "stay": [
+    [
+     "Centro (Laugavegur)",
+     "Restaurantes, tiendas y recogida de excursiones."
+    ],
+    [
+     "Alrededor de Hallgrímskirkja",
+     "Una zona más tranquila en la colina."
+    ],
+    [
+     "Puerto Viejo",
+     "Harpa y los barcos de avistamiento de ballenas."
+    ]
+   ],
+   "days": [
+    [
+     "La torre de Hallgrímskirkja.",
+     "El auditorio Harpa y el Puerto Viejo.",
+     "La escultura Sun Voyager junto al mar.",
+     "Mira la cámara de auroras y sal de la ciudad (de septiembre a mediados de abril)."
+    ],
+    [
+     "El Círculo Dorado (Þingvellir, Geysir, Gullfoss).",
+     "La Laguna Azul (reserva necesaria)."
+    ]
+   ]
+  },
+  "usa/washington": {
+   "stay": [
+    [
+     "Penn Quarter y Downtown",
+     "A pie del National Mall y los museos."
+    ],
+    [
+     "Georgetown",
+     "La orilla del río y calles antiguas llenas de tiendas."
+    ],
+    [
+     "Dupont Circle",
+     "Muchos restaurantes y metro cómodo."
+    ]
+   ],
+   "days": [
+    [
+     "El National Mall y el Monumento a Washington.",
+     "Los museos Smithsonian (la mayoría gratis).",
+     "El estanque reflectante desde las escaleras del Lincoln Memorial.",
+     "Los monumentos iluminados de noche."
+    ],
+    [
+     "El Capitolio (reserva una visita) y la Biblioteca del Congreso.",
+     "Las calles y el paseo fluvial de Georgetown.",
+     "A lo largo del Potomac."
+    ]
+   ],
+   "daytrips": [
+    "Filadelfia",
+    "Nueva York (unas 3 horas en tren)"
+   ]
+  },
+  "usa/chicago": {
+   "stay": [
+    [
+     "River North",
+     "Restaurantes, galerías y el paseo del río."
+    ],
+    [
+     "The Loop",
+     "En medio de la arquitectura y los parques."
+    ],
+    [
+     "Magnificent Mile",
+     "La avenida de las compras, cerca del lago."
+    ]
+   ],
+   "days": [
+    [
+     "Cloud Gate («la Judía») en el Millennium Park.",
+     "El Art Institute of Chicago.",
+     "El Skydeck de la Willis Tower.",
+     "Pizza deep-dish y un club de jazz."
+    ],
+    [
+     "Un crucero de arquitectura por el río Chicago.",
+     "Navy Pier y la orilla del lago Míchigan.",
+     "El horizonte desde North Avenue Beach."
+    ]
+   ]
+  },
+  "usa/niagara": {
+   "stay": [
+    [
+     "Fallsview (lado canadiense)",
+     "Habitaciones con vista a las cataratas (necesitas pasaporte)."
+    ],
+    [
+     "Centro del lado estadounidense",
+     "A pie del parque estatal."
+    ],
+    [
+     "Niagara-on-the-Lake",
+     "Bodegas y un casco antiguo tranquilo."
+    ]
+   ],
+   "days": [
+    [
+     "Un barco hasta el pie de las cataratas (Maid of the Mist u Hornblower, normalmente de primavera a otoño).",
+     "Cave of the Winds o Journey Behind the Falls.",
+     "El mirador de Table Rock.",
+     "La iluminación de cada noche, con fuegos artificiales en temporada."
+    ]
+   ],
+   "daytrips": [
+    "Toronto (unos 90 minutos en coche)",
+    "Bodegas de Niágara"
+   ]
+  },
+  "usa/miami": {
+   "stay": [
+    [
+     "South Beach",
+     "La playa y las calles art déco."
+    ],
+    [
+     "Brickell y Downtown",
+     "Hoteles en rascacielos con vista a la bahía."
+    ],
+    [
+     "Hollywood Beach",
+     "Una playa más tranquila con paseo marítimo."
+    ]
+   ],
+   "days": [
+    [
+     "South Beach y los edificios art déco de Ocean Drive.",
+     "Los murales de Wynwood Walls.",
+     "La bahía Vizcaína y el MacArthur Causeway.",
+     "Comida y música cubanas en la Pequeña Habana."
+    ],
+    [
+     "Un hidrodeslizador en los Everglades.",
+     "El paseo de Hollywood Beach."
+    ]
+   ],
+   "daytrips": [
+    "Cayo Hueso (unas 4 horas en coche)"
+   ]
+  },
+  "usa/las-vegas": {
+   "stay": [
+    [
+     "Centro del Strip",
+     "A pie entre los grandes hoteles y espectáculos."
+    ],
+    [
+     "Downtown (Fremont)",
+     "La Las Vegas de siempre, normalmente más barata."
+    ]
+   ],
+   "days": [
+    [
+     "La piscina del hotel o compras (a mediodía hace mucho calor).",
+     "Los hoteles del Strip (el Venetian, Caesars Palace).",
+     "Un mirador alto o la noria High Roller.",
+     "Las fuentes del Bellagio y un espectáculo."
+    ],
+    [
+     "El Red Rock Canyon.",
+     "El espectáculo de luces de Fremont Street."
+    ]
+   ],
+   "daytrips": [
+    "El Gran Cañón (excursión o coche, día completo)",
+    "La presa Hoover"
+   ]
+  },
+  "usa/los-angeles": {
+   "stay": [
+    [
+     "Santa Mónica",
+     "Playa, muelle y calles para caminar."
+    ],
+    [
+     "Hollywood",
+     "Los lugares famosos y una estación de metro."
+    ],
+    [
+     "Downtown",
+     "Espectáculos, comida y nudo de transporte."
+    ]
+   ],
+   "days": [
+    [
+     "El cartel de Hollywood desde el Observatorio Griffith.",
+     "El Paseo de la Fama de Hollywood.",
+     "Venice Beach y el muelle de Santa Mónica.",
+     "Third Street Promenade en Santa Mónica."
+    ],
+    [
+     "El Getty Center (entrada gratis, aparcamiento de pago).",
+     "Universal Studios Hollywood (día completo)."
+    ]
+   ]
+  },
+  "usa/honolulu": {
+   "stay": [
+    [
+     "Waikiki",
+     "La playa, tiendas y la mayoría de los hoteles."
+    ],
+    [
+     "Ko Olina",
+     "Lagunas tranquilas de resort en el oeste."
+    ]
+   ],
+   "days": [
+    [
+     "Subida a Diamond Head (reserva de entrada necesaria).",
+     "La playa de Waikiki y una clase de surf.",
+     "Atardecer en la playa de Waikiki.",
+     "Ala Moana y la calle principal de Waikiki."
+    ],
+    [
+     "Esnórquel en la bahía de Hanauma (reserva necesaria; cerrado los martes).",
+     "El Memorial Nacional de Pearl Harbor."
+    ]
+   ],
+   "daytrips": [
+    "La North Shore"
+   ]
+  },
+  "usa/philadelphia": {
+   "stay": [
+    [
+     "Old City",
+     "A pie del Independence Hall."
+    ],
+    [
+     "Center City",
+     "Restaurantes y transporte."
+    ]
+   ],
+   "days": [
+    [
+     "El Independence Hall y la Campana de la Libertad (entradas con hora).",
+     "Un Philly cheesesteak en el Reading Terminal Market.",
+     "Las «escaleras de Rocky» del Museo de Arte de Filadelfia.",
+     "Cena en Center City."
+    ]
+   ],
+   "daytrips": [
+    "Washington D. C.",
+    "Nueva York"
+   ]
+  },
+  "usa/new-orleans": {
+   "stay": [
+    [
+     "Barrio Francés",
+     "En medio de la música y la comida (ruidoso de noche)."
+    ],
+    [
+     "Garden District",
+     "Mansiones, con tranvía al centro."
+    ],
+    [
+     "Marigny",
+     "Los clubes de jazz de Frenchmen Street."
+    ]
+   ],
+   "days": [
+    [
+     "Beignets en el Café du Monde y la plaza Jackson.",
+     "Las callejuelas y balcones del Barrio Francés.",
+     "La orilla del Misisipi.",
+     "Jazz en vivo en Frenchmen Street."
+    ],
+    [
+     "El tranvía de St. Charles hasta el Garden District.",
+     "El Museo Nacional de la Segunda Guerra Mundial.",
+     "Bourbon Street."
+    ]
+   ]
+  },
+  "usa/jersey-shore": {
+   "stay": [
+    [
+     "Seaside Heights",
+     "Paseo marítimo y atracciones."
+    ],
+    [
+     "Wildwood",
+     "Playas amplias y gratuitas, y moteles retro."
+    ],
+    [
+     "Cape May",
+     "Un pueblo victoriano y playas más tranquilas."
+    ]
+   ],
+   "days": [
+    [
+     "La playa (en verano muchas exigen un pase de playa).",
+     "El paseo marítimo de Wildwood.",
+     "Sunset Beach en Cape May.",
+     "Las atracciones del paseo (normalmente en verano)."
+    ]
+   ],
+   "daytrips": [
+    "Nueva York",
+    "Filadelfia"
+   ]
+  },
+  "usa/key-west": {
+   "stay": [
+    [
+     "Alrededor de Duval Street",
+     "A pie de bares, comida y lugares de interés."
+    ],
+    [
+     "Casas de huéspedes de Old Town",
+     "Viejas casas de madera con jardines tropicales."
+    ]
+   ],
+   "days": [
+    [
+     "La Casa de Hemingway y la boya del Southernmost Point.",
+     "Un barco de esnórquel o la playa de Fort Zachary Taylor.",
+     "La Sunset Celebration de cada noche en Mallory Square.",
+     "Duval Street y tarta de lima."
+    ]
+   ],
+   "daytrips": [
+    "Parque Nacional Dry Tortugas (ferri o hidroavión)"
+   ]
+  },
+  "usa/maui": {
+   "stay": [
+    [
+     "Kaanapali",
+     "Playas de resort y un paseo playero (Lahaina se reconstruye tras el incendio de 2023)."
+    ],
+    [
+     "Wailea",
+     "Playas soleadas de la costa sur."
+    ],
+    [
+     "Kihei",
+     "Apartamentos más económicos."
+    ]
+   ],
+   "days": [
+    [
+     "Amanecer en Haleakalā (reserva obligatoria; arriba hace frío).",
+     "La playa de Wailea.",
+     "Black Rock en la playa de Kaanapali.",
+     "Un luau."
+    ],
+    [
+     "La carretera a Hana (día completo).",
+     "La playa de Napili."
+    ]
+   ]
+  },
+  "usa/lake-tahoe": {
+   "stay": [
+    [
+     "Palisades Tahoe",
+     "El pueblo al pie de las pistas."
+    ],
+    [
+     "South Lake Tahoe",
+     "Hoteles junto al lago, restaurantes y Heavenly."
+    ],
+    [
+     "Tahoe City",
+     "La orilla norte, más tranquila."
+    ]
+   ],
+   "days": [
+    [
+     "Esquí en Palisades Tahoe en invierno, o la góndola en verano.",
+     "El mirador de Emerald Bay.",
+     "Atardecer en la orilla del lago.",
+     "Cena en el pueblo de esquí."
+    ]
+   ],
+   "daytrips": [
+    "San Francisco (3–4 horas en coche)"
+   ]
+  },
+  "canada/banff": {
+   "stay": [
+    [
+     "El pueblo de Banff",
+     "Restaurantes, tiendas y recogida de excursiones."
+    ],
+    [
+     "Canmore",
+     "Mejores precios, justo fuera de la entrada del parque."
+    ],
+    [
+     "Lake Louise",
+     "Junto al lago, pero caro."
+    ]
+   ],
+   "days": [
+    [
+     "El lago Moraine y el lago Louise (reserva el lanzadera de verano; la carretera del Moraine suele abrir de junio a octubre).",
+     "La góndola de Banff al monte Sulphur.",
+     "Los lagos Vermilion.",
+     "Cena en Banff Avenue y las Banff Upper Hot Springs."
+    ],
+    [
+     "En coche por la Icefields Parkway (día completo).",
+     "La calle principal de Canmore."
+    ]
+   ]
+  },
+  "canada/vancouver": {
+   "stay": [
+    [
+     "Downtown",
+     "El puerto, el Stanley Park y el transporte."
+    ],
+    [
+     "Gastown",
+     "Bares y restaurantes en las calles antiguas."
+    ],
+    [
+     "Kitsilano",
+     "Un barrio de playa."
+    ]
+   ],
+   "days": [
+    [
+     "En bici por el Seawall del Stanley Park.",
+     "El mercado público de Granville Island.",
+     "La playa de English Bay.",
+     "El reloj de vapor de Gastown y cena."
+    ],
+    [
+     "El puente colgante de Capilano.",
+     "Grouse Mountain en góndola.",
+     "Atardecer sobre la ciudad desde Grouse Mountain."
+    ]
+   ],
+   "daytrips": [
+    "Whistler",
+    "Victoria (ferri)"
+   ]
+  },
+  "mexico/cancun": {
+   "stay": [
+    [
+     "Zona Hotelera",
+     "Grandes resorts frente al Caribe."
+    ],
+    [
+     "Centro de Cancún",
+     "Comida local y mejores precios."
+    ],
+    [
+     "Playa del Carmen",
+     "La Quinta Avenida a pie y el ferri a la isla."
+    ]
+   ],
+   "days": [
+    [
+     "Las playas de la Zona Hotelera.",
+     "El ferri a Isla Mujeres.",
+     "Atardecer sobre el lado de la laguna.",
+     "Cena en la Zona Hotelera."
+    ],
+    [
+     "Chichén Itzá (sal temprano; unas 2–3 horas en coche).",
+     "Un baño en un cenote."
+    ]
+   ],
+   "daytrips": [
+    "Las ruinas de Tulum",
+    "La laguna de Bacalar"
+   ]
+  },
+  "mexico/mexico-city": {
+   "stay": [
+    [
+     "Roma y Condesa",
+     "Cafés y restaurantes en calles arboladas."
+    ],
+    [
+     "Centro Histórico",
+     "A pie del Zócalo y los museos."
+    ],
+    [
+     "Polanco",
+     "Zona exclusiva, cerca del Museo de Antropología."
+    ]
+   ],
+   "days": [
+    [
+     "El Zócalo, la Catedral y el Templo Mayor.",
+     "El Palacio de Bellas Artes y la Alameda Central.",
+     "El mirador de la Torre Latinoamericana.",
+     "Tacos en la Roma y la Condesa."
+    ],
+    [
+     "El Museo Nacional de Antropología.",
+     "El Ángel de la Independencia en Reforma, y Chapultepec."
+    ]
+   ],
+   "daytrips": [
+    "Las pirámides de Teotihuacán",
+    "La Basílica de Guadalupe",
+    "Querétaro"
+   ]
+  },
+  "mexico/queretaro": {
+   "stay": [
+    [
+     "Centro Histórico",
+     "Recorre a pie el centro, Patrimonio de la Humanidad."
+    ]
+   ],
+   "days": [
+    [
+     "La Plaza de Armas y las iglesias del centro.",
+     "El mirador del acueducto.",
+     "Una vista sobre la ciudad.",
+     "Cena alrededor de las plazas."
+    ]
+   ],
+   "daytrips": [
+    "La Peña de Bernal",
+    "La ruta del vino",
+    "Ciudad de México"
+   ]
+  },
+  "mexico/bacalar": {
+   "stay": [
+    [
+     "Junto a la laguna",
+     "Alojamientos con muelle propio."
+    ],
+    [
+     "Centro del pueblo",
+     "A pie de los restaurantes y el fuerte."
+    ]
+   ],
+   "days": [
+    [
+     "Barco o paddle surf en la laguna de los Siete Colores.",
+     "Un baño en el Cenote Azul.",
+     "Un muelle de la laguna.",
+     "Cena cerca del fuerte de San Felipe."
+    ]
+   ],
+   "daytrips": [
+    "Cancún"
+   ]
+  },
+  "mexico/popocatepetl": {
+   "stay": [
+    [
+     "Puebla",
+     "Una ciudad barroca con vistas al volcán."
+    ],
+    [
+     "Cholula",
+     "Una iglesia sobre una pirámide, con el volcán detrás."
+    ]
+   ],
+   "days": [
+    [
+     "Mira la cámara del volcán una mañana despejada y luego sube a la iglesia sobre la pirámide de Cholula (el volcán está cerrado al público; consulta el semáforo de alerta).",
+     "El centro histórico de Puebla y la cerámica de Talavera.",
+     "Mole poblano para cenar."
+    ]
+   ],
+   "daytrips": [
+    "Ciudad de México"
+   ]
+  },
+  "cayman/george-town": {
+   "stay": [
+    [
+     "Seven Mile Beach",
+     "Resorts en la playa de arena blanca."
+    ],
+    [
+     "George Town",
+     "El puerto y las tiendas."
+    ]
+   ],
+   "days": [
+    [
+     "Excursión en barco a Stingray City.",
+     "Seven Mile Beach.",
+     "Atardecer en la playa orientada al oeste.",
+     "Un restaurante en la playa."
+    ]
+   ]
+  },
+  "brazil/rio": {
+   "stay": [
+    [
+     "Copacabana",
+     "Muchos hoteles frente a la playa."
+    ],
+    [
+     "Ipanema",
+     "Un barrio de playa algo más elegante."
+    ],
+    [
+     "Botafogo",
+     "Restaurantes y metro, cerca del Pan de Azúcar."
+    ]
+   ],
+   "days": [
+    [
+     "El Cristo Redentor en el Corcovado (día despejado, temprano).",
+     "La playa de Copacabana.",
+     "El teleférico del Pan de Azúcar.",
+     "Samba en Lapa."
+    ],
+    [
+     "La escalera Selarón y Santa Teresa.",
+     "La playa de Ipanema.",
+     "Aplaudir el atardecer desde la piedra del Arpoador."
+    ]
+   ]
+  },
+  "south-africa/cape-town": {
+   "stay": [
+    [
+     "V&A Waterfront",
+     "Puerto, restaurantes y una zona bien vigilada."
+    ],
+    [
+     "Sea Point",
+     "El paseo marítimo y los atardeceres."
+    ],
+    [
+     "Camps Bay",
+     "La playa y los Doce Apóstoles."
+    ]
+   ],
+   "days": [
+    [
+     "El teleférico de la Montaña de la Mesa (se detiene con viento fuerte).",
+     "Las casas de colores de Bo-Kaap.",
+     "El paseo de Sea Point o Lion's Head.",
+     "El V&A Waterfront."
+    ],
+    [
+     "El Cabo de Buena Esperanza y los pingüinos de Boulders Beach (día completo).",
+     "Camps Bay."
+    ]
+   ],
+   "daytrips": [
+    "Las bodegas de Stellenbosch",
+    "Robben Island (reserva necesaria)"
+   ]
+  }
+ }
+}

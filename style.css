@@ -297,7 +297,7 @@ h1,h2,h3{letter-spacing:-.025em;margin:0}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg,#0c0d10)}
 @media(max-width:600px){.lang button{padding:5px 7px}}
 .lang a.lb{font-size:12px;font-weight:600;padding:5px 9px;border-radius:999px;color:var(--mute)}
-.show-en .lang a[lang="en"],.show-ko .lang a[lang="ko"]{background:var(--ink);color:var(--bg)}
+.show-en .lang a[lang="en"],.show-ko .lang a[lang="ko"],.show-ja .lang a[lang="ja"],.show-es .lang a[lang="es"]{background:var(--ink);color:var(--bg)}
 /* 좁은 화면: 첫 줄 로고·메뉴·언어, 둘째 줄 검색. 메뉴는 넘치면 옆으로 밀어 본다 */
 @media (max-width:720px){
   .bar{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px;row-gap:8px;column-gap:10px}
@@ -305,7 +305,8 @@ h1,h2,h3{letter-spacing:-.025em;margin:0}
   .topnav::-webkit-scrollbar{display:none}
   .topnav a{flex:none}
   .lang{margin-left:auto}
-  .lang button[aria-pressed="true"],.show-en .lang a[lang="en"],.show-ko .lang a[lang="ko"]{display:none}
+  .lang button[aria-pressed="true"],.show-en .lang a[lang="en"],.show-ko .lang a[lang="ko"],.show-ja .lang a[lang="ja"],.show-es .lang a[lang="es"]{display:none}
+  .lang a.lb{padding:5px 6px}
   .search{order:5;flex-basis:100%;max-width:none;margin:0}
   .search input{height:40px}
 }
