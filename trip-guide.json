@@ -1,385 +1,6557 @@
 {
-  "note": "'내 여행' 화면용 정보. countries: 플러그·전압·통화(준비물). cities: 숙소 지역(stay, q는 예약 사이트 검색어), 2일 코스(days, t는 am/pm/sunset/night, c는 같은 도시 카메라 번호), 당일치기(daytrips). 특정 호텔을 추천하지 않고 지역만 추천한다. ViewMundo가 직접 쓴 글.",
-  "countries": {
-    "japan": { "plug": "A·B", "volt": "100V", "cur": { "ko": "엔(JPY)", "en": "Japanese yen (JPY)" }, "adapter": { "ko": "11자형(A) 돼지코 어댑터가 필요합니다. 전압이 100V라 휴대폰·노트북 충전기는 대부분 그대로 쓸 수 있지만, 드라이기·고데기는 전압을 확인하세요.", "en": "Sockets take flat two-pin plugs (type A). The voltage is 100 V, which most phone and laptop chargers handle, but check hair dryers and straighteners." }, "pay": { "ko": "카드가 널리 쓰이지만 작은 식당·신사·시장에서는 아직 현금만 받는 곳이 있습니다. 팁 문화는 없습니다.", "en": "Cards are widely accepted, but some small restaurants, shrines and markets are still cash only. Tipping is not customary." } },
-    "korea": { "plug": "C·F", "volt": "220V", "cur": { "ko": "원(KRW)", "en": "Korean won (KRW)" }, "adapter": { "ko": "국내 여행이라 어댑터가 필요 없습니다.", "en": "Sockets take round two-pin plugs (types C and F) at 220 V." }, "pay": { "ko": "", "en": "Cards and mobile payments are accepted almost everywhere. Tipping is not customary. A T-money card covers subways and buses." } },
-    "taiwan": { "plug": "A·B", "volt": "110V", "cur": { "ko": "신타이완달러(TWD)", "en": "New Taiwan dollar (TWD)" }, "adapter": { "ko": "11자형(A) 돼지코 어댑터가 필요합니다. 전압이 110V라 충전기는 대부분 괜찮지만 드라이기 같은 220V 전용 제품은 쓸 수 없습니다.", "en": "Sockets take flat two-pin plugs (type A) at 110 V. Most chargers are fine; 220 V-only appliances are not." }, "pay": { "ko": "야시장과 작은 식당은 현금이 편합니다. 교통카드 이지카드(EasyCard)로 MRT·버스·편의점 결제가 됩니다.", "en": "Night markets and small eateries prefer cash. An EasyCard pays for the MRT, buses and convenience stores." } },
-    "hong-kong": { "plug": "G", "volt": "220V", "cur": { "ko": "홍콩달러(HKD)", "en": "Hong Kong dollar (HKD)" }, "adapter": { "ko": "영국식 3핀(G) 어댑터가 필요합니다. 전압은 220V로 같습니다.", "en": "Sockets take British three-pin plugs (type G) at 220 V." }, "pay": { "ko": "옥토퍼스 카드 하나로 지하철·트램·페리·편의점까지 결제할 수 있습니다.", "en": "An Octopus card pays for the MTR, trams, ferries and convenience stores." } },
-    "thailand": { "plug": "A·B·C·O", "volt": "220V", "cur": { "ko": "바트(THB)", "en": "Thai baht (THB)" }, "adapter": { "ko": "대부분의 콘센트에 한국 플러그(C형)가 그대로 맞지만, 모양이 다른 곳이 있어 멀티 어댑터가 있으면 안심입니다.", "en": "Many sockets take round two-pin plugs (type C) as well as flat ones; a universal adapter is the safe choice. 220 V." }, "pay": { "ko": "노점·시장·툭툭은 현금이 기본입니다. 사원 방문 때는 어깨와 무릎을 가리는 옷이 필요합니다.", "en": "Street stalls, markets and tuk-tuks are cash only. Temples require covered shoulders and knees." } },
-    "indonesia": { "plug": "C·F", "volt": "230V", "cur": { "ko": "루피아(IDR)", "en": "Indonesian rupiah (IDR)" }, "adapter": { "ko": "한국 플러그를 그대로 쓸 수 있습니다.", "en": "Sockets take round two-pin plugs (types C and F) at 230 V." }, "pay": { "ko": "환전은 공인 환전소를 이용하세요. 사원에서는 사롱(허리에 두르는 천)을 빌려 입습니다.", "en": "Change money only at authorised money changers. Temples ask you to wear a sarong, usually lent at the gate." } },
-    "turkey": { "plug": "C·F", "volt": "230V", "cur": { "ko": "튀르키예 리라(TRY)", "en": "Turkish lira (TRY)" }, "adapter": { "ko": "한국 플러그를 그대로 쓸 수 있습니다.", "en": "Sockets take round two-pin plugs (types C and F) at 230 V." }, "pay": { "ko": "이스탄불카르트(교통카드) 하나로 트램·지하철·페리를 탑니다. 모스크에서는 여성은 머리를 가리고 모두 긴 옷을 입습니다.", "en": "An Istanbulkart covers trams, the metro and ferries. Mosques require modest dress, and women cover their hair." } },
-    "israel": { "plug": "H·C", "volt": "230V", "cur": { "ko": "셰켈(ILS)", "en": "Israeli new shekel (ILS)" }, "adapter": { "ko": "얇은 C형 플러그는 맞지만 두꺼운 플러그는 맞지 않을 수 있어 멀티 어댑터를 권합니다.", "en": "Sockets take thin round two-pin plugs (type C) and the local type H; a universal adapter is the safe choice. 230 V." }, "pay": { "ko": "출발 전 외교부 해외안전여행 사이트에서 여행경보를 꼭 확인하세요. 금요일 해 질 녘부터 토요일 저녁까지는 대중교통이 대부분 멈춥니다.", "en": "Check your government's travel advice before you go. Most public transport stops from Friday sunset to Saturday evening." } },
-    "uk": { "plug": "G", "volt": "230V", "cur": { "ko": "파운드(GBP)", "en": "Pound sterling (GBP)" }, "adapter": { "ko": "영국식 3핀(G) 어댑터가 필요합니다.", "en": "Sockets take British three-pin plugs (type G) at 230 V." }, "pay": { "ko": "거의 모든 곳에서 카드·비접촉 결제가 되고, 지하철·버스도 카드를 그대로 찍고 탑니다.", "en": "Contactless cards work almost everywhere, including the Tube and buses." } },
-    "ireland": { "plug": "G", "volt": "230V", "cur": { "ko": "유로(EUR)", "en": "Euro (EUR)" }, "adapter": { "ko": "영국식 3핀(G) 어댑터가 필요합니다.", "en": "Sockets take British three-pin plugs (type G) at 230 V." }, "pay": { "ko": "카드 결제가 널리 됩니다.", "en": "Cards are accepted almost everywhere." } },
-    "france": { "plug": "C·E", "volt": "230V", "cur": { "ko": "유로(EUR)", "en": "Euro (EUR)" }, "adapter": { "ko": "한국 플러그를 대부분 그대로 쓸 수 있습니다(콘센트에 접지 핀이 튀어나와 있는 모양).", "en": "Sockets take round two-pin plugs (types C and E) at 230 V." }, "pay": { "ko": "인기 미술관·전망대는 날짜·시간 지정 예약이 필요한 곳이 많습니다.", "en": "Many popular museums and viewpoints need a timed booking." } },
-    "spain": { "plug": "C·F", "volt": "230V", "cur": { "ko": "유로(EUR)", "en": "Euro (EUR)" }, "adapter": { "ko": "한국 플러그를 그대로 쓸 수 있습니다.", "en": "Sockets take round two-pin plugs (types C and F) at 230 V." }, "pay": { "ko": "저녁 식사는 밤 9시 무렵부터가 보통입니다.", "en": "Dinner usually starts around 9 pm." } },
-    "italy": { "plug": "C·F·L", "volt": "230V", "cur": { "ko": "유로(EUR)", "en": "Euro (EUR)" }, "adapter": { "ko": "대부분 그대로 쓸 수 있지만, 핀 3개짜리(L형) 콘센트만 있는 곳도 있어 멀티 어댑터가 있으면 편합니다.", "en": "Most sockets take round two-pin plugs (types C and F), but some only take the three-pin type L; a universal adapter helps. 230 V." }, "pay": { "ko": "숙소마다 1박당 도시세를 현장에서 따로 받는 경우가 많습니다. 성당에서는 어깨와 무릎을 가리세요.", "en": "Hotels often charge a nightly city tax on arrival. Churches require covered shoulders and knees." } },
-    "germany": { "plug": "C·F", "volt": "230V", "cur": { "ko": "유로(EUR)", "en": "Euro (EUR)" }, "adapter": { "ko": "한국 플러그를 그대로 쓸 수 있습니다.", "en": "Sockets take round two-pin plugs (types C and F) at 230 V." }, "pay": { "ko": "카드가 늘었지만 작은 가게·빵집은 현금만 받는 곳이 아직 있습니다. 일요일에는 대부분의 상점이 문을 닫습니다.", "en": "Some small shops and bakeries are still cash only, and most shops close on Sundays." } },
-    "switzerland": { "plug": "C·J", "volt": "230V", "cur": { "ko": "스위스 프랑(CHF)", "en": "Swiss franc (CHF)" }, "adapter": { "ko": "얇은 C형 플러그만 맞고 두꺼운 한국 플러그(F형)는 들어가지 않는 경우가 많아 스위스용 어댑터가 필요합니다.", "en": "Sockets take thin round two-pin plugs (type C) and the Swiss type J; thicker type F plugs usually need an adapter. 230 V." }, "pay": { "ko": "물가가 높습니다. 스위스 트래블 패스가 기차·배·박물관을 묶어 줍니다.", "en": "Prices are high. The Swiss Travel Pass bundles trains, boats and many museums." } },
-    "netherlands": { "plug": "C·F", "volt": "230V", "cur": { "ko": "유로(EUR)", "en": "Euro (EUR)" }, "adapter": { "ko": "한국 플러그를 그대로 쓸 수 있습니다.", "en": "Sockets take round two-pin plugs (types C and F) at 230 V." }, "pay": { "ko": "해외 신용카드를 받지 않고 직불카드만 받는 가게가 있습니다. 자전거 도로를 걷지 않도록 조심하세요.", "en": "Some shops take only debit cards. Watch out for bike lanes when walking." } },
-    "czechia": { "plug": "C·E", "volt": "230V", "cur": { "ko": "코루나(CZK)", "en": "Czech koruna (CZK)" }, "adapter": { "ko": "한국 플러그를 대부분 그대로 쓸 수 있습니다(콘센트에 접지 핀이 튀어나와 있는 모양).", "en": "Sockets take round two-pin plugs (types C and E) at 230 V." }, "pay": { "ko": "유로가 아니라 코루나를 씁니다. 길거리 환전소는 수수료를 꼭 확인하세요.", "en": "The currency is the koruna, not the euro. Check the fees at street exchange offices." } },
-    "croatia": { "plug": "C·F", "volt": "230V", "cur": { "ko": "유로(EUR)", "en": "Euro (EUR)" }, "adapter": { "ko": "한국 플러그를 그대로 쓸 수 있습니다.", "en": "Sockets take round two-pin plugs (types C and F) at 230 V." }, "pay": { "ko": "섬을 오가는 배는 여름에 일찍 매진되니 미리 예약하세요.", "en": "Island ferries sell out early in summer, so book ahead." } },
-    "slovenia": { "plug": "C·F", "volt": "230V", "cur": { "ko": "유로(EUR)", "en": "Euro (EUR)" }, "adapter": { "ko": "한국 플러그를 그대로 쓸 수 있습니다.", "en": "Sockets take round two-pin plugs (types C and F) at 230 V." }, "pay": { "ko": "고속도로를 달리려면 전자 통행권(e-비넷)이 필요합니다.", "en": "Driving on motorways requires an e-vignette." } },
-    "portugal": { "plug": "C·F", "volt": "230V", "cur": { "ko": "유로(EUR)", "en": "Euro (EUR)" }, "adapter": { "ko": "한국 플러그를 그대로 쓸 수 있습니다.", "en": "Sockets take round two-pin plugs (types C and F) at 230 V." }, "pay": { "ko": "마데이라의 산길은 날씨가 빨리 바뀌니 바람막이를 챙기세요.", "en": "Madeira's mountain trails change weather fast, so pack a windproof layer." } },
-    "sweden": { "plug": "C·F", "volt": "230V", "cur": { "ko": "스웨덴 크로나(SEK)", "en": "Swedish krona (SEK)" }, "adapter": { "ko": "한국 플러그를 그대로 쓸 수 있습니다.", "en": "Sockets take round two-pin plugs (types C and F) at 230 V." }, "pay": { "ko": "현금을 거의 쓰지 않는 나라입니다. 현금을 받지 않는 가게도 많아 카드가 꼭 필요합니다.", "en": "Sweden is nearly cashless, and many places refuse cash, so bring a card." } },
-    "norway": { "plug": "C·F", "volt": "230V", "cur": { "ko": "노르웨이 크로네(NOK)", "en": "Norwegian krone (NOK)" }, "adapter": { "ko": "한국 플러그를 그대로 쓸 수 있습니다.", "en": "Sockets take round two-pin plugs (types C and F) at 230 V." }, "pay": { "ko": "카드가 거의 모든 곳에서 됩니다. 물가가 높습니다.", "en": "Cards work almost everywhere. Prices are high." } },
-    "iceland": { "plug": "C·F", "volt": "230V", "cur": { "ko": "아이슬란드 크로나(ISK)", "en": "Icelandic króna (ISK)" }, "adapter": { "ko": "한국 플러그를 그대로 쓸 수 있습니다.", "en": "Sockets take round two-pin plugs (types C and F) at 230 V." }, "pay": { "ko": "카드가 거의 모든 곳에서 됩니다. 겨울 운전 전에는 umferdin.is에서 도로 상황을 확인하세요.", "en": "Cards work almost everywhere. In winter, check road conditions at umferdin.is before driving." } },
-    "usa": { "plug": "A·B", "volt": "120V", "cur": { "ko": "달러(USD)", "en": "US dollar (USD)" }, "adapter": { "ko": "11자형(A) 돼지코 어댑터가 필요합니다. 전압이 120V라 220V 전용 드라이기·고데기는 쓸 수 없습니다.", "en": "Sockets take flat two-pin plugs (types A and B) at 120 V." }, "pay": { "ko": "식당 팁은 보통 음식값의 15~20%입니다. 표시 가격에 세금이 빠져 있어 계산할 때 더 나옵니다. 입국에는 ESTA 등 사전 허가가 필요할 수 있습니다.", "en": "Restaurant tips are usually 15–20%, and sales tax is added at the till." } },
-    "canada": { "plug": "A·B", "volt": "120V", "cur": { "ko": "캐나다 달러(CAD)", "en": "Canadian dollar (CAD)" }, "adapter": { "ko": "11자형(A) 돼지코 어댑터가 필요합니다. 전압은 120V입니다.", "en": "Sockets take flat two-pin plugs (types A and B) at 120 V." }, "pay": { "ko": "식당 팁은 보통 15~20%이고, 세금은 계산할 때 따로 붙습니다. 입국에는 eTA가 필요할 수 있습니다.", "en": "Restaurant tips are usually 15–20%, and tax is added at the till." } },
-    "mexico": { "plug": "A·B", "volt": "127V", "cur": { "ko": "멕시코 페소(MXN)", "en": "Mexican peso (MXN)" }, "adapter": { "ko": "11자형(A) 돼지코 어댑터가 필요합니다. 전압이 127V라 220V 전용 제품은 쓸 수 없습니다.", "en": "Sockets take flat two-pin plugs (types A and B) at 127 V." }, "pay": { "ko": "식당 팁은 보통 10~15%입니다. 시장·노점은 현금이 편합니다.", "en": "Restaurant tips are usually 10–15%. Markets and street food prefer cash." } },
-    "cayman": { "plug": "A·B", "volt": "120V", "cur": { "ko": "케이맨 달러(KYD), 미국 달러도 널리 통용", "en": "Cayman Islands dollar (KYD); US dollars widely accepted" }, "adapter": { "ko": "11자형(A) 돼지코 어댑터가 필요합니다. 전압은 120V입니다.", "en": "Sockets take flat two-pin plugs (types A and B) at 120 V." }, "pay": { "ko": "물가가 높고, 식당 계산서에 봉사료가 포함된 경우가 많으니 확인하세요.", "en": "Prices are high, and restaurant bills often include a service charge." } },
-    "brazil": { "plug": "C·N", "volt": "127V·220V", "cur": { "ko": "헤알(BRL)", "en": "Brazilian real (BRL)" }, "adapter": { "ko": "얇은 C형 플러그는 맞지만 두꺼운 플러그는 안 들어갈 수 있습니다. 리우는 127V를 쓰는 곳이 많아 기기 전압을 확인하세요.", "en": "Sockets take thin round two-pin plugs (type C) and the local type N. Rio is mostly 127 V, so check your devices." }, "pay": { "ko": "해변에는 꼭 필요한 것만 들고 가고, 휴대폰은 길에서 꺼내 들지 않는 것이 좋습니다.", "en": "Take only what you need to the beach, and keep your phone out of sight in the street." } },
-    "south-africa": { "plug": "C·D·M·N", "volt": "230V", "cur": { "ko": "랜드(ZAR)", "en": "South African rand (ZAR)" }, "adapter": { "ko": "핀이 굵은 3핀(M형) 콘센트가 많아 남아공용 어댑터가 필요합니다.", "en": "Many sockets are the large three-pin type M; bring a South Africa adapter. 230 V." }, "pay": { "ko": "식당 팁은 보통 10~15%입니다. 계획 정전(로드셰딩)이 있는지 숙소에 확인하세요.", "en": "Restaurant tips are usually 10–15%. Ask your hotel about any scheduled power cuts (load-shedding)." } },
-    "australia": { "plug": "I", "volt": "230V", "cur": { "ko": "호주 달러(AUD)", "en": "Australian dollar (AUD)" }, "adapter": { "ko": "호주식(I형, 팔(八)자 모양) 어댑터가 필요합니다.", "en": "Sockets take the angled two- or three-pin type I at 230 V." }, "pay": { "ko": "자외선이 아주 강하니 선크림과 모자를 챙기세요. 입국에는 ETA가 필요할 수 있습니다.", "en": "The UV index is very high, so pack sunscreen and a hat." } }
+ "note": "'내 여행' 화면용 정보. countries: 플러그·전압·통화(준비물). cities: 숙소 지역(stay, q는 예약 사이트 검색어), 2일 코스(days, t는 am/pm/sunset/night, c는 같은 도시 카메라 번호), 당일치기(daytrips). 특정 호텔을 추천하지 않고 지역만 추천한다. ViewMundo가 직접 쓴 글.",
+ "countries": {
+  "japan": {
+   "plug": "A·B",
+   "volt": "100V",
+   "cur": {
+    "ko": "엔(JPY)",
+    "en": "Japanese yen (JPY)"
+   },
+   "adapter": {
+    "ko": "11자형(A) 돼지코 어댑터가 필요합니다. 전압이 100V라 휴대폰·노트북 충전기는 대부분 그대로 쓸 수 있지만, 드라이기·고데기는 전압을 확인하세요.",
+    "en": "Sockets take flat two-pin plugs (type A). The voltage is 100 V, which most phone and laptop chargers handle, but check hair dryers and straighteners."
+   },
+   "pay": {
+    "ko": "카드가 널리 쓰이지만 작은 식당·신사·시장에서는 아직 현금만 받는 곳이 있습니다. 팁 문화는 없습니다.",
+    "en": "Cards are widely accepted, but some small restaurants, shrines and markets are still cash only. Tipping is not customary."
+   }
   },
-  "cities": {
-    "japan/tokyo": {
-      "stay": [
-        { "area": { "ko": "신주쿠", "en": "Shinjuku" }, "q": "Shinjuku, Tokyo", "for": { "ko": "처음 가는 사람. 노선이 가장 많이 모이고 밤늦게까지 활기찹니다.", "en": "First-timers: the busiest rail hub, lively until late." } },
-        { "area": { "ko": "긴자·도쿄역", "en": "Ginza & Tokyo Station" }, "q": "Ginza, Tokyo", "for": { "ko": "조용하고 깔끔한 곳, 신칸센으로 다른 도시에 갈 사람.", "en": "Quieter and polished; easy for bullet trains to other cities." } },
-        { "area": { "ko": "아사쿠사·우에노", "en": "Asakusa & Ueno" }, "q": "Asakusa, Tokyo", "for": { "ko": "옛 도쿄 분위기와 비교적 합리적인 가격. 나리타 공항 가는 길도 편합니다.", "en": "Old-Tokyo atmosphere and better value; handy for Narita Airport." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "아사쿠사 센소지. 아침 일찍 가면 가미나리몬 앞이 한산합니다.", "en": "Senso-ji in Asakusa; the Kaminarimon gate is quiet early in the morning.", "c": 2 },
-          { "t": "pm", "ko": "우에노 공원과 아메요코 시장을 걷고 아키하바라로.", "en": "Walk Ueno Park and Ameyoko market, then on to Akihabara." },
-          { "t": "sunset", "ko": "오다이바 해변에서 레인보우 브리지 너머로 지는 해.", "en": "Sunset behind the Rainbow Bridge from Odaiba's waterfront.", "c": 3 },
-          { "t": "night", "ko": "오다이바나 긴자에서 저녁, 불 켜진 다리 야경.", "en": "Dinner in Odaiba or Ginza, with the bridge lit up." } ],
-        [ { "t": "am", "ko": "메이지 신궁 숲길을 걷고 하라주쿠 다케시타 거리로.", "en": "The forest paths of Meiji Shrine, then Takeshita Street in Harajuku." },
-          { "t": "pm", "ko": "오모테산도를 따라 시부야 스크램블 교차로까지.", "en": "Down Omotesando to the Shibuya Scramble Crossing.", "c": 0 },
-          { "t": "sunset", "ko": "시부야 스카이 전망대(시간 지정 예약)에서 노을.", "en": "Sunset from the Shibuya Sky observation deck (timed tickets)." },
-          { "t": "night", "ko": "신주쿠 오모이데요코초 골목의 꼬치집.", "en": "Yakitori in the alleys of Omoide Yokocho, Shinjuku.", "c": 1 } ]
-      ],
-      "daytrips": [ { "ko": "하코네 온천", "en": "Hakone hot springs", "h": "#japan/hakone" }, { "ko": "후지산·가와구치코", "en": "Mt. Fuji & Lake Kawaguchi", "h": "#japan/fuji" }, { "ko": "가마쿠라·에노시마", "en": "Kamakura & Enoshima", "h": "#japan/shonan" } ]
-    },
-    "japan/osaka": {
-      "stay": [
-        { "area": { "ko": "난바·신사이바시", "en": "Namba & Shinsaibashi" }, "q": "Namba, Osaka", "for": { "ko": "먹거리와 쇼핑 중심. 간사이 공항 열차(난카이선)가 바로 닿습니다.", "en": "The food and shopping heart, with direct trains to Kansai Airport." } },
-        { "area": { "ko": "우메다(오사카역)", "en": "Umeda (Osaka Station)" }, "q": "Umeda, Osaka", "for": { "ko": "교토·고베·나라로 당일치기를 자주 할 사람.", "en": "Best for day trips to Kyoto, Kobe and Nara." } },
-        { "area": { "ko": "덴노지", "en": "Tennoji" }, "q": "Tennoji, Osaka", "for": { "ko": "비교적 합리적인 가격, 공항 특급 하루카가 섭니다.", "en": "Better value, with the Haruka airport express." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "오사카성과 니시노마루 정원.", "en": "Osaka Castle and the Nishinomaru Garden.", "c": 1 },
-          { "t": "pm", "ko": "구로몬 시장에서 점심, 신사이바시 상점가 쇼핑.", "en": "Lunch at Kuromon Market, then the Shinsaibashi arcade.", "c": 2 },
-          { "t": "sunset", "ko": "우메다 스카이 빌딩 공중정원 전망대.", "en": "The Floating Garden observatory, Umeda Sky Building." },
-          { "t": "night", "ko": "도톤보리 글리코 간판 앞, 다코야키와 오코노미야키.", "en": "The Glico sign in Dotonbori, with takoyaki and okonomiyaki.", "c": 0 } ],
-        [ { "t": "am", "ko": "가이유칸 수족관.", "en": "The Kaiyukan aquarium." },
-          { "t": "pm", "ko": "신세카이와 츠텐카쿠 거리.", "en": "Shinsekai and Tsutenkaku Tower." },
-          { "t": "sunset", "ko": "아베노 하루카스 전망대에서 도시 노을.", "en": "City sunset from the Abeno Harukas observatory." },
-          { "t": "night", "ko": "신세카이 쿠시카쓰 골목.", "en": "Kushikatsu in Shinsekai." } ]
-      ],
-      "daytrips": [ { "ko": "교토", "en": "Kyoto", "h": "#japan/kyoto" }, { "ko": "나라 사슴 공원", "en": "Nara Park", "h": "#japan/nara" }, { "ko": "히로시마·미야지마", "en": "Hiroshima & Miyajima", "h": "#japan/miyajima" } ]
-    },
-    "japan/kyoto": {
-      "stay": [
-        { "area": { "ko": "교토역 주변", "en": "Around Kyoto Station" }, "q": "Kyoto Station, Kyoto", "for": { "ko": "버스·열차가 모두 출발해 이동이 가장 편합니다.", "en": "Every bus and train starts here; the easiest base." } },
-        { "area": { "ko": "가와라마치·기온", "en": "Kawaramachi & Gion" }, "q": "Gion, Kyoto", "for": { "ko": "먹거리가 많고 저녁 골목 산책이 좋습니다.", "en": "Great food and evening walks through old lanes." } },
-        { "area": { "ko": "아라시야마", "en": "Arashiyama" }, "q": "Arashiyama, Kyoto", "for": { "ko": "조용한 료칸과 온천, 아침 대나무 숲.", "en": "Quiet ryokan, hot springs and the bamboo grove at dawn." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "후시미 이나리 신사의 붉은 도리이 길. 이른 아침이 한산합니다.", "en": "The red torii gates of Fushimi Inari, quietest early in the morning.", "c": 5 },
-          { "t": "pm", "ko": "기요미즈데라에서 니넨자카·네네노미치로 내려오기.", "en": "Kiyomizu-dera, then down through Ninenzaka and Nene-no-michi.", "c": 8 },
-          { "t": "sunset", "ko": "기온 하나미코지 거리의 저녁.", "en": "Evening on Hanamikoji Street in Gion.", "c": 0 },
-          { "t": "night", "ko": "가모가와 강변과 폰토초 골목에서 저녁.", "en": "Dinner along the Kamo River and in Pontocho alley." } ],
-        [ { "t": "am", "ko": "아라시야마 대나무 숲. 사람이 몰리기 전에.", "en": "The Arashiyama bamboo grove, before the crowds.", "c": 4 },
-          { "t": "pm", "ko": "도게쓰교를 건너고 금각사로.", "en": "Cross the Togetsukyo Bridge, then on to Kinkaku-ji.", "c": 3 },
-          { "t": "sunset", "ko": "니시키 시장 구경(저녁 6시 무렵 문을 닫는 가게가 많음).", "en": "Nishiki Market (many stalls close around 6 pm).", "c": 7 },
-          { "t": "night", "ko": "교토역 빌딩 꼭대기 하늘길에서 야경.", "en": "Night view from the Skyway on top of Kyoto Station." } ]
-      ],
-      "daytrips": [ { "ko": "나라", "en": "Nara", "h": "#japan/nara" }, { "ko": "오사카", "en": "Osaka", "h": "#japan/osaka" } ]
-    },
-    "japan/fuji": {
-      "stay": [
-        { "area": { "ko": "가와구치코 호숫가", "en": "Lake Kawaguchi shore" }, "q": "Fujikawaguchiko", "for": { "ko": "객실에서 후지산이 보이는 료칸과 온천.", "en": "Ryokan and hot springs with Mt. Fuji views." } },
-        { "area": { "ko": "후지요시다", "en": "Fujiyoshida" }, "q": "Fujiyoshida", "for": { "ko": "후지산역 근처, 교통이 편하고 합리적.", "en": "Near Mt. Fuji Station; convenient and good value." } },
-        { "area": { "ko": "야마나카코", "en": "Lake Yamanaka" }, "q": "Yamanakako", "for": { "ko": "조용한 호숫가에서 쉬고 싶은 사람.", "en": "For a quiet lakeside stay." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "해 뜬 직후 가와구치코 오이시 공원. 후지산이 가장 잘 보이는 시간입니다.", "en": "Oishi Park on Lake Kawaguchi just after sunrise, when Mt. Fuji is clearest.", "c": 10 },
-          { "t": "pm", "ko": "가와구치코 파노라마 로프웨이와 호수 유람선.", "en": "The Kawaguchiko Panorama Ropeway and a lake cruise.", "c": 5 },
-          { "t": "sunset", "ko": "호수 북쪽 산책로에서 붉게 물드는 후지산.", "en": "Mt. Fuji glowing at sunset from the lake's north shore." },
-          { "t": "night", "ko": "료칸 온천에서 쉬기.", "en": "Soak in your ryokan's hot spring." } ],
-        [ { "t": "am", "ko": "아라쿠라야마 센겐 공원의 오층탑과 후지산.", "en": "The five-storey pagoda at Arakurayama Sengen Park, with Fuji behind." },
-          { "t": "pm", "ko": "오시노 핫카이의 맑은 연못 마을.", "en": "The spring-fed ponds of Oshino Hakkai.", "c": 3 },
-          { "t": "sunset", "ko": "야마나카코 호숫가.", "en": "Lake Yamanaka's shore.", "c": 8 },
-          { "t": "night", "ko": "후지요시다의 호토(된장 우동) 저녁.", "en": "Hoto noodle stew for dinner in Fujiyoshida." } ]
-      ],
-      "daytrips": [ { "ko": "하코네", "en": "Hakone", "h": "#japan/hakone" } ]
-    },
-    "japan/sapporo": {
-      "stay": [
-        { "area": { "ko": "스스키노", "en": "Susukino" }, "q": "Susukino, Sapporo", "for": { "ko": "라멘·징기스칸 맛집과 밤거리.", "en": "Ramen, lamb barbecue and nightlife." } },
-        { "area": { "ko": "삿포로역 주변", "en": "Around Sapporo Station" }, "q": "Sapporo Station", "for": { "ko": "신치토세 공항·오타루 열차가 편합니다.", "en": "Easy trains to New Chitose Airport and Otaru." } },
-        { "area": { "ko": "오도리 공원 주변", "en": "Odori Park" }, "q": "Odori, Sapporo", "for": { "ko": "어디든 걸어가기 좋은 한가운데, 2월 눈축제 무대.", "en": "Central for walking; home of the February Snow Festival." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "니조 시장 해산물 덮밥 아침, 시계탑.", "en": "Seafood rice bowls at Nijo Market, then the Clock Tower." },
-          { "t": "pm", "ko": "오도리 공원과 TV 타워.", "en": "Odori Park and the TV Tower.", "c": 2 },
-          { "t": "sunset", "ko": "모이와산 로프웨이 정상에서 노을과 야경.", "en": "Sunset and night view from the Mt. Moiwa ropeway summit.", "c": 1 },
-          { "t": "night", "ko": "스스키노 라멘 골목.", "en": "Susukino's Ramen Alley." } ],
-        [ { "t": "am", "ko": "오쿠라야마 점프대 전망대.", "en": "The Okurayama ski jump observatory.", "c": 3 },
-          { "t": "pm", "ko": "열차로 오타루 운하(약 40분).", "en": "Train to the Otaru Canal (about 40 minutes)." },
-          { "t": "sunset", "ko": "오타루 운하의 가스등이 켜지는 시간.", "en": "The gas lamps lighting up along the Otaru Canal." },
-          { "t": "night", "ko": "삿포로로 돌아와 징기스칸(양고기 구이).", "en": "Back in Sapporo for jingisukan lamb barbecue." } ]
-      ]
-    },
-    "korea/seoul": {
-      "stay": [
-        { "area": { "ko": "명동·시청", "en": "Myeongdong & City Hall" }, "q": "Myeongdong, Seoul", "for": { "ko": "관광 중심, 공항버스가 바로 닿습니다.", "en": "Central for sightseeing, with direct airport buses." } },
-        { "area": { "ko": "종로(인사동·북촌)", "en": "Jongno (Insadong & Bukchon)" }, "q": "Insadong, Seoul", "for": { "ko": "궁궐을 걸어서 가고, 한옥 숙소도 있습니다.", "en": "Walk to the palaces; hanok guesthouses too." } },
-        { "area": { "ko": "홍대", "en": "Hongdae" }, "q": "Hongdae, Seoul", "for": { "ko": "젊은 분위기와 밤 문화, 공항철도가 섭니다.", "en": "Young, lively nights, on the airport rail line." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "경복궁과 광화문 수문장 교대식.", "en": "Gyeongbokgung Palace and the gate guard ceremony.", "c": 0 },
-          { "t": "pm", "ko": "북촌 한옥마을을 지나 인사동으로.", "en": "Through Bukchon Hanok Village to Insadong." },
-          { "t": "sunset", "ko": "남산 N서울타워에서 노을.", "en": "Sunset from N Seoul Tower on Namsan." },
-          { "t": "night", "ko": "명동 길거리 음식.", "en": "Street food in Myeongdong." } ],
-        [ { "t": "am", "ko": "광장시장에서 빈대떡과 육회.", "en": "Mung-bean pancakes and yukhoe at Gwangjang Market." },
-          { "t": "pm", "ko": "석촌호수 산책과 롯데월드타워.", "en": "A walk round Seokchon Lake and Lotte World Tower.", "c": 2 },
-          { "t": "sunset", "ko": "서울스카이 전망대에서 노을.", "en": "Sunset from the Seoul Sky observatory." },
-          { "t": "night", "ko": "잠실 한강공원에서 다리 야경.", "en": "Bridge lights at Jamsil Hangang Park.", "c": 4 } ]
-      ],
-      "daytrips": [ { "ko": "강릉 바다", "en": "Gangneung coast", "h": "#korea/gangneung" }, { "ko": "부산", "en": "Busan", "h": "#korea/busan" } ]
-    },
-    "korea/busan": {
-      "stay": [
-        { "area": { "ko": "해운대", "en": "Haeundae" }, "q": "Haeundae, Busan", "for": { "ko": "바다 전망 숙소와 해변 산책.", "en": "Sea-view hotels and beach walks." } },
-        { "area": { "ko": "서면", "en": "Seomyeon" }, "q": "Seomyeon, Busan", "for": { "ko": "지하철 환승 중심, 먹거리가 많습니다.", "en": "The metro hub, full of places to eat." } },
-        { "area": { "ko": "남포동", "en": "Nampo-dong" }, "q": "Nampo, Busan", "for": { "ko": "자갈치시장·감천문화마을과 가깝습니다.", "en": "Close to Jagalchi Market and Gamcheon Culture Village." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "해운대 해변과 동백섬 산책로.", "en": "Haeundae Beach and the Dongbaekseom trail." },
-          { "t": "pm", "ko": "해운대 블루라인파크 해변열차.", "en": "The Haeundae Blueline Park sky capsule and beach train." },
-          { "t": "sunset", "ko": "광안리 해변의 저녁.", "en": "Evening on Gwangalli Beach." },
-          { "t": "night", "ko": "불 켜진 광안대교.", "en": "Gwangan Bridge lit up at night.", "c": 0 } ],
-        [ { "t": "am", "ko": "감천문화마을.", "en": "Gamcheon Culture Village." },
-          { "t": "pm", "ko": "자갈치시장과 BIFF 광장 길거리 음식.", "en": "Jagalchi fish market and BIFF Square street food." },
-          { "t": "sunset", "ko": "영도 흰여울문화마을 바닷가 절벽길.", "en": "The cliff-top lanes of Huinnyeoul Culture Village, Yeongdo." },
-          { "t": "night", "ko": "용두산공원 부산타워 야경.", "en": "Night view from Busan Tower in Yongdusan Park." } ]
-      ]
-    },
-    "taiwan/taipei": {
-      "stay": [
-        { "area": { "ko": "시먼딩", "en": "Ximending" }, "q": "Ximending, Taipei", "for": { "ko": "번화하고 합리적인 가격, 밤늦게까지 북적입니다.", "en": "Busy, good value and lively late." } },
-        { "area": { "ko": "중산", "en": "Zhongshan" }, "q": "Zhongshan, Taipei", "for": { "ko": "조용한 카페 거리, MRT로 어디든 편합니다.", "en": "Quiet café streets with easy MRT links." } },
-        { "area": { "ko": "신이(101 주변)", "en": "Xinyi (Taipei 101)" }, "q": "Xinyi, Taipei", "for": { "ko": "고급 호텔과 쇼핑, 샹산 등산로가 가깝습니다.", "en": "Upscale hotels and malls, close to Elephant Mountain." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "중정기념당 위병 교대식.", "en": "The guard change at Chiang Kai-shek Memorial Hall." },
-          { "t": "pm", "ko": "융캉제에서 샤오룽바오와 망고 빙수.", "en": "Soup dumplings and mango shaved ice on Yongkang Street." },
-          { "t": "sunset", "ko": "샹산(코끼리산) 전망대. 해 지기 1시간 전에 오르기 시작하세요.", "en": "Elephant Mountain viewpoint; start the climb an hour before sunset.", "c": 0 },
-          { "t": "night", "ko": "라오허제 야시장.", "en": "Raohe Night Market." } ],
-        [ { "t": "am", "ko": "국립고궁박물원.", "en": "The National Palace Museum." },
-          { "t": "pm", "ko": "마오쿵 곤돌라와 찻집.", "en": "The Maokong Gondola and a tea house.", "c": 2 },
-          { "t": "sunset", "ko": "다다오청 부두의 강변 노을.", "en": "Riverside sunset at Dadaocheng Wharf.", "c": 1 },
-          { "t": "night", "ko": "닝샤 야시장.", "en": "Ningxia Night Market." } ]
-      ],
-      "daytrips": [ { "ko": "지우펀·스펀(기차와 버스)", "en": "Jiufen & Shifen (train and bus)" }, { "ko": "타오위안", "en": "Taoyuan", "h": "#taiwan/taoyuan" } ]
-    },
-    "hong-kong/hong-kong-city": {
-      "stay": [
-        { "area": { "ko": "침사추이", "en": "Tsim Sha Tsui" }, "q": "Tsim Sha Tsui, Hong Kong", "for": { "ko": "항구 야경 앞, 교통이 편합니다.", "en": "On the harbour, with easy transport." } },
-        { "area": { "ko": "센트럴·성완", "en": "Central & Sheung Wan" }, "q": "Central, Hong Kong", "for": { "ko": "세련된 거리와 피크트램 출발점.", "en": "Stylish streets and the Peak Tram terminus." } },
-        { "area": { "ko": "몽콕·조던", "en": "Mong Kok & Jordan" }, "q": "Mong Kok, Hong Kong", "for": { "ko": "합리적인 가격, 시장과 야시장.", "en": "Better value, markets and night markets." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "센트럴 미드레벨 에스컬레이터와 할리우드 로드.", "en": "The Central–Mid-Levels escalator and Hollywood Road." },
-          { "t": "pm", "ko": "피크트램을 타고 빅토리아 피크로.", "en": "The Peak Tram up to Victoria Peak.", "c": 0 },
-          { "t": "sunset", "ko": "피크에서 보는 항구 노을. '오늘 보일까?'로 안개를 먼저 확인하세요.", "en": "Harbour sunset from The Peak; check the visibility index for fog first.", "c": 0 },
-          { "t": "night", "ko": "침사추이 해변 산책로에서 밤 8시 심포니 오브 라이트.", "en": "The Symphony of Lights at 8 pm from the Tsim Sha Tsui promenade." } ],
-        [ { "t": "am", "ko": "스타페리로 빅토리아 항구 건너기.", "en": "Cross Victoria Harbour on the Star Ferry." },
-          { "t": "pm", "ko": "몽콕 여인가와 금붕어 시장.", "en": "Ladies' Market and the Goldfish Market in Mong Kok." },
-          { "t": "sunset", "ko": "서구룡 문화지구 해변 산책로.", "en": "The West Kowloon Cultural District waterfront." },
-          { "t": "night", "ko": "템플 스트리트 야시장.", "en": "Temple Street Night Market." } ]
-      ]
-    },
-    "thailand/bangkok": {
-      "stay": [
-        { "area": { "ko": "수쿰윗", "en": "Sukhumvit" }, "q": "Sukhumvit, Bangkok", "for": { "ko": "BTS를 따라 식당·쇼핑이 많습니다.", "en": "Restaurants and malls along the BTS Skytrain." } },
-        { "area": { "ko": "짜오프라야 강변", "en": "Chao Phraya riverside" }, "q": "Riverside, Bangkok", "for": { "ko": "강이 보이는 호텔, 배로 왕궁까지 갑니다.", "en": "River-view hotels, with boats to the Grand Palace." } },
-        { "area": { "ko": "시암", "en": "Siam" }, "q": "Siam, Bangkok", "for": { "ko": "대형 쇼핑몰 한가운데, BTS 환승역.", "en": "Among the big malls, at the BTS interchange." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "왕궁과 왓 프라깨우(어깨·무릎을 가리는 옷).", "en": "The Grand Palace and Wat Phra Kaew (cover shoulders and knees)." },
-          { "t": "pm", "ko": "왓 포의 거대한 와불과 타이 마사지.", "en": "The reclining Buddha at Wat Pho, and a Thai massage." },
-          { "t": "sunset", "ko": "강 건너편에서 보는 왓 아룬의 노을.", "en": "Wat Arun at sunset from across the river." },
-          { "t": "night", "ko": "짜오프라야 강변 야시장 아시아티크.", "en": "Asiatique riverside night market." } ],
-        [ { "t": "am", "ko": "짜뚜짝 주말시장(토·일).", "en": "Chatuchak Weekend Market (Saturday and Sunday)." },
-          { "t": "pm", "ko": "시암 쇼핑몰에서 더위 피하기.", "en": "Escape the heat in the Siam malls." },
-          { "t": "sunset", "ko": "루프톱 바에서 도시 노을.", "en": "City sunset from a rooftop bar." },
-          { "t": "night", "ko": "수쿰윗 소이 11 밤거리.", "en": "Nightlife on Sukhumvit Soi 11.", "c": 0 } ]
-      ],
-      "daytrips": [ { "ko": "코사무이(비행기)", "en": "Koh Samui (by air)", "h": "#thailand/koh-samui" } ]
-    },
-    "indonesia/bali": {
-      "stay": [
-        { "area": { "ko": "스미냑", "en": "Seminyak" }, "q": "Seminyak, Bali", "for": { "ko": "식당·비치클럽과 해변 노을.", "en": "Restaurants, beach clubs and sunsets." } },
-        { "area": { "ko": "우붓", "en": "Ubud" }, "q": "Ubud, Bali", "for": { "ko": "논과 숲, 요가와 전통 문화.", "en": "Rice fields, forest, yoga and culture." } },
-        { "area": { "ko": "울루와뚜·누사두아", "en": "Uluwatu & Nusa Dua" }, "q": "Uluwatu, Bali", "for": { "ko": "절벽 위 리조트와 조용한 해변.", "en": "Cliff-top resorts and calm beaches." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "우붓 뜨갈랄랑 계단식 논(더위 전 아침).", "en": "Tegallalang rice terraces near Ubud, before the heat." },
-          { "t": "pm", "ko": "우붓 왕궁과 시장, 몽키 포레스트.", "en": "Ubud Palace, the market and the Monkey Forest." },
-          { "t": "sunset", "ko": "캄푸한 능선길 산책.", "en": "A walk on the Campuhan Ridge." },
-          { "t": "night", "ko": "우붓 왕궁의 전통 무용 공연.", "en": "A traditional dance performance at Ubud Palace." } ],
-        [ { "t": "am", "ko": "스미냑·짱구 해변(서핑 강습).", "en": "Seminyak or Canggu beach (surf lessons)." },
-          { "t": "pm", "ko": "부킷 반도의 절벽 해변.", "en": "The cliff beaches of the Bukit Peninsula.", "c": 0 },
-          { "t": "sunset", "ko": "울루와뚜 사원 절벽의 노을과 께짝 댄스.", "en": "Sunset and Kecak dance at the cliffs of Uluwatu Temple." },
-          { "t": "night", "ko": "짐바란 해변 해산물 저녁.", "en": "Seafood dinner on Jimbaran beach." } ]
-      ]
-    },
-    "turkey/istanbul": {
-      "stay": [
-        { "area": { "ko": "술탄아흐메트", "en": "Sultanahmet" }, "q": "Sultanahmet, Istanbul", "for": { "ko": "아야 소피아·블루 모스크를 걸어서.", "en": "Walk to Hagia Sophia and the Blue Mosque." } },
-        { "area": { "ko": "베이오을루·갈라타", "en": "Beyoğlu & Galata" }, "q": "Galata, Istanbul", "for": { "ko": "카페와 밤거리, 이스티클랄 거리.", "en": "Cafés, nightlife and İstiklal Avenue." } },
-        { "area": { "ko": "카라쾨이", "en": "Karaköy" }, "q": "Karakoy, Istanbul", "for": { "ko": "트렌디한 강변, 페리 타기 편합니다.", "en": "Trendy waterfront with easy ferries." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "아야 소피아.", "en": "Hagia Sophia." },
-          { "t": "pm", "ko": "블루 모스크와 그랜드 바자르.", "en": "The Blue Mosque and the Grand Bazaar." },
-          { "t": "sunset", "ko": "갈라타 다리에서 골든혼 노을.", "en": "Golden Horn sunset from the Galata Bridge.", "c": 0 },
-          { "t": "night", "ko": "갈라타 탑 주변 골목.", "en": "The lanes around Galata Tower." } ],
-        [ { "t": "am", "ko": "톱카프 궁전.", "en": "Topkapı Palace." },
-          { "t": "pm", "ko": "보스포루스 해협 유람선.", "en": "A Bosphorus cruise." },
-          { "t": "sunset", "ko": "위스퀴다르 해변에서 크즈 탑 노을.", "en": "Sunset over the Maiden's Tower from Üsküdar.", "c": 0 },
-          { "t": "night", "ko": "이스티클랄 거리.", "en": "İstiklal Avenue." } ]
-      ]
-    },
-    "uk/london": {
-      "stay": [
-        { "area": { "ko": "웨스트민스터·사우스뱅크", "en": "Westminster & South Bank" }, "q": "Westminster, London", "for": { "ko": "빅벤·런던아이를 걸어서.", "en": "Walk to Big Ben and the London Eye." } },
-        { "area": { "ko": "코벤트가든·소호", "en": "Covent Garden & Soho" }, "q": "Covent Garden, London", "for": { "ko": "뮤지컬 극장과 식당 한가운데.", "en": "Among the theatres and restaurants." } },
-        { "area": { "ko": "킹스크로스", "en": "King's Cross" }, "q": "Kings Cross, London", "for": { "ko": "유로스타·지방 열차, 지하철 노선이 많습니다.", "en": "Eurostar, regional trains and many Tube lines." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "버킹엄 궁전 근위병 교대식(날짜 확인).", "en": "The Changing of the Guard at Buckingham Palace (check dates)." },
-          { "t": "pm", "ko": "웨스트민스터 사원과 빅벤, 사우스뱅크 산책.", "en": "Westminster Abbey, Big Ben and a South Bank stroll." },
-          { "t": "sunset", "ko": "런던아이.", "en": "The London Eye." },
-          { "t": "night", "ko": "웨스트엔드 뮤지컬.", "en": "A West End show." } ],
-        [ { "t": "am", "ko": "애비로드 횡단보도에서 사진, 런던 타워로.", "en": "A photo on the Abbey Road crossing, then the Tower of London.", "c": 0 },
-          { "t": "pm", "ko": "타워 브리지를 건너 버러 마켓.", "en": "Across Tower Bridge to Borough Market.", "c": 1 },
-          { "t": "sunset", "ko": "스카이 가든(무료, 예약 필요)에서 템스강 노을.", "en": "Thames sunset from the Sky Garden (free, booking needed).", "c": 2 },
-          { "t": "night", "ko": "소호의 펍과 식당.", "en": "Pubs and restaurants in Soho." } ]
-      ]
-    },
-    "france/paris": {
-      "stay": [
-        { "area": { "ko": "마레", "en": "Le Marais" }, "q": "Le Marais, Paris", "for": { "ko": "걷기 좋은 골목과 카페, 도심 한가운데.", "en": "Walkable lanes and cafés in the centre." } },
-        { "area": { "ko": "생제르맹", "en": "Saint-Germain" }, "q": "Saint-Germain-des-Pres, Paris", "for": { "ko": "센강 좌안의 클래식한 분위기.", "en": "Classic Left Bank charm." } },
-        { "area": { "ko": "오페라", "en": "Opéra" }, "q": "Opera, Paris", "for": { "ko": "백화점과 교통, 공항버스가 가깝습니다.", "en": "Department stores, transport and airport buses." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "루브르 박물관(시간 지정 예약).", "en": "The Louvre (timed booking)." },
-          { "t": "pm", "ko": "튈르리 정원에서 샹젤리제를 따라 개선문까지.", "en": "The Tuileries, then up the Champs-Élysées to the Arc de Triomphe." },
-          { "t": "sunset", "ko": "트로카데로에서 보는 에펠탑.", "en": "The Eiffel Tower from Trocadéro.", "c": 0 },
-          { "t": "night", "ko": "해가 진 뒤 매시 정각 5분간 반짝이는 에펠탑.", "en": "After dark the tower sparkles for five minutes every hour on the hour.", "c": 0 } ],
-        [ { "t": "am", "ko": "몽마르트르와 사크레쾨르 대성당.", "en": "Montmartre and Sacré-Cœur." },
-          { "t": "pm", "ko": "오르세 미술관.", "en": "The Musée d'Orsay." },
-          { "t": "sunset", "ko": "센강 유람선.", "en": "A Seine river cruise." },
-          { "t": "night", "ko": "마레 지구에서 저녁.", "en": "Dinner in Le Marais." } ]
-      ]
-    },
-    "italy/rome": {
-      "stay": [
-        { "area": { "ko": "역사지구(판테온·나보나)", "en": "Centro Storico" }, "q": "Pantheon, Rome", "for": { "ko": "명소를 거의 다 걸어서.", "en": "Walk to almost everything." } },
-        { "area": { "ko": "몬티", "en": "Monti" }, "q": "Monti, Rome", "for": { "ko": "콜로세움 옆 골목 동네.", "en": "A village-like quarter beside the Colosseum." } },
-        { "area": { "ko": "테르미니역 주변", "en": "Around Termini" }, "q": "Termini, Rome", "for": { "ko": "공항 열차와 합리적인 가격(밤에는 주변 조심).", "en": "Airport trains and better value (take care at night)." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "콜로세움과 포로 로마노(예약).", "en": "The Colosseum and the Roman Forum (booking needed)." },
-          { "t": "pm", "ko": "트레비 분수에서 판테온까지.", "en": "Trevi Fountain to the Pantheon." },
-          { "t": "sunset", "ko": "핀치오 언덕 테라스에서 포폴로 광장 노을.", "en": "Sunset over Piazza del Popolo from the Pincio terrace." },
-          { "t": "night", "ko": "나보나 광장.", "en": "Piazza Navona." } ],
-        [ { "t": "am", "ko": "바티칸 박물관과 시스티나 성당(예약).", "en": "The Vatican Museums and Sistine Chapel (booking needed)." },
-          { "t": "pm", "ko": "성 베드로 대성당과 돔 오르기.", "en": "St Peter's Basilica and the dome climb.", "c": 0 },
-          { "t": "sunset", "ko": "로마를 내려다보는 언덕(몬테 마리오, 자니콜로).", "en": "Hills above the city: Monte Mario or the Janiculum.", "c": 1 },
-          { "t": "night", "ko": "트라스테베레 골목에서 저녁.", "en": "Dinner in the lanes of Trastevere." } ]
-      ],
-      "daytrips": [ { "ko": "피렌체(고속열차)", "en": "Florence (high-speed train)", "h": "#italy/florence" } ]
-    },
-    "italy/venice": {
-      "stay": [
-        { "area": { "ko": "산마르코", "en": "San Marco" }, "q": "San Marco, Venice", "for": { "ko": "명소 한가운데, 이른 아침 광장을 독차지.", "en": "At the centre; have the square to yourself at dawn." } },
-        { "area": { "ko": "카나레조", "en": "Cannaregio" }, "q": "Cannaregio, Venice", "for": { "ko": "기차역 가깝고 조용하며 합리적.", "en": "Near the station, quieter and better value." } },
-        { "area": { "ko": "도르소두로", "en": "Dorsoduro" }, "q": "Dorsoduro, Venice", "for": { "ko": "미술관과 여유로운 운하 동네.", "en": "Galleries and relaxed canal-side streets." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "산마르코 광장과 대성당(이른 시간).", "en": "St Mark's Square and Basilica, early." },
-          { "t": "pm", "ko": "리알토 다리와 리알토 시장.", "en": "The Rialto Bridge and market.", "c": 0 },
-          { "t": "sunset", "ko": "아카데미아 다리에서 대운하 노을.", "en": "Grand Canal sunset from the Accademia Bridge." },
-          { "t": "night", "ko": "산마르코 만의 밤.", "en": "Night on St Mark's Basin.", "c": 1 } ],
-        [ { "t": "am", "ko": "바포레토(수상버스)로 무라노 유리 공방.", "en": "Vaporetto to the glass workshops of Murano." },
-          { "t": "pm", "ko": "색색의 섬 부라노.", "en": "Colourful Burano." },
-          { "t": "sunset", "ko": "본섬으로 돌아오는 배 위에서.", "en": "On the boat back to the main islands." },
-          { "t": "night", "ko": "카나레조 바카로(와인바)에서 치케티.", "en": "Cicchetti at a bacaro in Cannaregio." } ]
-      ]
-    },
-    "czechia/prague": {
-      "stay": [
-        { "area": { "ko": "구시가지", "en": "Old Town" }, "q": "Old Town, Prague", "for": { "ko": "광장과 카를교를 걸어서.", "en": "Walk to the square and Charles Bridge." } },
-        { "area": { "ko": "말라 스트라나", "en": "Malá Strana" }, "q": "Mala Strana, Prague", "for": { "ko": "프라하성 아래 조용한 옛 동네.", "en": "A quiet old quarter below the castle." } },
-        { "area": { "ko": "신시가지", "en": "New Town" }, "q": "New Town, Prague", "for": { "ko": "교통이 편하고 비교적 합리적.", "en": "Good transport and better value." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "구시가지 광장 천문시계(정각마다 인형이 움직임).", "en": "The Old Town astronomical clock (figures move on the hour)." },
-          { "t": "pm", "ko": "카를교를 건너 말라 스트라나로.", "en": "Across Charles Bridge into Malá Strana." },
-          { "t": "sunset", "ko": "카를교 위의 노을.", "en": "Sunset on Charles Bridge." },
-          { "t": "night", "ko": "구시가지 야경.", "en": "The Old Town at night.", "c": 0 } ],
-        [ { "t": "am", "ko": "프라하성과 성 비투스 대성당.", "en": "Prague Castle and St Vitus Cathedral." },
-          { "t": "pm", "ko": "페트린 언덕 산책.", "en": "A walk on Petřín Hill." },
-          { "t": "sunset", "ko": "레트나 공원 비어가든에서 다리들 너머로 지는 해.", "en": "Sunset over the bridges from the Letná beer garden." },
-          { "t": "night", "ko": "전통 맥주 펍.", "en": "A traditional beer hall." } ]
-      ]
-    },
-    "usa/new-york": {
-      "stay": [
-        { "area": { "ko": "미드타운", "en": "Midtown" }, "q": "Midtown Manhattan, New York", "for": { "ko": "타임스스퀘어·브로드웨이, 지하철이 편합니다.", "en": "Times Square and Broadway, with easy subways." } },
-        { "area": { "ko": "로어 맨해튼", "en": "Lower Manhattan" }, "q": "Financial District, New York", "for": { "ko": "주말에 비교적 저렴, 자유의 여신상 페리가 가깝습니다.", "en": "Cheaper at weekends; close to the Statue of Liberty ferry." } },
-        { "area": { "ko": "롱아일랜드시티", "en": "Long Island City" }, "q": "Long Island City, New York", "for": { "ko": "맨해튼 전망과 합리적인 가격, 지하철 한두 정거장.", "en": "Manhattan views and better value, a stop or two away." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "페리로 자유의 여신상(예약).", "en": "Ferry to the Statue of Liberty (booking needed).", "c": 2 },
-          { "t": "pm", "ko": "9·11 메모리얼에서 브루클린 브리지 걸어서 건너기.", "en": "The 9/11 Memorial, then walk across the Brooklyn Bridge.", "c": 5 },
-          { "t": "sunset", "ko": "덤보 강변에서 맨해튼 노을.", "en": "Manhattan sunset from the DUMBO waterfront.", "c": 7 },
-          { "t": "night", "ko": "타임스스퀘어.", "en": "Times Square.", "c": 0 } ],
-        [ { "t": "am", "ko": "센트럴파크 산책.", "en": "A walk in Central Park." },
-          { "t": "pm", "ko": "메트로폴리탄 미술관이나 MoMA.", "en": "The Met or MoMA." },
-          { "t": "sunset", "ko": "전망대(톱 오브 더 록, 엠파이어 스테이트, 서밋)에서 노을.", "en": "Sunset from an observation deck (Top of the Rock, Empire State or Summit)." },
-          { "t": "night", "ko": "브로드웨이 뮤지컬.", "en": "A Broadway show.", "c": 8 } ]
-      ]
-    },
-    "usa/san-francisco": {
-      "stay": [
-        { "area": { "ko": "유니언 스퀘어", "en": "Union Square" }, "q": "Union Square, San Francisco", "for": { "ko": "케이블카·쇼핑, 교통 중심(주변 일부 거리는 밤에 조심).", "en": "Cable cars, shopping and transport (some nearby streets are rough at night)." } },
-        { "area": { "ko": "피셔맨스 워프", "en": "Fisherman's Wharf" }, "q": "Fisherman's Wharf, San Francisco", "for": { "ko": "가족 여행, 알카트라즈 페리 출발점.", "en": "Family-friendly; Alcatraz ferries leave nearby." } },
-        { "area": { "ko": "노브힐", "en": "Nob Hill" }, "q": "Nob Hill, San Francisco", "for": { "ko": "언덕 위 조용한 호텔들, 케이블카 노선.", "en": "Quiet hilltop hotels on the cable-car line." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "케이블카를 타고 피셔맨스 워프로.", "en": "A cable car down to Fisherman's Wharf." },
-          { "t": "pm", "ko": "알카트라즈 섬(예약 필수).", "en": "Alcatraz Island (booking essential)." },
-          { "t": "sunset", "ko": "크리시 필드에서 금문교. '오늘 보일까?'로 안개를 먼저 확인하세요.", "en": "The Golden Gate from Crissy Field; check the visibility index for fog first.", "c": 1 },
-          { "t": "night", "ko": "차이나타운과 노스비치.", "en": "Chinatown and North Beach." } ],
-        [ { "t": "am", "ko": "금문교를 걸어서 건너기.", "en": "Walk across the Golden Gate Bridge." },
-          { "t": "pm", "ko": "페리로 소살리토.", "en": "Ferry to Sausalito." },
-          { "t": "sunset", "ko": "트윈 픽스에서 도시 전체 노을.", "en": "Sunset over the whole city from Twin Peaks." },
-          { "t": "night", "ko": "엠바카데로에서 불 켜진 베이브리지.", "en": "The Bay Bridge lights from the Embarcadero.", "c": 0 } ]
-      ]
-    },
-    "australia/sydney": {
-      "stay": [
-        { "area": { "ko": "서큘러 키·더 록스", "en": "Circular Quay & The Rocks" }, "q": "The Rocks, Sydney", "for": { "ko": "오페라하우스와 하버 브리지 바로 앞, 페리 중심.", "en": "Right by the Opera House and bridge; the ferry hub." } },
-        { "area": { "ko": "달링하버", "en": "Darling Harbour" }, "q": "Darling Harbour, Sydney", "for": { "ko": "가족 여행, 수족관과 식당가.", "en": "Family-friendly, with the aquarium and restaurants." } },
-        { "area": { "ko": "본다이", "en": "Bondi" }, "q": "Bondi Beach, Sydney", "for": { "ko": "해변 생활, 해안 산책로.", "en": "Beach life and the coastal walk." } }
-      ],
-      "days": [
-        [ { "t": "am", "ko": "시드니 오페라하우스 투어.", "en": "A tour of the Sydney Opera House." },
-          { "t": "pm", "ko": "왕립 식물원에서 미세스 맥쿼리스 포인트까지.", "en": "The Royal Botanic Garden to Mrs Macquarie's Chair." },
-          { "t": "sunset", "ko": "하버 브리지 보행로에서 노을.", "en": "Sunset from the Harbour Bridge walkway.", "c": 0 },
-          { "t": "night", "ko": "서큘러 키의 항구 야경.", "en": "Harbour lights at Circular Quay.", "c": 0 } ],
-        [ { "t": "am", "ko": "본다이에서 쿠지까지 해안 산책로.", "en": "The Bondi to Coogee coastal walk." },
-          { "t": "pm", "ko": "페리로 맨리.", "en": "Ferry to Manly." },
-          { "t": "sunset", "ko": "돌아오는 페리에서 보는 오페라하우스.", "en": "The Opera House from the ferry back." },
-          { "t": "night", "ko": "달링하버에서 저녁.", "en": "Dinner at Darling Harbour." } ]
-      ]
-    }
+  "korea": {
+   "plug": "C·F",
+   "volt": "220V",
+   "cur": {
+    "ko": "원(KRW)",
+    "en": "Korean won (KRW)"
+   },
+   "adapter": {
+    "ko": "국내 여행이라 어댑터가 필요 없습니다.",
+    "en": "Sockets take round two-pin plugs (types C and F) at 220 V."
+   },
+   "pay": {
+    "ko": "",
+    "en": "Cards and mobile payments are accepted almost everywhere. Tipping is not customary. A T-money card covers subways and buses."
+   }
+  },
+  "taiwan": {
+   "plug": "A·B",
+   "volt": "110V",
+   "cur": {
+    "ko": "신타이완달러(TWD)",
+    "en": "New Taiwan dollar (TWD)"
+   },
+   "adapter": {
+    "ko": "11자형(A) 돼지코 어댑터가 필요합니다. 전압이 110V라 충전기는 대부분 괜찮지만 드라이기 같은 220V 전용 제품은 쓸 수 없습니다.",
+    "en": "Sockets take flat two-pin plugs (type A) at 110 V. Most chargers are fine; 220 V-only appliances are not."
+   },
+   "pay": {
+    "ko": "야시장과 작은 식당은 현금이 편합니다. 교통카드 이지카드(EasyCard)로 MRT·버스·편의점 결제가 됩니다.",
+    "en": "Night markets and small eateries prefer cash. An EasyCard pays for the MRT, buses and convenience stores."
+   }
+  },
+  "hong-kong": {
+   "plug": "G",
+   "volt": "220V",
+   "cur": {
+    "ko": "홍콩달러(HKD)",
+    "en": "Hong Kong dollar (HKD)"
+   },
+   "adapter": {
+    "ko": "영국식 3핀(G) 어댑터가 필요합니다. 전압은 220V로 같습니다.",
+    "en": "Sockets take British three-pin plugs (type G) at 220 V."
+   },
+   "pay": {
+    "ko": "옥토퍼스 카드 하나로 지하철·트램·페리·편의점까지 결제할 수 있습니다.",
+    "en": "An Octopus card pays for the MTR, trams, ferries and convenience stores."
+   }
+  },
+  "thailand": {
+   "plug": "A·B·C·O",
+   "volt": "220V",
+   "cur": {
+    "ko": "바트(THB)",
+    "en": "Thai baht (THB)"
+   },
+   "adapter": {
+    "ko": "대부분의 콘센트에 한국 플러그(C형)가 그대로 맞지만, 모양이 다른 곳이 있어 멀티 어댑터가 있으면 안심입니다.",
+    "en": "Many sockets take round two-pin plugs (type C) as well as flat ones; a universal adapter is the safe choice. 220 V."
+   },
+   "pay": {
+    "ko": "노점·시장·툭툭은 현금이 기본입니다. 사원 방문 때는 어깨와 무릎을 가리는 옷이 필요합니다.",
+    "en": "Street stalls, markets and tuk-tuks are cash only. Temples require covered shoulders and knees."
+   }
+  },
+  "indonesia": {
+   "plug": "C·F",
+   "volt": "230V",
+   "cur": {
+    "ko": "루피아(IDR)",
+    "en": "Indonesian rupiah (IDR)"
+   },
+   "adapter": {
+    "ko": "한국 플러그를 그대로 쓸 수 있습니다.",
+    "en": "Sockets take round two-pin plugs (types C and F) at 230 V."
+   },
+   "pay": {
+    "ko": "환전은 공인 환전소를 이용하세요. 사원에서는 사롱(허리에 두르는 천)을 빌려 입습니다.",
+    "en": "Change money only at authorised money changers. Temples ask you to wear a sarong, usually lent at the gate."
+   }
+  },
+  "turkey": {
+   "plug": "C·F",
+   "volt": "230V",
+   "cur": {
+    "ko": "튀르키예 리라(TRY)",
+    "en": "Turkish lira (TRY)"
+   },
+   "adapter": {
+    "ko": "한국 플러그를 그대로 쓸 수 있습니다.",
+    "en": "Sockets take round two-pin plugs (types C and F) at 230 V."
+   },
+   "pay": {
+    "ko": "이스탄불카르트(교통카드) 하나로 트램·지하철·페리를 탑니다. 모스크에서는 여성은 머리를 가리고 모두 긴 옷을 입습니다.",
+    "en": "An Istanbulkart covers trams, the metro and ferries. Mosques require modest dress, and women cover their hair."
+   }
+  },
+  "israel": {
+   "plug": "H·C",
+   "volt": "230V",
+   "cur": {
+    "ko": "셰켈(ILS)",
+    "en": "Israeli new shekel (ILS)"
+   },
+   "adapter": {
+    "ko": "얇은 C형 플러그는 맞지만 두꺼운 플러그는 맞지 않을 수 있어 멀티 어댑터를 권합니다.",
+    "en": "Sockets take thin round two-pin plugs (type C) and the local type H; a universal adapter is the safe choice. 230 V."
+   },
+   "pay": {
+    "ko": "출발 전 외교부 해외안전여행 사이트에서 여행경보를 꼭 확인하세요. 금요일 해 질 녘부터 토요일 저녁까지는 대중교통이 대부분 멈춥니다.",
+    "en": "Check your government's travel advice before you go. Most public transport stops from Friday sunset to Saturday evening."
+   }
+  },
+  "uk": {
+   "plug": "G",
+   "volt": "230V",
+   "cur": {
+    "ko": "파운드(GBP)",
+    "en": "Pound sterling (GBP)"
+   },
+   "adapter": {
+    "ko": "영국식 3핀(G) 어댑터가 필요합니다.",
+    "en": "Sockets take British three-pin plugs (type G) at 230 V."
+   },
+   "pay": {
+    "ko": "거의 모든 곳에서 카드·비접촉 결제가 되고, 지하철·버스도 카드를 그대로 찍고 탑니다.",
+    "en": "Contactless cards work almost everywhere, including the Tube and buses."
+   }
+  },
+  "ireland": {
+   "plug": "G",
+   "volt": "230V",
+   "cur": {
+    "ko": "유로(EUR)",
+    "en": "Euro (EUR)"
+   },
+   "adapter": {
+    "ko": "영국식 3핀(G) 어댑터가 필요합니다.",
+    "en": "Sockets take British three-pin plugs (type G) at 230 V."
+   },
+   "pay": {
+    "ko": "카드 결제가 널리 됩니다.",
+    "en": "Cards are accepted almost everywhere."
+   }
+  },
+  "france": {
+   "plug": "C·E",
+   "volt": "230V",
+   "cur": {
+    "ko": "유로(EUR)",
+    "en": "Euro (EUR)"
+   },
+   "adapter": {
+    "ko": "한국 플러그를 대부분 그대로 쓸 수 있습니다(콘센트에 접지 핀이 튀어나와 있는 모양).",
+    "en": "Sockets take round two-pin plugs (types C and E) at 230 V."
+   },
+   "pay": {
+    "ko": "인기 미술관·전망대는 날짜·시간 지정 예약이 필요한 곳이 많습니다.",
+    "en": "Many popular museums and viewpoints need a timed booking."
+   }
+  },
+  "spain": {
+   "plug": "C·F",
+   "volt": "230V",
+   "cur": {
+    "ko": "유로(EUR)",
+    "en": "Euro (EUR)"
+   },
+   "adapter": {
+    "ko": "한국 플러그를 그대로 쓸 수 있습니다.",
+    "en": "Sockets take round two-pin plugs (types C and F) at 230 V."
+   },
+   "pay": {
+    "ko": "저녁 식사는 밤 9시 무렵부터가 보통입니다.",
+    "en": "Dinner usually starts around 9 pm."
+   }
+  },
+  "italy": {
+   "plug": "C·F·L",
+   "volt": "230V",
+   "cur": {
+    "ko": "유로(EUR)",
+    "en": "Euro (EUR)"
+   },
+   "adapter": {
+    "ko": "대부분 그대로 쓸 수 있지만, 핀 3개짜리(L형) 콘센트만 있는 곳도 있어 멀티 어댑터가 있으면 편합니다.",
+    "en": "Most sockets take round two-pin plugs (types C and F), but some only take the three-pin type L; a universal adapter helps. 230 V."
+   },
+   "pay": {
+    "ko": "숙소마다 1박당 도시세를 현장에서 따로 받는 경우가 많습니다. 성당에서는 어깨와 무릎을 가리세요.",
+    "en": "Hotels often charge a nightly city tax on arrival. Churches require covered shoulders and knees."
+   }
+  },
+  "germany": {
+   "plug": "C·F",
+   "volt": "230V",
+   "cur": {
+    "ko": "유로(EUR)",
+    "en": "Euro (EUR)"
+   },
+   "adapter": {
+    "ko": "한국 플러그를 그대로 쓸 수 있습니다.",
+    "en": "Sockets take round two-pin plugs (types C and F) at 230 V."
+   },
+   "pay": {
+    "ko": "카드가 늘었지만 작은 가게·빵집은 현금만 받는 곳이 아직 있습니다. 일요일에는 대부분의 상점이 문을 닫습니다.",
+    "en": "Some small shops and bakeries are still cash only, and most shops close on Sundays."
+   }
+  },
+  "switzerland": {
+   "plug": "C·J",
+   "volt": "230V",
+   "cur": {
+    "ko": "스위스 프랑(CHF)",
+    "en": "Swiss franc (CHF)"
+   },
+   "adapter": {
+    "ko": "얇은 C형 플러그만 맞고 두꺼운 한국 플러그(F형)는 들어가지 않는 경우가 많아 스위스용 어댑터가 필요합니다.",
+    "en": "Sockets take thin round two-pin plugs (type C) and the Swiss type J; thicker type F plugs usually need an adapter. 230 V."
+   },
+   "pay": {
+    "ko": "물가가 높습니다. 스위스 트래블 패스가 기차·배·박물관을 묶어 줍니다.",
+    "en": "Prices are high. The Swiss Travel Pass bundles trains, boats and many museums."
+   }
+  },
+  "netherlands": {
+   "plug": "C·F",
+   "volt": "230V",
+   "cur": {
+    "ko": "유로(EUR)",
+    "en": "Euro (EUR)"
+   },
+   "adapter": {
+    "ko": "한국 플러그를 그대로 쓸 수 있습니다.",
+    "en": "Sockets take round two-pin plugs (types C and F) at 230 V."
+   },
+   "pay": {
+    "ko": "해외 신용카드를 받지 않고 직불카드만 받는 가게가 있습니다. 자전거 도로를 걷지 않도록 조심하세요.",
+    "en": "Some shops take only debit cards. Watch out for bike lanes when walking."
+   }
+  },
+  "czechia": {
+   "plug": "C·E",
+   "volt": "230V",
+   "cur": {
+    "ko": "코루나(CZK)",
+    "en": "Czech koruna (CZK)"
+   },
+   "adapter": {
+    "ko": "한국 플러그를 대부분 그대로 쓸 수 있습니다(콘센트에 접지 핀이 튀어나와 있는 모양).",
+    "en": "Sockets take round two-pin plugs (types C and E) at 230 V."
+   },
+   "pay": {
+    "ko": "유로가 아니라 코루나를 씁니다. 길거리 환전소는 수수료를 꼭 확인하세요.",
+    "en": "The currency is the koruna, not the euro. Check the fees at street exchange offices."
+   }
+  },
+  "croatia": {
+   "plug": "C·F",
+   "volt": "230V",
+   "cur": {
+    "ko": "유로(EUR)",
+    "en": "Euro (EUR)"
+   },
+   "adapter": {
+    "ko": "한국 플러그를 그대로 쓸 수 있습니다.",
+    "en": "Sockets take round two-pin plugs (types C and F) at 230 V."
+   },
+   "pay": {
+    "ko": "섬을 오가는 배는 여름에 일찍 매진되니 미리 예약하세요.",
+    "en": "Island ferries sell out early in summer, so book ahead."
+   }
+  },
+  "slovenia": {
+   "plug": "C·F",
+   "volt": "230V",
+   "cur": {
+    "ko": "유로(EUR)",
+    "en": "Euro (EUR)"
+   },
+   "adapter": {
+    "ko": "한국 플러그를 그대로 쓸 수 있습니다.",
+    "en": "Sockets take round two-pin plugs (types C and F) at 230 V."
+   },
+   "pay": {
+    "ko": "고속도로를 달리려면 전자 통행권(e-비넷)이 필요합니다.",
+    "en": "Driving on motorways requires an e-vignette."
+   }
+  },
+  "portugal": {
+   "plug": "C·F",
+   "volt": "230V",
+   "cur": {
+    "ko": "유로(EUR)",
+    "en": "Euro (EUR)"
+   },
+   "adapter": {
+    "ko": "한국 플러그를 그대로 쓸 수 있습니다.",
+    "en": "Sockets take round two-pin plugs (types C and F) at 230 V."
+   },
+   "pay": {
+    "ko": "마데이라의 산길은 날씨가 빨리 바뀌니 바람막이를 챙기세요.",
+    "en": "Madeira's mountain trails change weather fast, so pack a windproof layer."
+   }
+  },
+  "sweden": {
+   "plug": "C·F",
+   "volt": "230V",
+   "cur": {
+    "ko": "스웨덴 크로나(SEK)",
+    "en": "Swedish krona (SEK)"
+   },
+   "adapter": {
+    "ko": "한국 플러그를 그대로 쓸 수 있습니다.",
+    "en": "Sockets take round two-pin plugs (types C and F) at 230 V."
+   },
+   "pay": {
+    "ko": "현금을 거의 쓰지 않는 나라입니다. 현금을 받지 않는 가게도 많아 카드가 꼭 필요합니다.",
+    "en": "Sweden is nearly cashless, and many places refuse cash, so bring a card."
+   }
+  },
+  "norway": {
+   "plug": "C·F",
+   "volt": "230V",
+   "cur": {
+    "ko": "노르웨이 크로네(NOK)",
+    "en": "Norwegian krone (NOK)"
+   },
+   "adapter": {
+    "ko": "한국 플러그를 그대로 쓸 수 있습니다.",
+    "en": "Sockets take round two-pin plugs (types C and F) at 230 V."
+   },
+   "pay": {
+    "ko": "카드가 거의 모든 곳에서 됩니다. 물가가 높습니다.",
+    "en": "Cards work almost everywhere. Prices are high."
+   }
+  },
+  "iceland": {
+   "plug": "C·F",
+   "volt": "230V",
+   "cur": {
+    "ko": "아이슬란드 크로나(ISK)",
+    "en": "Icelandic króna (ISK)"
+   },
+   "adapter": {
+    "ko": "한국 플러그를 그대로 쓸 수 있습니다.",
+    "en": "Sockets take round two-pin plugs (types C and F) at 230 V."
+   },
+   "pay": {
+    "ko": "카드가 거의 모든 곳에서 됩니다. 겨울 운전 전에는 umferdin.is에서 도로 상황을 확인하세요.",
+    "en": "Cards work almost everywhere. In winter, check road conditions at umferdin.is before driving."
+   }
+  },
+  "usa": {
+   "plug": "A·B",
+   "volt": "120V",
+   "cur": {
+    "ko": "달러(USD)",
+    "en": "US dollar (USD)"
+   },
+   "adapter": {
+    "ko": "11자형(A) 돼지코 어댑터가 필요합니다. 전압이 120V라 220V 전용 드라이기·고데기는 쓸 수 없습니다.",
+    "en": "Sockets take flat two-pin plugs (types A and B) at 120 V."
+   },
+   "pay": {
+    "ko": "식당 팁은 보통 음식값의 15~20%입니다. 표시 가격에 세금이 빠져 있어 계산할 때 더 나옵니다. 입국에는 ESTA 등 사전 허가가 필요할 수 있습니다.",
+    "en": "Restaurant tips are usually 15–20%, and sales tax is added at the till."
+   }
+  },
+  "canada": {
+   "plug": "A·B",
+   "volt": "120V",
+   "cur": {
+    "ko": "캐나다 달러(CAD)",
+    "en": "Canadian dollar (CAD)"
+   },
+   "adapter": {
+    "ko": "11자형(A) 돼지코 어댑터가 필요합니다. 전압은 120V입니다.",
+    "en": "Sockets take flat two-pin plugs (types A and B) at 120 V."
+   },
+   "pay": {
+    "ko": "식당 팁은 보통 15~20%이고, 세금은 계산할 때 따로 붙습니다. 입국에는 eTA가 필요할 수 있습니다.",
+    "en": "Restaurant tips are usually 15–20%, and tax is added at the till."
+   }
+  },
+  "mexico": {
+   "plug": "A·B",
+   "volt": "127V",
+   "cur": {
+    "ko": "멕시코 페소(MXN)",
+    "en": "Mexican peso (MXN)"
+   },
+   "adapter": {
+    "ko": "11자형(A) 돼지코 어댑터가 필요합니다. 전압이 127V라 220V 전용 제품은 쓸 수 없습니다.",
+    "en": "Sockets take flat two-pin plugs (types A and B) at 127 V."
+   },
+   "pay": {
+    "ko": "식당 팁은 보통 10~15%입니다. 시장·노점은 현금이 편합니다.",
+    "en": "Restaurant tips are usually 10–15%. Markets and street food prefer cash."
+   }
+  },
+  "cayman": {
+   "plug": "A·B",
+   "volt": "120V",
+   "cur": {
+    "ko": "케이맨 달러(KYD), 미국 달러도 널리 통용",
+    "en": "Cayman Islands dollar (KYD); US dollars widely accepted"
+   },
+   "adapter": {
+    "ko": "11자형(A) 돼지코 어댑터가 필요합니다. 전압은 120V입니다.",
+    "en": "Sockets take flat two-pin plugs (types A and B) at 120 V."
+   },
+   "pay": {
+    "ko": "물가가 높고, 식당 계산서에 봉사료가 포함된 경우가 많으니 확인하세요.",
+    "en": "Prices are high, and restaurant bills often include a service charge."
+   }
+  },
+  "brazil": {
+   "plug": "C·N",
+   "volt": "127V·220V",
+   "cur": {
+    "ko": "헤알(BRL)",
+    "en": "Brazilian real (BRL)"
+   },
+   "adapter": {
+    "ko": "얇은 C형 플러그는 맞지만 두꺼운 플러그는 안 들어갈 수 있습니다. 리우는 127V를 쓰는 곳이 많아 기기 전압을 확인하세요.",
+    "en": "Sockets take thin round two-pin plugs (type C) and the local type N. Rio is mostly 127 V, so check your devices."
+   },
+   "pay": {
+    "ko": "해변에는 꼭 필요한 것만 들고 가고, 휴대폰은 길에서 꺼내 들지 않는 것이 좋습니다.",
+    "en": "Take only what you need to the beach, and keep your phone out of sight in the street."
+   }
+  },
+  "south-africa": {
+   "plug": "C·D·M·N",
+   "volt": "230V",
+   "cur": {
+    "ko": "랜드(ZAR)",
+    "en": "South African rand (ZAR)"
+   },
+   "adapter": {
+    "ko": "핀이 굵은 3핀(M형) 콘센트가 많아 남아공용 어댑터가 필요합니다.",
+    "en": "Many sockets are the large three-pin type M; bring a South Africa adapter. 230 V."
+   },
+   "pay": {
+    "ko": "식당 팁은 보통 10~15%입니다. 계획 정전(로드셰딩)이 있는지 숙소에 확인하세요.",
+    "en": "Restaurant tips are usually 10–15%. Ask your hotel about any scheduled power cuts (load-shedding)."
+   }
+  },
+  "australia": {
+   "plug": "I",
+   "volt": "230V",
+   "cur": {
+    "ko": "호주 달러(AUD)",
+    "en": "Australian dollar (AUD)"
+   },
+   "adapter": {
+    "ko": "호주식(I형, 팔(八)자 모양) 어댑터가 필요합니다.",
+    "en": "Sockets take the angled two- or three-pin type I at 230 V."
+   },
+   "pay": {
+    "ko": "자외선이 아주 강하니 선크림과 모자를 챙기세요. 입국에는 ETA가 필요할 수 있습니다.",
+    "en": "The UV index is very high, so pack sunscreen and a hat."
+   }
   }
+ },
+ "cities": {
+  "japan/tokyo": {
+   "stay": [
+    {
+     "area": {
+      "ko": "신주쿠",
+      "en": "Shinjuku"
+     },
+     "q": "Shinjuku, Tokyo",
+     "for": {
+      "ko": "처음 가는 사람. 노선이 가장 많이 모이고 밤늦게까지 활기찹니다.",
+      "en": "First-timers: the busiest rail hub, lively until late."
+     }
+    },
+    {
+     "area": {
+      "ko": "긴자·도쿄역",
+      "en": "Ginza & Tokyo Station"
+     },
+     "q": "Ginza, Tokyo",
+     "for": {
+      "ko": "조용하고 깔끔한 곳, 신칸센으로 다른 도시에 갈 사람.",
+      "en": "Quieter and polished; easy for bullet trains to other cities."
+     }
+    },
+    {
+     "area": {
+      "ko": "아사쿠사·우에노",
+      "en": "Asakusa & Ueno"
+     },
+     "q": "Asakusa, Tokyo",
+     "for": {
+      "ko": "옛 도쿄 분위기와 비교적 합리적인 가격. 나리타 공항 가는 길도 편합니다.",
+      "en": "Old-Tokyo atmosphere and better value; handy for Narita Airport."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "아사쿠사 센소지. 아침 일찍 가면 가미나리몬 앞이 한산합니다.",
+      "en": "Senso-ji in Asakusa; the Kaminarimon gate is quiet early in the morning.",
+      "c": 2
+     },
+     {
+      "t": "pm",
+      "ko": "우에노 공원과 아메요코 시장을 걷고 아키하바라로.",
+      "en": "Walk Ueno Park and Ameyoko market, then on to Akihabara."
+     },
+     {
+      "t": "sunset",
+      "ko": "오다이바 해변에서 레인보우 브리지 너머로 지는 해.",
+      "en": "Sunset behind the Rainbow Bridge from Odaiba's waterfront.",
+      "c": 3
+     },
+     {
+      "t": "night",
+      "ko": "오다이바나 긴자에서 저녁, 불 켜진 다리 야경.",
+      "en": "Dinner in Odaiba or Ginza, with the bridge lit up."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "메이지 신궁 숲길을 걷고 하라주쿠 다케시타 거리로.",
+      "en": "The forest paths of Meiji Shrine, then Takeshita Street in Harajuku."
+     },
+     {
+      "t": "pm",
+      "ko": "오모테산도를 따라 시부야 스크램블 교차로까지.",
+      "en": "Down Omotesando to the Shibuya Scramble Crossing.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "시부야 스카이 전망대(시간 지정 예약)에서 노을.",
+      "en": "Sunset from the Shibuya Sky observation deck (timed tickets)."
+     },
+     {
+      "t": "night",
+      "ko": "신주쿠 오모이데요코초 골목의 꼬치집.",
+      "en": "Yakitori in the alleys of Omoide Yokocho, Shinjuku.",
+      "c": 1
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "하코네 온천",
+     "en": "Hakone hot springs",
+     "h": "#japan/hakone"
+    },
+    {
+     "ko": "후지산·가와구치코",
+     "en": "Mt. Fuji & Lake Kawaguchi",
+     "h": "#japan/fuji"
+    },
+    {
+     "ko": "가마쿠라·에노시마",
+     "en": "Kamakura & Enoshima",
+     "h": "#japan/shonan"
+    }
+   ]
+  },
+  "japan/osaka": {
+   "stay": [
+    {
+     "area": {
+      "ko": "난바·신사이바시",
+      "en": "Namba & Shinsaibashi"
+     },
+     "q": "Namba, Osaka",
+     "for": {
+      "ko": "먹거리와 쇼핑 중심. 간사이 공항 열차(난카이선)가 바로 닿습니다.",
+      "en": "The food and shopping heart, with direct trains to Kansai Airport."
+     }
+    },
+    {
+     "area": {
+      "ko": "우메다(오사카역)",
+      "en": "Umeda (Osaka Station)"
+     },
+     "q": "Umeda, Osaka",
+     "for": {
+      "ko": "교토·고베·나라로 당일치기를 자주 할 사람.",
+      "en": "Best for day trips to Kyoto, Kobe and Nara."
+     }
+    },
+    {
+     "area": {
+      "ko": "덴노지",
+      "en": "Tennoji"
+     },
+     "q": "Tennoji, Osaka",
+     "for": {
+      "ko": "비교적 합리적인 가격, 공항 특급 하루카가 섭니다.",
+      "en": "Better value, with the Haruka airport express."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "오사카성과 니시노마루 정원.",
+      "en": "Osaka Castle and the Nishinomaru Garden.",
+      "c": 1
+     },
+     {
+      "t": "pm",
+      "ko": "구로몬 시장에서 점심, 신사이바시 상점가 쇼핑.",
+      "en": "Lunch at Kuromon Market, then the Shinsaibashi arcade.",
+      "c": 2
+     },
+     {
+      "t": "sunset",
+      "ko": "우메다 스카이 빌딩 공중정원 전망대.",
+      "en": "The Floating Garden observatory, Umeda Sky Building."
+     },
+     {
+      "t": "night",
+      "ko": "도톤보리 글리코 간판 앞, 다코야키와 오코노미야키.",
+      "en": "The Glico sign in Dotonbori, with takoyaki and okonomiyaki.",
+      "c": 0
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "가이유칸 수족관.",
+      "en": "The Kaiyukan aquarium."
+     },
+     {
+      "t": "pm",
+      "ko": "신세카이와 츠텐카쿠 거리.",
+      "en": "Shinsekai and Tsutenkaku Tower."
+     },
+     {
+      "t": "sunset",
+      "ko": "아베노 하루카스 전망대에서 도시 노을.",
+      "en": "City sunset from the Abeno Harukas observatory."
+     },
+     {
+      "t": "night",
+      "ko": "신세카이 쿠시카쓰 골목.",
+      "en": "Kushikatsu in Shinsekai."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "교토",
+     "en": "Kyoto",
+     "h": "#japan/kyoto"
+    },
+    {
+     "ko": "나라 사슴 공원",
+     "en": "Nara Park",
+     "h": "#japan/nara"
+    },
+    {
+     "ko": "히로시마·미야지마",
+     "en": "Hiroshima & Miyajima",
+     "h": "#japan/miyajima"
+    }
+   ]
+  },
+  "japan/kyoto": {
+   "stay": [
+    {
+     "area": {
+      "ko": "교토역 주변",
+      "en": "Around Kyoto Station"
+     },
+     "q": "Kyoto Station, Kyoto",
+     "for": {
+      "ko": "버스·열차가 모두 출발해 이동이 가장 편합니다.",
+      "en": "Every bus and train starts here; the easiest base."
+     }
+    },
+    {
+     "area": {
+      "ko": "가와라마치·기온",
+      "en": "Kawaramachi & Gion"
+     },
+     "q": "Gion, Kyoto",
+     "for": {
+      "ko": "먹거리가 많고 저녁 골목 산책이 좋습니다.",
+      "en": "Great food and evening walks through old lanes."
+     }
+    },
+    {
+     "area": {
+      "ko": "아라시야마",
+      "en": "Arashiyama"
+     },
+     "q": "Arashiyama, Kyoto",
+     "for": {
+      "ko": "조용한 료칸과 온천, 아침 대나무 숲.",
+      "en": "Quiet ryokan, hot springs and the bamboo grove at dawn."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "후시미 이나리 신사의 붉은 도리이 길. 이른 아침이 한산합니다.",
+      "en": "The red torii gates of Fushimi Inari, quietest early in the morning.",
+      "c": 5
+     },
+     {
+      "t": "pm",
+      "ko": "기요미즈데라에서 니넨자카·네네노미치로 내려오기.",
+      "en": "Kiyomizu-dera, then down through Ninenzaka and Nene-no-michi.",
+      "c": 8
+     },
+     {
+      "t": "sunset",
+      "ko": "기온 하나미코지 거리의 저녁.",
+      "en": "Evening on Hanamikoji Street in Gion.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "가모가와 강변과 폰토초 골목에서 저녁.",
+      "en": "Dinner along the Kamo River and in Pontocho alley."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "아라시야마 대나무 숲. 사람이 몰리기 전에.",
+      "en": "The Arashiyama bamboo grove, before the crowds.",
+      "c": 4
+     },
+     {
+      "t": "pm",
+      "ko": "도게쓰교를 건너고 금각사로.",
+      "en": "Cross the Togetsukyo Bridge, then on to Kinkaku-ji.",
+      "c": 3
+     },
+     {
+      "t": "sunset",
+      "ko": "니시키 시장 구경(저녁 6시 무렵 문을 닫는 가게가 많음).",
+      "en": "Nishiki Market (many stalls close around 6 pm).",
+      "c": 7
+     },
+     {
+      "t": "night",
+      "ko": "교토역 빌딩 꼭대기 하늘길에서 야경.",
+      "en": "Night view from the Skyway on top of Kyoto Station."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "나라",
+     "en": "Nara",
+     "h": "#japan/nara"
+    },
+    {
+     "ko": "오사카",
+     "en": "Osaka",
+     "h": "#japan/osaka"
+    }
+   ]
+  },
+  "japan/fuji": {
+   "stay": [
+    {
+     "area": {
+      "ko": "가와구치코 호숫가",
+      "en": "Lake Kawaguchi shore"
+     },
+     "q": "Fujikawaguchiko",
+     "for": {
+      "ko": "객실에서 후지산이 보이는 료칸과 온천.",
+      "en": "Ryokan and hot springs with Mt. Fuji views."
+     }
+    },
+    {
+     "area": {
+      "ko": "후지요시다",
+      "en": "Fujiyoshida"
+     },
+     "q": "Fujiyoshida",
+     "for": {
+      "ko": "후지산역 근처, 교통이 편하고 합리적.",
+      "en": "Near Mt. Fuji Station; convenient and good value."
+     }
+    },
+    {
+     "area": {
+      "ko": "야마나카코",
+      "en": "Lake Yamanaka"
+     },
+     "q": "Yamanakako",
+     "for": {
+      "ko": "조용한 호숫가에서 쉬고 싶은 사람.",
+      "en": "For a quiet lakeside stay."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "해 뜬 직후 가와구치코 오이시 공원. 후지산이 가장 잘 보이는 시간입니다.",
+      "en": "Oishi Park on Lake Kawaguchi just after sunrise, when Mt. Fuji is clearest.",
+      "c": 10
+     },
+     {
+      "t": "pm",
+      "ko": "가와구치코 파노라마 로프웨이와 호수 유람선.",
+      "en": "The Kawaguchiko Panorama Ropeway and a lake cruise.",
+      "c": 5
+     },
+     {
+      "t": "sunset",
+      "ko": "호수 북쪽 산책로에서 붉게 물드는 후지산.",
+      "en": "Mt. Fuji glowing at sunset from the lake's north shore."
+     },
+     {
+      "t": "night",
+      "ko": "료칸 온천에서 쉬기.",
+      "en": "Soak in your ryokan's hot spring."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "아라쿠라야마 센겐 공원의 오층탑과 후지산.",
+      "en": "The five-storey pagoda at Arakurayama Sengen Park, with Fuji behind."
+     },
+     {
+      "t": "pm",
+      "ko": "오시노 핫카이의 맑은 연못 마을.",
+      "en": "The spring-fed ponds of Oshino Hakkai.",
+      "c": 3
+     },
+     {
+      "t": "sunset",
+      "ko": "야마나카코 호숫가.",
+      "en": "Lake Yamanaka's shore.",
+      "c": 8
+     },
+     {
+      "t": "night",
+      "ko": "후지요시다의 호토(된장 우동) 저녁.",
+      "en": "Hoto noodle stew for dinner in Fujiyoshida."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "하코네",
+     "en": "Hakone",
+     "h": "#japan/hakone"
+    }
+   ]
+  },
+  "japan/sapporo": {
+   "stay": [
+    {
+     "area": {
+      "ko": "스스키노",
+      "en": "Susukino"
+     },
+     "q": "Susukino, Sapporo",
+     "for": {
+      "ko": "라멘·징기스칸 맛집과 밤거리.",
+      "en": "Ramen, lamb barbecue and nightlife."
+     }
+    },
+    {
+     "area": {
+      "ko": "삿포로역 주변",
+      "en": "Around Sapporo Station"
+     },
+     "q": "Sapporo Station",
+     "for": {
+      "ko": "신치토세 공항·오타루 열차가 편합니다.",
+      "en": "Easy trains to New Chitose Airport and Otaru."
+     }
+    },
+    {
+     "area": {
+      "ko": "오도리 공원 주변",
+      "en": "Odori Park"
+     },
+     "q": "Odori, Sapporo",
+     "for": {
+      "ko": "어디든 걸어가기 좋은 한가운데, 2월 눈축제 무대.",
+      "en": "Central for walking; home of the February Snow Festival."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "니조 시장 해산물 덮밥 아침, 시계탑.",
+      "en": "Seafood rice bowls at Nijo Market, then the Clock Tower."
+     },
+     {
+      "t": "pm",
+      "ko": "오도리 공원과 TV 타워.",
+      "en": "Odori Park and the TV Tower.",
+      "c": 2
+     },
+     {
+      "t": "sunset",
+      "ko": "모이와산 로프웨이 정상에서 노을과 야경.",
+      "en": "Sunset and night view from the Mt. Moiwa ropeway summit.",
+      "c": 1
+     },
+     {
+      "t": "night",
+      "ko": "스스키노 라멘 골목.",
+      "en": "Susukino's Ramen Alley."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "오쿠라야마 점프대 전망대.",
+      "en": "The Okurayama ski jump observatory.",
+      "c": 3
+     },
+     {
+      "t": "pm",
+      "ko": "열차로 오타루 운하(약 40분).",
+      "en": "Train to the Otaru Canal (about 40 minutes)."
+     },
+     {
+      "t": "sunset",
+      "ko": "오타루 운하의 가스등이 켜지는 시간.",
+      "en": "The gas lamps lighting up along the Otaru Canal."
+     },
+     {
+      "t": "night",
+      "ko": "삿포로로 돌아와 징기스칸(양고기 구이).",
+      "en": "Back in Sapporo for jingisukan lamb barbecue."
+     }
+    ]
+   ]
+  },
+  "korea/seoul": {
+   "stay": [
+    {
+     "area": {
+      "ko": "명동·시청",
+      "en": "Myeongdong & City Hall"
+     },
+     "q": "Myeongdong, Seoul",
+     "for": {
+      "ko": "관광 중심, 공항버스가 바로 닿습니다.",
+      "en": "Central for sightseeing, with direct airport buses."
+     }
+    },
+    {
+     "area": {
+      "ko": "종로(인사동·북촌)",
+      "en": "Jongno (Insadong & Bukchon)"
+     },
+     "q": "Insadong, Seoul",
+     "for": {
+      "ko": "궁궐을 걸어서 가고, 한옥 숙소도 있습니다.",
+      "en": "Walk to the palaces; hanok guesthouses too."
+     }
+    },
+    {
+     "area": {
+      "ko": "홍대",
+      "en": "Hongdae"
+     },
+     "q": "Hongdae, Seoul",
+     "for": {
+      "ko": "젊은 분위기와 밤 문화, 공항철도가 섭니다.",
+      "en": "Young, lively nights, on the airport rail line."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "경복궁과 광화문 수문장 교대식.",
+      "en": "Gyeongbokgung Palace and the gate guard ceremony.",
+      "c": 0
+     },
+     {
+      "t": "pm",
+      "ko": "북촌 한옥마을을 지나 인사동으로.",
+      "en": "Through Bukchon Hanok Village to Insadong."
+     },
+     {
+      "t": "sunset",
+      "ko": "남산 N서울타워에서 노을.",
+      "en": "Sunset from N Seoul Tower on Namsan."
+     },
+     {
+      "t": "night",
+      "ko": "명동 길거리 음식.",
+      "en": "Street food in Myeongdong."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "광장시장에서 빈대떡과 육회.",
+      "en": "Mung-bean pancakes and yukhoe at Gwangjang Market."
+     },
+     {
+      "t": "pm",
+      "ko": "석촌호수 산책과 롯데월드타워.",
+      "en": "A walk round Seokchon Lake and Lotte World Tower.",
+      "c": 2
+     },
+     {
+      "t": "sunset",
+      "ko": "서울스카이 전망대에서 노을.",
+      "en": "Sunset from the Seoul Sky observatory."
+     },
+     {
+      "t": "night",
+      "ko": "잠실 한강공원에서 다리 야경.",
+      "en": "Bridge lights at Jamsil Hangang Park.",
+      "c": 4
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "강릉 바다",
+     "en": "Gangneung coast",
+     "h": "#korea/gangneung"
+    },
+    {
+     "ko": "부산",
+     "en": "Busan",
+     "h": "#korea/busan"
+    }
+   ]
+  },
+  "korea/busan": {
+   "stay": [
+    {
+     "area": {
+      "ko": "해운대",
+      "en": "Haeundae"
+     },
+     "q": "Haeundae, Busan",
+     "for": {
+      "ko": "바다 전망 숙소와 해변 산책.",
+      "en": "Sea-view hotels and beach walks."
+     }
+    },
+    {
+     "area": {
+      "ko": "서면",
+      "en": "Seomyeon"
+     },
+     "q": "Seomyeon, Busan",
+     "for": {
+      "ko": "지하철 환승 중심, 먹거리가 많습니다.",
+      "en": "The metro hub, full of places to eat."
+     }
+    },
+    {
+     "area": {
+      "ko": "남포동",
+      "en": "Nampo-dong"
+     },
+     "q": "Nampo, Busan",
+     "for": {
+      "ko": "자갈치시장·감천문화마을과 가깝습니다.",
+      "en": "Close to Jagalchi Market and Gamcheon Culture Village."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "해운대 해변과 동백섬 산책로.",
+      "en": "Haeundae Beach and the Dongbaekseom trail."
+     },
+     {
+      "t": "pm",
+      "ko": "해운대 블루라인파크 해변열차.",
+      "en": "The Haeundae Blueline Park sky capsule and beach train."
+     },
+     {
+      "t": "sunset",
+      "ko": "광안리 해변의 저녁.",
+      "en": "Evening on Gwangalli Beach."
+     },
+     {
+      "t": "night",
+      "ko": "불 켜진 광안대교.",
+      "en": "Gwangan Bridge lit up at night.",
+      "c": 0
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "감천문화마을.",
+      "en": "Gamcheon Culture Village."
+     },
+     {
+      "t": "pm",
+      "ko": "자갈치시장과 BIFF 광장 길거리 음식.",
+      "en": "Jagalchi fish market and BIFF Square street food."
+     },
+     {
+      "t": "sunset",
+      "ko": "영도 흰여울문화마을 바닷가 절벽길.",
+      "en": "The cliff-top lanes of Huinnyeoul Culture Village, Yeongdo."
+     },
+     {
+      "t": "night",
+      "ko": "용두산공원 부산타워 야경.",
+      "en": "Night view from Busan Tower in Yongdusan Park."
+     }
+    ]
+   ]
+  },
+  "taiwan/taipei": {
+   "stay": [
+    {
+     "area": {
+      "ko": "시먼딩",
+      "en": "Ximending"
+     },
+     "q": "Ximending, Taipei",
+     "for": {
+      "ko": "번화하고 합리적인 가격, 밤늦게까지 북적입니다.",
+      "en": "Busy, good value and lively late."
+     }
+    },
+    {
+     "area": {
+      "ko": "중산",
+      "en": "Zhongshan"
+     },
+     "q": "Zhongshan, Taipei",
+     "for": {
+      "ko": "조용한 카페 거리, MRT로 어디든 편합니다.",
+      "en": "Quiet café streets with easy MRT links."
+     }
+    },
+    {
+     "area": {
+      "ko": "신이(101 주변)",
+      "en": "Xinyi (Taipei 101)"
+     },
+     "q": "Xinyi, Taipei",
+     "for": {
+      "ko": "고급 호텔과 쇼핑, 샹산 등산로가 가깝습니다.",
+      "en": "Upscale hotels and malls, close to Elephant Mountain."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "중정기념당 위병 교대식.",
+      "en": "The guard change at Chiang Kai-shek Memorial Hall."
+     },
+     {
+      "t": "pm",
+      "ko": "융캉제에서 샤오룽바오와 망고 빙수.",
+      "en": "Soup dumplings and mango shaved ice on Yongkang Street."
+     },
+     {
+      "t": "sunset",
+      "ko": "샹산(코끼리산) 전망대. 해 지기 1시간 전에 오르기 시작하세요.",
+      "en": "Elephant Mountain viewpoint; start the climb an hour before sunset.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "라오허제 야시장.",
+      "en": "Raohe Night Market."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "국립고궁박물원.",
+      "en": "The National Palace Museum."
+     },
+     {
+      "t": "pm",
+      "ko": "마오쿵 곤돌라와 찻집.",
+      "en": "The Maokong Gondola and a tea house.",
+      "c": 2
+     },
+     {
+      "t": "sunset",
+      "ko": "다다오청 부두의 강변 노을.",
+      "en": "Riverside sunset at Dadaocheng Wharf.",
+      "c": 1
+     },
+     {
+      "t": "night",
+      "ko": "닝샤 야시장.",
+      "en": "Ningxia Night Market."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "지우펀·스펀(기차와 버스)",
+     "en": "Jiufen & Shifen (train and bus)"
+    },
+    {
+     "ko": "타오위안",
+     "en": "Taoyuan",
+     "h": "#taiwan/taoyuan"
+    }
+   ]
+  },
+  "hong-kong/hong-kong-city": {
+   "stay": [
+    {
+     "area": {
+      "ko": "침사추이",
+      "en": "Tsim Sha Tsui"
+     },
+     "q": "Tsim Sha Tsui, Hong Kong",
+     "for": {
+      "ko": "항구 야경 앞, 교통이 편합니다.",
+      "en": "On the harbour, with easy transport."
+     }
+    },
+    {
+     "area": {
+      "ko": "센트럴·성완",
+      "en": "Central & Sheung Wan"
+     },
+     "q": "Central, Hong Kong",
+     "for": {
+      "ko": "세련된 거리와 피크트램 출발점.",
+      "en": "Stylish streets and the Peak Tram terminus."
+     }
+    },
+    {
+     "area": {
+      "ko": "몽콕·조던",
+      "en": "Mong Kok & Jordan"
+     },
+     "q": "Mong Kok, Hong Kong",
+     "for": {
+      "ko": "합리적인 가격, 시장과 야시장.",
+      "en": "Better value, markets and night markets."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "센트럴 미드레벨 에스컬레이터와 할리우드 로드.",
+      "en": "The Central–Mid-Levels escalator and Hollywood Road."
+     },
+     {
+      "t": "pm",
+      "ko": "피크트램을 타고 빅토리아 피크로.",
+      "en": "The Peak Tram up to Victoria Peak.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "피크에서 보는 항구 노을. '오늘 보일까?'로 안개를 먼저 확인하세요.",
+      "en": "Harbour sunset from The Peak; check the visibility index for fog first.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "침사추이 해변 산책로에서 밤 8시 심포니 오브 라이트.",
+      "en": "The Symphony of Lights at 8 pm from the Tsim Sha Tsui promenade."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "스타페리로 빅토리아 항구 건너기.",
+      "en": "Cross Victoria Harbour on the Star Ferry."
+     },
+     {
+      "t": "pm",
+      "ko": "몽콕 여인가와 금붕어 시장.",
+      "en": "Ladies' Market and the Goldfish Market in Mong Kok."
+     },
+     {
+      "t": "sunset",
+      "ko": "서구룡 문화지구 해변 산책로.",
+      "en": "The West Kowloon Cultural District waterfront."
+     },
+     {
+      "t": "night",
+      "ko": "템플 스트리트 야시장.",
+      "en": "Temple Street Night Market."
+     }
+    ]
+   ]
+  },
+  "thailand/bangkok": {
+   "stay": [
+    {
+     "area": {
+      "ko": "수쿰윗",
+      "en": "Sukhumvit"
+     },
+     "q": "Sukhumvit, Bangkok",
+     "for": {
+      "ko": "BTS를 따라 식당·쇼핑이 많습니다.",
+      "en": "Restaurants and malls along the BTS Skytrain."
+     }
+    },
+    {
+     "area": {
+      "ko": "짜오프라야 강변",
+      "en": "Chao Phraya riverside"
+     },
+     "q": "Riverside, Bangkok",
+     "for": {
+      "ko": "강이 보이는 호텔, 배로 왕궁까지 갑니다.",
+      "en": "River-view hotels, with boats to the Grand Palace."
+     }
+    },
+    {
+     "area": {
+      "ko": "시암",
+      "en": "Siam"
+     },
+     "q": "Siam, Bangkok",
+     "for": {
+      "ko": "대형 쇼핑몰 한가운데, BTS 환승역.",
+      "en": "Among the big malls, at the BTS interchange."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "왕궁과 왓 프라깨우(어깨·무릎을 가리는 옷).",
+      "en": "The Grand Palace and Wat Phra Kaew (cover shoulders and knees)."
+     },
+     {
+      "t": "pm",
+      "ko": "왓 포의 거대한 와불과 타이 마사지.",
+      "en": "The reclining Buddha at Wat Pho, and a Thai massage."
+     },
+     {
+      "t": "sunset",
+      "ko": "강 건너편에서 보는 왓 아룬의 노을.",
+      "en": "Wat Arun at sunset from across the river."
+     },
+     {
+      "t": "night",
+      "ko": "짜오프라야 강변 야시장 아시아티크.",
+      "en": "Asiatique riverside night market."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "짜뚜짝 주말시장(토·일).",
+      "en": "Chatuchak Weekend Market (Saturday and Sunday)."
+     },
+     {
+      "t": "pm",
+      "ko": "시암 쇼핑몰에서 더위 피하기.",
+      "en": "Escape the heat in the Siam malls."
+     },
+     {
+      "t": "sunset",
+      "ko": "루프톱 바에서 도시 노을.",
+      "en": "City sunset from a rooftop bar."
+     },
+     {
+      "t": "night",
+      "ko": "수쿰윗 소이 11 밤거리.",
+      "en": "Nightlife on Sukhumvit Soi 11.",
+      "c": 0
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "코사무이(비행기)",
+     "en": "Koh Samui (by air)",
+     "h": "#thailand/koh-samui"
+    }
+   ]
+  },
+  "indonesia/bali": {
+   "stay": [
+    {
+     "area": {
+      "ko": "스미냑",
+      "en": "Seminyak"
+     },
+     "q": "Seminyak, Bali",
+     "for": {
+      "ko": "식당·비치클럽과 해변 노을.",
+      "en": "Restaurants, beach clubs and sunsets."
+     }
+    },
+    {
+     "area": {
+      "ko": "우붓",
+      "en": "Ubud"
+     },
+     "q": "Ubud, Bali",
+     "for": {
+      "ko": "논과 숲, 요가와 전통 문화.",
+      "en": "Rice fields, forest, yoga and culture."
+     }
+    },
+    {
+     "area": {
+      "ko": "울루와뚜·누사두아",
+      "en": "Uluwatu & Nusa Dua"
+     },
+     "q": "Uluwatu, Bali",
+     "for": {
+      "ko": "절벽 위 리조트와 조용한 해변.",
+      "en": "Cliff-top resorts and calm beaches."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "우붓 뜨갈랄랑 계단식 논(더위 전 아침).",
+      "en": "Tegallalang rice terraces near Ubud, before the heat."
+     },
+     {
+      "t": "pm",
+      "ko": "우붓 왕궁과 시장, 몽키 포레스트.",
+      "en": "Ubud Palace, the market and the Monkey Forest."
+     },
+     {
+      "t": "sunset",
+      "ko": "캄푸한 능선길 산책.",
+      "en": "A walk on the Campuhan Ridge."
+     },
+     {
+      "t": "night",
+      "ko": "우붓 왕궁의 전통 무용 공연.",
+      "en": "A traditional dance performance at Ubud Palace."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "스미냑·짱구 해변(서핑 강습).",
+      "en": "Seminyak or Canggu beach (surf lessons)."
+     },
+     {
+      "t": "pm",
+      "ko": "부킷 반도의 절벽 해변.",
+      "en": "The cliff beaches of the Bukit Peninsula.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "울루와뚜 사원 절벽의 노을과 께짝 댄스.",
+      "en": "Sunset and Kecak dance at the cliffs of Uluwatu Temple."
+     },
+     {
+      "t": "night",
+      "ko": "짐바란 해변 해산물 저녁.",
+      "en": "Seafood dinner on Jimbaran beach."
+     }
+    ]
+   ]
+  },
+  "turkey/istanbul": {
+   "stay": [
+    {
+     "area": {
+      "ko": "술탄아흐메트",
+      "en": "Sultanahmet"
+     },
+     "q": "Sultanahmet, Istanbul",
+     "for": {
+      "ko": "아야 소피아·블루 모스크를 걸어서.",
+      "en": "Walk to Hagia Sophia and the Blue Mosque."
+     }
+    },
+    {
+     "area": {
+      "ko": "베이오을루·갈라타",
+      "en": "Beyoğlu & Galata"
+     },
+     "q": "Galata, Istanbul",
+     "for": {
+      "ko": "카페와 밤거리, 이스티클랄 거리.",
+      "en": "Cafés, nightlife and İstiklal Avenue."
+     }
+    },
+    {
+     "area": {
+      "ko": "카라쾨이",
+      "en": "Karaköy"
+     },
+     "q": "Karakoy, Istanbul",
+     "for": {
+      "ko": "트렌디한 강변, 페리 타기 편합니다.",
+      "en": "Trendy waterfront with easy ferries."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "아야 소피아.",
+      "en": "Hagia Sophia."
+     },
+     {
+      "t": "pm",
+      "ko": "블루 모스크와 그랜드 바자르.",
+      "en": "The Blue Mosque and the Grand Bazaar."
+     },
+     {
+      "t": "sunset",
+      "ko": "갈라타 다리에서 골든혼 노을.",
+      "en": "Golden Horn sunset from the Galata Bridge.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "갈라타 탑 주변 골목.",
+      "en": "The lanes around Galata Tower."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "톱카프 궁전.",
+      "en": "Topkapı Palace."
+     },
+     {
+      "t": "pm",
+      "ko": "보스포루스 해협 유람선.",
+      "en": "A Bosphorus cruise."
+     },
+     {
+      "t": "sunset",
+      "ko": "위스퀴다르 해변에서 크즈 탑 노을.",
+      "en": "Sunset over the Maiden's Tower from Üsküdar.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "이스티클랄 거리.",
+      "en": "İstiklal Avenue."
+     }
+    ]
+   ]
+  },
+  "uk/london": {
+   "stay": [
+    {
+     "area": {
+      "ko": "웨스트민스터·사우스뱅크",
+      "en": "Westminster & South Bank"
+     },
+     "q": "Westminster, London",
+     "for": {
+      "ko": "빅벤·런던아이를 걸어서.",
+      "en": "Walk to Big Ben and the London Eye."
+     }
+    },
+    {
+     "area": {
+      "ko": "코벤트가든·소호",
+      "en": "Covent Garden & Soho"
+     },
+     "q": "Covent Garden, London",
+     "for": {
+      "ko": "뮤지컬 극장과 식당 한가운데.",
+      "en": "Among the theatres and restaurants."
+     }
+    },
+    {
+     "area": {
+      "ko": "킹스크로스",
+      "en": "King's Cross"
+     },
+     "q": "Kings Cross, London",
+     "for": {
+      "ko": "유로스타·지방 열차, 지하철 노선이 많습니다.",
+      "en": "Eurostar, regional trains and many Tube lines."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "버킹엄 궁전 근위병 교대식(날짜 확인).",
+      "en": "The Changing of the Guard at Buckingham Palace (check dates)."
+     },
+     {
+      "t": "pm",
+      "ko": "웨스트민스터 사원과 빅벤, 사우스뱅크 산책.",
+      "en": "Westminster Abbey, Big Ben and a South Bank stroll."
+     },
+     {
+      "t": "sunset",
+      "ko": "런던아이.",
+      "en": "The London Eye."
+     },
+     {
+      "t": "night",
+      "ko": "웨스트엔드 뮤지컬.",
+      "en": "A West End show."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "애비로드 횡단보도에서 사진, 런던 타워로.",
+      "en": "A photo on the Abbey Road crossing, then the Tower of London.",
+      "c": 0
+     },
+     {
+      "t": "pm",
+      "ko": "타워 브리지를 건너 버러 마켓.",
+      "en": "Across Tower Bridge to Borough Market.",
+      "c": 1
+     },
+     {
+      "t": "sunset",
+      "ko": "스카이 가든(무료, 예약 필요)에서 템스강 노을.",
+      "en": "Thames sunset from the Sky Garden (free, booking needed).",
+      "c": 2
+     },
+     {
+      "t": "night",
+      "ko": "소호의 펍과 식당.",
+      "en": "Pubs and restaurants in Soho."
+     }
+    ]
+   ]
+  },
+  "france/paris": {
+   "stay": [
+    {
+     "area": {
+      "ko": "마레",
+      "en": "Le Marais"
+     },
+     "q": "Le Marais, Paris",
+     "for": {
+      "ko": "걷기 좋은 골목과 카페, 도심 한가운데.",
+      "en": "Walkable lanes and cafés in the centre."
+     }
+    },
+    {
+     "area": {
+      "ko": "생제르맹",
+      "en": "Saint-Germain"
+     },
+     "q": "Saint-Germain-des-Pres, Paris",
+     "for": {
+      "ko": "센강 좌안의 클래식한 분위기.",
+      "en": "Classic Left Bank charm."
+     }
+    },
+    {
+     "area": {
+      "ko": "오페라",
+      "en": "Opéra"
+     },
+     "q": "Opera, Paris",
+     "for": {
+      "ko": "백화점과 교통, 공항버스가 가깝습니다.",
+      "en": "Department stores, transport and airport buses."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "루브르 박물관(시간 지정 예약).",
+      "en": "The Louvre (timed booking)."
+     },
+     {
+      "t": "pm",
+      "ko": "튈르리 정원에서 샹젤리제를 따라 개선문까지.",
+      "en": "The Tuileries, then up the Champs-Élysées to the Arc de Triomphe."
+     },
+     {
+      "t": "sunset",
+      "ko": "트로카데로에서 보는 에펠탑.",
+      "en": "The Eiffel Tower from Trocadéro.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "해가 진 뒤 매시 정각 5분간 반짝이는 에펠탑.",
+      "en": "After dark the tower sparkles for five minutes every hour on the hour.",
+      "c": 0
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "몽마르트르와 사크레쾨르 대성당.",
+      "en": "Montmartre and Sacré-Cœur."
+     },
+     {
+      "t": "pm",
+      "ko": "오르세 미술관.",
+      "en": "The Musée d'Orsay."
+     },
+     {
+      "t": "sunset",
+      "ko": "센강 유람선.",
+      "en": "A Seine river cruise."
+     },
+     {
+      "t": "night",
+      "ko": "마레 지구에서 저녁.",
+      "en": "Dinner in Le Marais."
+     }
+    ]
+   ]
+  },
+  "italy/rome": {
+   "stay": [
+    {
+     "area": {
+      "ko": "역사지구(판테온·나보나)",
+      "en": "Centro Storico"
+     },
+     "q": "Pantheon, Rome",
+     "for": {
+      "ko": "명소를 거의 다 걸어서.",
+      "en": "Walk to almost everything."
+     }
+    },
+    {
+     "area": {
+      "ko": "몬티",
+      "en": "Monti"
+     },
+     "q": "Monti, Rome",
+     "for": {
+      "ko": "콜로세움 옆 골목 동네.",
+      "en": "A village-like quarter beside the Colosseum."
+     }
+    },
+    {
+     "area": {
+      "ko": "테르미니역 주변",
+      "en": "Around Termini"
+     },
+     "q": "Termini, Rome",
+     "for": {
+      "ko": "공항 열차와 합리적인 가격(밤에는 주변 조심).",
+      "en": "Airport trains and better value (take care at night)."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "콜로세움과 포로 로마노(예약).",
+      "en": "The Colosseum and the Roman Forum (booking needed)."
+     },
+     {
+      "t": "pm",
+      "ko": "트레비 분수에서 판테온까지.",
+      "en": "Trevi Fountain to the Pantheon."
+     },
+     {
+      "t": "sunset",
+      "ko": "핀치오 언덕 테라스에서 포폴로 광장 노을.",
+      "en": "Sunset over Piazza del Popolo from the Pincio terrace."
+     },
+     {
+      "t": "night",
+      "ko": "나보나 광장.",
+      "en": "Piazza Navona."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "바티칸 박물관과 시스티나 성당(예약).",
+      "en": "The Vatican Museums and Sistine Chapel (booking needed)."
+     },
+     {
+      "t": "pm",
+      "ko": "성 베드로 대성당과 돔 오르기.",
+      "en": "St Peter's Basilica and the dome climb.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "로마를 내려다보는 언덕(몬테 마리오, 자니콜로).",
+      "en": "Hills above the city: Monte Mario or the Janiculum.",
+      "c": 1
+     },
+     {
+      "t": "night",
+      "ko": "트라스테베레 골목에서 저녁.",
+      "en": "Dinner in the lanes of Trastevere."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "피렌체(고속열차)",
+     "en": "Florence (high-speed train)",
+     "h": "#italy/florence"
+    }
+   ]
+  },
+  "italy/venice": {
+   "stay": [
+    {
+     "area": {
+      "ko": "산마르코",
+      "en": "San Marco"
+     },
+     "q": "San Marco, Venice",
+     "for": {
+      "ko": "명소 한가운데, 이른 아침 광장을 독차지.",
+      "en": "At the centre; have the square to yourself at dawn."
+     }
+    },
+    {
+     "area": {
+      "ko": "카나레조",
+      "en": "Cannaregio"
+     },
+     "q": "Cannaregio, Venice",
+     "for": {
+      "ko": "기차역 가깝고 조용하며 합리적.",
+      "en": "Near the station, quieter and better value."
+     }
+    },
+    {
+     "area": {
+      "ko": "도르소두로",
+      "en": "Dorsoduro"
+     },
+     "q": "Dorsoduro, Venice",
+     "for": {
+      "ko": "미술관과 여유로운 운하 동네.",
+      "en": "Galleries and relaxed canal-side streets."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "산마르코 광장과 대성당(이른 시간).",
+      "en": "St Mark's Square and Basilica, early."
+     },
+     {
+      "t": "pm",
+      "ko": "리알토 다리와 리알토 시장.",
+      "en": "The Rialto Bridge and market.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "아카데미아 다리에서 대운하 노을.",
+      "en": "Grand Canal sunset from the Accademia Bridge."
+     },
+     {
+      "t": "night",
+      "ko": "산마르코 만의 밤.",
+      "en": "Night on St Mark's Basin.",
+      "c": 1
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "바포레토(수상버스)로 무라노 유리 공방.",
+      "en": "Vaporetto to the glass workshops of Murano."
+     },
+     {
+      "t": "pm",
+      "ko": "색색의 섬 부라노.",
+      "en": "Colourful Burano."
+     },
+     {
+      "t": "sunset",
+      "ko": "본섬으로 돌아오는 배 위에서.",
+      "en": "On the boat back to the main islands."
+     },
+     {
+      "t": "night",
+      "ko": "카나레조 바카로(와인바)에서 치케티.",
+      "en": "Cicchetti at a bacaro in Cannaregio."
+     }
+    ]
+   ]
+  },
+  "czechia/prague": {
+   "stay": [
+    {
+     "area": {
+      "ko": "구시가지",
+      "en": "Old Town"
+     },
+     "q": "Old Town, Prague",
+     "for": {
+      "ko": "광장과 카를교를 걸어서.",
+      "en": "Walk to the square and Charles Bridge."
+     }
+    },
+    {
+     "area": {
+      "ko": "말라 스트라나",
+      "en": "Malá Strana"
+     },
+     "q": "Mala Strana, Prague",
+     "for": {
+      "ko": "프라하성 아래 조용한 옛 동네.",
+      "en": "A quiet old quarter below the castle."
+     }
+    },
+    {
+     "area": {
+      "ko": "신시가지",
+      "en": "New Town"
+     },
+     "q": "New Town, Prague",
+     "for": {
+      "ko": "교통이 편하고 비교적 합리적.",
+      "en": "Good transport and better value."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "구시가지 광장 천문시계(정각마다 인형이 움직임).",
+      "en": "The Old Town astronomical clock (figures move on the hour)."
+     },
+     {
+      "t": "pm",
+      "ko": "카를교를 건너 말라 스트라나로.",
+      "en": "Across Charles Bridge into Malá Strana."
+     },
+     {
+      "t": "sunset",
+      "ko": "카를교 위의 노을.",
+      "en": "Sunset on Charles Bridge."
+     },
+     {
+      "t": "night",
+      "ko": "구시가지 야경.",
+      "en": "The Old Town at night.",
+      "c": 0
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "프라하성과 성 비투스 대성당.",
+      "en": "Prague Castle and St Vitus Cathedral."
+     },
+     {
+      "t": "pm",
+      "ko": "페트린 언덕 산책.",
+      "en": "A walk on Petřín Hill."
+     },
+     {
+      "t": "sunset",
+      "ko": "레트나 공원 비어가든에서 다리들 너머로 지는 해.",
+      "en": "Sunset over the bridges from the Letná beer garden."
+     },
+     {
+      "t": "night",
+      "ko": "전통 맥주 펍.",
+      "en": "A traditional beer hall."
+     }
+    ]
+   ]
+  },
+  "usa/new-york": {
+   "stay": [
+    {
+     "area": {
+      "ko": "미드타운",
+      "en": "Midtown"
+     },
+     "q": "Midtown Manhattan, New York",
+     "for": {
+      "ko": "타임스스퀘어·브로드웨이, 지하철이 편합니다.",
+      "en": "Times Square and Broadway, with easy subways."
+     }
+    },
+    {
+     "area": {
+      "ko": "로어 맨해튼",
+      "en": "Lower Manhattan"
+     },
+     "q": "Financial District, New York",
+     "for": {
+      "ko": "주말에 비교적 저렴, 자유의 여신상 페리가 가깝습니다.",
+      "en": "Cheaper at weekends; close to the Statue of Liberty ferry."
+     }
+    },
+    {
+     "area": {
+      "ko": "롱아일랜드시티",
+      "en": "Long Island City"
+     },
+     "q": "Long Island City, New York",
+     "for": {
+      "ko": "맨해튼 전망과 합리적인 가격, 지하철 한두 정거장.",
+      "en": "Manhattan views and better value, a stop or two away."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "페리로 자유의 여신상(예약).",
+      "en": "Ferry to the Statue of Liberty (booking needed).",
+      "c": 2
+     },
+     {
+      "t": "pm",
+      "ko": "9·11 메모리얼에서 브루클린 브리지 걸어서 건너기.",
+      "en": "The 9/11 Memorial, then walk across the Brooklyn Bridge.",
+      "c": 5
+     },
+     {
+      "t": "sunset",
+      "ko": "덤보 강변에서 맨해튼 노을.",
+      "en": "Manhattan sunset from the DUMBO waterfront.",
+      "c": 7
+     },
+     {
+      "t": "night",
+      "ko": "타임스스퀘어.",
+      "en": "Times Square.",
+      "c": 0
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "센트럴파크 산책.",
+      "en": "A walk in Central Park."
+     },
+     {
+      "t": "pm",
+      "ko": "메트로폴리탄 미술관이나 MoMA.",
+      "en": "The Met or MoMA."
+     },
+     {
+      "t": "sunset",
+      "ko": "전망대(톱 오브 더 록, 엠파이어 스테이트, 서밋)에서 노을.",
+      "en": "Sunset from an observation deck (Top of the Rock, Empire State or Summit)."
+     },
+     {
+      "t": "night",
+      "ko": "브로드웨이 뮤지컬.",
+      "en": "A Broadway show.",
+      "c": 8
+     }
+    ]
+   ]
+  },
+  "usa/san-francisco": {
+   "stay": [
+    {
+     "area": {
+      "ko": "유니언 스퀘어",
+      "en": "Union Square"
+     },
+     "q": "Union Square, San Francisco",
+     "for": {
+      "ko": "케이블카·쇼핑, 교통 중심(주변 일부 거리는 밤에 조심).",
+      "en": "Cable cars, shopping and transport (some nearby streets are rough at night)."
+     }
+    },
+    {
+     "area": {
+      "ko": "피셔맨스 워프",
+      "en": "Fisherman's Wharf"
+     },
+     "q": "Fisherman's Wharf, San Francisco",
+     "for": {
+      "ko": "가족 여행, 알카트라즈 페리 출발점.",
+      "en": "Family-friendly; Alcatraz ferries leave nearby."
+     }
+    },
+    {
+     "area": {
+      "ko": "노브힐",
+      "en": "Nob Hill"
+     },
+     "q": "Nob Hill, San Francisco",
+     "for": {
+      "ko": "언덕 위 조용한 호텔들, 케이블카 노선.",
+      "en": "Quiet hilltop hotels on the cable-car line."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "케이블카를 타고 피셔맨스 워프로.",
+      "en": "A cable car down to Fisherman's Wharf."
+     },
+     {
+      "t": "pm",
+      "ko": "알카트라즈 섬(예약 필수).",
+      "en": "Alcatraz Island (booking essential)."
+     },
+     {
+      "t": "sunset",
+      "ko": "크리시 필드에서 금문교. '오늘 보일까?'로 안개를 먼저 확인하세요.",
+      "en": "The Golden Gate from Crissy Field; check the visibility index for fog first.",
+      "c": 1
+     },
+     {
+      "t": "night",
+      "ko": "차이나타운과 노스비치.",
+      "en": "Chinatown and North Beach."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "금문교를 걸어서 건너기.",
+      "en": "Walk across the Golden Gate Bridge."
+     },
+     {
+      "t": "pm",
+      "ko": "페리로 소살리토.",
+      "en": "Ferry to Sausalito."
+     },
+     {
+      "t": "sunset",
+      "ko": "트윈 픽스에서 도시 전체 노을.",
+      "en": "Sunset over the whole city from Twin Peaks."
+     },
+     {
+      "t": "night",
+      "ko": "엠바카데로에서 불 켜진 베이브리지.",
+      "en": "The Bay Bridge lights from the Embarcadero.",
+      "c": 0
+     }
+    ]
+   ]
+  },
+  "australia/sydney": {
+   "stay": [
+    {
+     "area": {
+      "ko": "서큘러 키·더 록스",
+      "en": "Circular Quay & The Rocks"
+     },
+     "q": "The Rocks, Sydney",
+     "for": {
+      "ko": "오페라하우스와 하버 브리지 바로 앞, 페리 중심.",
+      "en": "Right by the Opera House and bridge; the ferry hub."
+     }
+    },
+    {
+     "area": {
+      "ko": "달링하버",
+      "en": "Darling Harbour"
+     },
+     "q": "Darling Harbour, Sydney",
+     "for": {
+      "ko": "가족 여행, 수족관과 식당가.",
+      "en": "Family-friendly, with the aquarium and restaurants."
+     }
+    },
+    {
+     "area": {
+      "ko": "본다이",
+      "en": "Bondi"
+     },
+     "q": "Bondi Beach, Sydney",
+     "for": {
+      "ko": "해변 생활, 해안 산책로.",
+      "en": "Beach life and the coastal walk."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "시드니 오페라하우스 투어.",
+      "en": "A tour of the Sydney Opera House."
+     },
+     {
+      "t": "pm",
+      "ko": "왕립 식물원에서 미세스 맥쿼리스 포인트까지.",
+      "en": "The Royal Botanic Garden to Mrs Macquarie's Chair."
+     },
+     {
+      "t": "sunset",
+      "ko": "하버 브리지 보행로에서 노을.",
+      "en": "Sunset from the Harbour Bridge walkway.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "서큘러 키의 항구 야경.",
+      "en": "Harbour lights at Circular Quay.",
+      "c": 0
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "본다이에서 쿠지까지 해안 산책로.",
+      "en": "The Bondi to Coogee coastal walk."
+     },
+     {
+      "t": "pm",
+      "ko": "페리로 맨리.",
+      "en": "Ferry to Manly."
+     },
+     {
+      "t": "sunset",
+      "ko": "돌아오는 페리에서 보는 오페라하우스.",
+      "en": "The Opera House from the ferry back."
+     },
+     {
+      "t": "night",
+      "ko": "달링하버에서 저녁.",
+      "en": "Dinner at Darling Harbour."
+     }
+    ]
+   ]
+  },
+  "japan/nara": {
+   "stay": [
+    {
+     "area": {
+      "ko": "긴테쓰 나라역 주변",
+      "en": "Around Kintetsu Nara Station"
+     },
+     "q": "Kintetsu Nara Station",
+     "for": {
+      "ko": "나라 공원까지 걸어서, 오사카·교토 열차가 바로 닿습니다.",
+      "en": "Walk to Nara Park, with direct trains to Osaka and Kyoto."
+     }
+    },
+    {
+     "area": {
+      "ko": "나라마치",
+      "en": "Naramachi"
+     },
+     "q": "Naramachi, Nara",
+     "for": {
+      "ko": "옛 상가 골목의 마치야 숙소와 조용한 저녁.",
+      "en": "Old merchant lanes, townhouse stays and quiet evenings."
+     }
+    },
+    {
+     "area": {
+      "ko": "JR 나라역 주변",
+      "en": "Around JR Nara Station"
+     },
+     "q": "JR Nara Station",
+     "for": {
+      "ko": "비교적 합리적인 가격, JR 패스로 이동하기 편합니다.",
+      "en": "Better value and easy with a JR Pass."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "나라 공원의 사슴과 고후쿠지 오층탑.",
+      "en": "The deer of Nara Park and Kofuku-ji pagoda."
+     },
+     {
+      "t": "pm",
+      "ko": "도다이지 대불전에서 가스가타이샤의 등롱 길로.",
+      "en": "Todai-ji's Great Buddha Hall, then the lantern paths of Kasuga Taisha."
+     },
+     {
+      "t": "sunset",
+      "ko": "도다이지 니가쓰도 테라스에서 나라 시내 노을(무료).",
+      "en": "Sunset over the city from the Nigatsu-do terrace at Todai-ji (free)."
+     },
+     {
+      "t": "night",
+      "ko": "나라마치 골목에서 저녁.",
+      "en": "Dinner in the lanes of Naramachi."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "사쿠라이의 단잔 신사(단풍 명소, 사쿠라이역에서 버스).",
+      "en": "Tanzan Shrine in Sakurai, famous for autumn colour (bus from Sakurai Station).",
+      "c": 0
+     },
+     {
+      "t": "pm",
+      "ko": "꽃의 절로 불리는 하세데라.",
+      "en": "Hase-dera, the \"temple of flowers\"."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "오사카",
+     "en": "Osaka",
+     "h": "#japan/osaka"
+    },
+    {
+     "ko": "교토",
+     "en": "Kyoto",
+     "h": "#japan/kyoto"
+    }
+   ]
+  },
+  "japan/miyajima": {
+   "stay": [
+    {
+     "area": {
+      "ko": "미야지마 섬",
+      "en": "On Miyajima"
+     },
+     "q": "Miyajima",
+     "for": {
+      "ko": "당일 관광객이 떠난 뒤 조용한 섬과 료칸.",
+      "en": "A quiet island and ryokan once the day-trippers leave."
+     }
+    },
+    {
+     "area": {
+      "ko": "히로시마역 주변",
+      "en": "Around Hiroshima Station"
+     },
+     "q": "Hiroshima Station",
+     "for": {
+      "ko": "신칸센과 시내 교통이 편합니다.",
+      "en": "Bullet trains and city transport."
+     }
+    },
+    {
+     "area": {
+      "ko": "평화기념공원 주변",
+      "en": "Near the Peace Park"
+     },
+     "q": "Peace Memorial Park, Hiroshima",
+     "for": {
+      "ko": "시내 명소를 걸어서, 미야지마행 고속선도 있습니다.",
+      "en": "Walk to the city sights; fast boats run to Miyajima."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "히로시마 평화기념공원과 원폭 돔.",
+      "en": "Hiroshima Peace Memorial Park and the Atomic Bomb Dome."
+     },
+     {
+      "t": "pm",
+      "ko": "평화기념자료관, 점심은 히로시마식 오코노미야키.",
+      "en": "The Peace Memorial Museum, with Hiroshima-style okonomiyaki for lunch."
+     },
+     {
+      "t": "sunset",
+      "ko": "페리로 미야지마. 이쓰쿠시마 신사의 바다 위 오도리이(만조에는 물에 뜬 듯, 간조에는 걸어서 다가갈 수 있음).",
+      "en": "Ferry to Miyajima and the floating torii of Itsukushima Shrine (it stands in water at high tide; you can walk to it at low tide).",
+      "c": 1
+     },
+     {
+      "t": "night",
+      "ko": "불 켜진 오도리이와 사슴이 다니는 섬 산책.",
+      "en": "The torii lit up, and a stroll among the island's deer."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "로프웨이로 미센산 전망대.",
+      "en": "The ropeway up Mt. Misen."
+     },
+     {
+      "t": "pm",
+      "ko": "오모테산도 상점가의 모미지 만주와 구운 굴.",
+      "en": "Momiji manju and grilled oysters on Omotesando shopping street.",
+      "c": 0
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "오사카",
+     "en": "Osaka",
+     "h": "#japan/osaka"
+    }
+   ]
+  },
+  "japan/okinawa": {
+   "stay": [
+    {
+     "area": {
+      "ko": "나하 국제거리 주변",
+      "en": "Naha, Kokusai-dori"
+     },
+     "q": "Kokusai Dori, Naha",
+     "for": {
+      "ko": "공항이 가깝고 모노레일·식당이 편합니다.",
+      "en": "Close to the airport, with the monorail and plenty to eat."
+     }
+    },
+    {
+     "area": {
+      "ko": "온나 해변 리조트",
+      "en": "Onna beach resorts"
+     },
+     "q": "Onna, Okinawa",
+     "for": {
+      "ko": "바다 앞 리조트, 렌터카 여행의 중간 지점.",
+      "en": "Seafront resorts, midway up the island by car."
+     }
+    },
+    {
+     "area": {
+      "ko": "차탄 아메리칸 빌리지",
+      "en": "Chatan, American Village"
+     },
+     "q": "Chatan, Okinawa",
+     "for": {
+      "ko": "쇼핑·식당과 해변 노을.",
+      "en": "Shops, restaurants and beach sunsets."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "슈리성(2019년 화재 뒤 복원 공사 중이라 공개 범위를 확인하세요).",
+      "en": "Shuri Castle (being rebuilt after the 2019 fire; check what is open)."
+     },
+     {
+      "t": "pm",
+      "ko": "국제거리와 마키시 공설시장.",
+      "en": "Kokusai-dori and Makishi Public Market.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "나미노우에 해변.",
+      "en": "Naminoue Beach."
+     },
+     {
+      "t": "night",
+      "ko": "국제거리에서 오키나와 요리와 민요 라이브.",
+      "en": "Okinawan food and folk music on Kokusai-dori."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "렌터카로 츄라우미 수족관(나하에서 차로 약 2시간).",
+      "en": "Drive to the Churaumi Aquarium (about 2 hours from Naha)."
+     },
+     {
+      "t": "pm",
+      "ko": "고우리 대교와 고우리섬 해변.",
+      "en": "The Kouri Bridge and Kouri Island beaches."
+     },
+     {
+      "t": "sunset",
+      "ko": "온나의 만자모 절벽.",
+      "en": "The Manzamo cliffs in Onna."
+     },
+     {
+      "t": "night",
+      "ko": "차탄 아메리칸 빌리지.",
+      "en": "American Village in Chatan."
+     }
+    ]
+   ]
+  },
+  "japan/hakone": {
+   "stay": [
+    {
+     "area": {
+      "ko": "하코네유모토",
+      "en": "Hakone-Yumoto"
+     },
+     "q": "Hakone Yumoto",
+     "for": {
+      "ko": "온천 마을 입구, 도쿄에서 오는 열차의 종점.",
+      "en": "The hot-spring gateway, where trains from Tokyo arrive."
+     }
+    },
+    {
+     "area": {
+      "ko": "고라",
+      "en": "Gora"
+     },
+     "q": "Gora, Hakone",
+     "for": {
+      "ko": "등산열차·케이블카 사이의 조용한 료칸.",
+      "en": "Quiet ryokan between the mountain railway and the cable car."
+     }
+    },
+    {
+     "area": {
+      "ko": "아시노코 호숫가",
+      "en": "Lake Ashi"
+     },
+     "q": "Lake Ashi, Hakone",
+     "for": {
+      "ko": "호수와 후지산 전망.",
+      "en": "Lake and Mt. Fuji views."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "하코네 등산열차를 타고 고라로.",
+      "en": "The Hakone Tozan mountain railway up to Gora."
+     },
+     {
+      "t": "pm",
+      "ko": "로프웨이로 오와쿠다니(화산 활동에 따라 운행이 멈출 수 있음).",
+      "en": "The ropeway to Owakudani (may stop when volcanic activity rises)."
+     },
+     {
+      "t": "sunset",
+      "ko": "아시노코 해적선 유람선과 물 위의 하코네 신사 도리이.",
+      "en": "A pirate-ship cruise on Lake Ashi and Hakone Shrine's lakeside torii.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "료칸 온천.",
+      "en": "Your ryokan's hot spring."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "짓코쿠 고개에서 후지산 전망.",
+      "en": "Mt. Fuji views from Jukkoku Pass.",
+      "c": 1
+     },
+     {
+      "t": "pm",
+      "ko": "하코네 조각의 숲 미술관.",
+      "en": "The Hakone Open-Air Museum."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "후지산·가와구치코",
+     "en": "Mt. Fuji & Lake Kawaguchi",
+     "h": "#japan/fuji"
+    },
+    {
+     "ko": "도쿄",
+     "en": "Tokyo",
+     "h": "#japan/tokyo"
+    }
+   ]
+  },
+  "japan/shonan": {
+   "stay": [
+    {
+     "area": {
+      "ko": "가마쿠라역 주변",
+      "en": "Around Kamakura Station"
+     },
+     "q": "Kamakura Station",
+     "for": {
+      "ko": "절과 신사를 걸어서, 도쿄 열차가 편합니다.",
+      "en": "Walk to temples and shrines; easy trains to Tokyo."
+     }
+    },
+    {
+     "area": {
+      "ko": "에노시마·가타세",
+      "en": "Enoshima & Katase"
+     },
+     "q": "Enoshima, Fujisawa",
+     "for": {
+      "ko": "바다와 섬, 서핑 해변.",
+      "en": "The sea, the island and surf beaches."
+     }
+    },
+    {
+     "area": {
+      "ko": "즈시·하야마",
+      "en": "Zushi & Hayama"
+     },
+     "q": "Hayama, Kanagawa",
+     "for": {
+      "ko": "조용한 해변과 후지산 노을.",
+      "en": "Quiet beaches and Fuji sunsets."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "가마쿠라 대불(고토쿠인).",
+      "en": "The Great Buddha of Kamakura (Kotoku-in)."
+     },
+     {
+      "t": "pm",
+      "ko": "하세데라에서 에노덴 열차를 타고 에노시마로.",
+      "en": "Hase-dera, then the little Enoden train to Enoshima."
+     },
+     {
+      "t": "sunset",
+      "ko": "하야마·에노시마 해변에서 후지산 너머로 지는 해(맑은 겨울날).",
+      "en": "Sunset behind Mt. Fuji from the Hayama or Enoshima shore (clear winter days).",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "에노시마 시캔들 전망대 조명.",
+      "en": "The Enoshima Sea Candle lit up."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "도쿄",
+     "en": "Tokyo",
+     "h": "#japan/tokyo"
+    },
+    {
+     "ko": "하코네",
+     "en": "Hakone",
+     "h": "#japan/hakone"
+    }
+   ]
+  },
+  "korea/pohang": {
+   "stay": [
+    {
+     "area": {
+      "ko": "영일대 해수욕장",
+      "en": "Yeongildae Beach"
+     },
+     "q": "Yeongildae Beach, Pohang",
+     "for": {
+      "ko": "해변 산책과 야경, 식당이 많습니다.",
+      "en": "Beach walks, night views and restaurants."
+     }
+    },
+    {
+     "area": {
+      "ko": "구룡포",
+      "en": "Guryongpo"
+     },
+     "q": "Guryongpo, Pohang",
+     "for": {
+      "ko": "호미곶 일출과 항구 마을.",
+      "en": "Close to Homigot for sunrise; a fishing harbour town."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "호미곶 해맞이광장의 '상생의 손' 일출.",
+      "en": "Sunrise at the Hand of Harmony, Homigot.",
+      "c": 0
+     },
+     {
+      "t": "pm",
+      "ko": "구룡포 근대문화역사거리(겨울엔 과메기).",
+      "en": "Guryongpo's historic street (with gwamegi in winter)."
+     },
+     {
+      "t": "sunset",
+      "ko": "환호공원의 걷는 조형물 스페이스워크.",
+      "en": "Space Walk, the walkable sculpture in Hwanho Park."
+     },
+     {
+      "t": "night",
+      "ko": "영일대 해수욕장과 영일대 야경.",
+      "en": "Yeongildae Beach and its pavilion at night."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "경주(차로 약 40분)",
+     "en": "Gyeongju (about 40 minutes by car)"
+    },
+    {
+     "ko": "부산",
+     "en": "Busan",
+     "h": "#korea/busan"
+    }
+   ]
+  },
+  "korea/gangneung": {
+   "stay": [
+    {
+     "area": {
+      "ko": "경포·강문 해변",
+      "en": "Gyeongpo & Gangmun beaches"
+     },
+     "q": "Gyeongpo, Gangneung",
+     "for": {
+      "ko": "바다 전망 숙소와 해변 산책.",
+      "en": "Sea-view stays and beach walks."
+     }
+    },
+    {
+     "area": {
+      "ko": "강릉역 주변",
+      "en": "Around Gangneung Station"
+     },
+     "q": "Gangneung Station",
+     "for": {
+      "ko": "KTX로 오가기 편하고 시장이 가깝습니다.",
+      "en": "Handy for the KTX, close to the market."
+     }
+    },
+    {
+     "area": {
+      "ko": "안목 커피거리",
+      "en": "Anmok coffee street"
+     },
+     "q": "Anmok Beach, Gangneung",
+     "for": {
+      "ko": "바다 앞 카페 거리.",
+      "en": "Seafront cafés."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "경포호와 경포대.",
+      "en": "Gyeongpo Lake and Gyeongpodae pavilion."
+     },
+     {
+      "t": "pm",
+      "ko": "오죽헌과 강릉 중앙시장.",
+      "en": "Ojukheon and Gangneung Central Market."
+     },
+     {
+      "t": "sunset",
+      "ko": "안목해변 커피거리.",
+      "en": "Anmok Beach coffee street."
+     },
+     {
+      "t": "night",
+      "ko": "강문해변 산책.",
+      "en": "An evening walk on Gangmun Beach.",
+      "c": 0
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "정동진 일출(기차역 바로 앞 바다).",
+      "en": "Sunrise at Jeongdongjin, right by the station."
+     },
+     {
+      "t": "pm",
+      "ko": "주문진 수산시장.",
+      "en": "Jumunjin fish market."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "서울",
+     "en": "Seoul",
+     "h": "#korea/seoul"
+    }
+   ]
+  },
+  "korea/daejeon": {
+   "stay": [
+    {
+     "area": {
+      "ko": "유성온천",
+      "en": "Yuseong hot springs"
+     },
+     "q": "Yuseong, Daejeon",
+     "for": {
+      "ko": "온천 호텔, 엑스포공원과 가깝습니다.",
+      "en": "Hot-spring hotels near Expo Park."
+     }
+    },
+    {
+     "area": {
+      "ko": "둔산동",
+      "en": "Dunsan-dong"
+     },
+     "q": "Dunsan, Daejeon",
+     "for": {
+      "ko": "식당과 쇼핑, 지하철이 편합니다.",
+      "en": "Restaurants, shops and the subway."
+     }
+    },
+    {
+     "area": {
+      "ko": "대전역·은행동",
+      "en": "Daejeon Station & Eunhaeng-dong"
+     },
+     "q": "Daejeon Station",
+     "for": {
+      "ko": "KTX와 원도심 빵집 거리.",
+      "en": "The KTX and the old-town bakery streets."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "국립중앙과학관.",
+      "en": "The National Science Museum."
+     },
+     {
+      "t": "pm",
+      "ko": "엑스포과학공원 한빛탑.",
+      "en": "Hanbit Tower in Expo Science Park.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "갑천 엑스포다리.",
+      "en": "The Expo Bridge over the Gapcheon."
+     },
+     {
+      "t": "night",
+      "ko": "은행동 원도심과 유명 빵집.",
+      "en": "The old town of Eunhaeng-dong and its famous bakery."
+     }
+    ]
+   ]
+  },
+  "taiwan/taoyuan": {
+   "stay": [
+    {
+     "area": {
+      "ko": "중리",
+      "en": "Zhongli"
+     },
+     "q": "Zhongli, Taoyuan",
+     "for": {
+      "ko": "고속철·기차역과 야시장.",
+      "en": "High-speed rail, trains and a night market."
+     }
+    },
+    {
+     "area": {
+      "ko": "타오위안 공항 주변",
+      "en": "Near Taoyuan Airport"
+     },
+     "q": "Taoyuan International Airport",
+     "for": {
+      "ko": "이른 비행기 전날 묵기 좋습니다.",
+      "en": "Good the night before an early flight."
+     }
+    },
+    {
+     "area": {
+      "ko": "다시",
+      "en": "Daxi"
+     },
+     "q": "Daxi, Taoyuan",
+     "for": {
+      "ko": "옛거리와 산으로 가는 길목.",
+      "en": "The old street and the road into the mountains."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "다시 옛거리와 다시 다리.",
+      "en": "Daxi Old Street and Daxi Bridge.",
+      "c": 0
+     },
+     {
+      "t": "pm",
+      "ko": "츠후 조각공원.",
+      "en": "Cihu Memorial Sculpture Park.",
+      "c": 2
+     },
+     {
+      "t": "sunset",
+      "ko": "스먼 댐 호수.",
+      "en": "Shimen Reservoir.",
+      "c": 3
+     },
+     {
+      "t": "night",
+      "ko": "중리 관광 야시장.",
+      "en": "Zhongli Tourist Night Market."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "샤오우라이 스카이워크(산길, 차나 투어로).",
+      "en": "Xiao Wulai Skywalk (mountain roads; go by car or tour).",
+      "c": 4
+     },
+     {
+      "t": "pm",
+      "ko": "라라산 거목 숲.",
+      "en": "The giant trees of Lalashan.",
+      "c": 5
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "타이베이",
+     "en": "Taipei",
+     "h": "#taiwan/taipei"
+    }
+   ]
+  },
+  "thailand/koh-samui": {
+   "stay": [
+    {
+     "area": {
+      "ko": "차웽",
+      "en": "Chaweng"
+     },
+     "q": "Chaweng, Koh Samui",
+     "for": {
+      "ko": "가장 번화한 해변, 밤 문화.",
+      "en": "The busiest beach, with nightlife."
+     }
+    },
+    {
+     "area": {
+      "ko": "라마이",
+      "en": "Lamai"
+     },
+     "q": "Lamai, Koh Samui",
+     "for": {
+      "ko": "조금 더 조용한 긴 해변.",
+      "en": "A long, slightly quieter beach."
+     }
+    },
+    {
+     "area": {
+      "ko": "보풋",
+      "en": "Bophut"
+     },
+     "q": "Bophut, Koh Samui",
+     "for": {
+      "ko": "피셔맨스 빌리지의 운치 있는 거리.",
+      "en": "The charming Fisherman's Village."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "빅 부다 사원(어깨·무릎 가리기).",
+      "en": "The Big Buddha temple (cover shoulders and knees).",
+      "c": 3
+     },
+     {
+      "t": "pm",
+      "ko": "차웽 해변.",
+      "en": "Chaweng Beach."
+     },
+     {
+      "t": "sunset",
+      "ko": "보풋 피셔맨스 빌리지(금요일엔 워킹 스트리트 야시장).",
+      "en": "Bophut Fisherman's Village (walking-street market on Fridays).",
+      "c": 2
+     },
+     {
+      "t": "night",
+      "ko": "차웽의 밤거리.",
+      "en": "Chaweng after dark.",
+      "c": 5
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "앙통 해양국립공원 보트 투어(종일).",
+      "en": "A boat tour of Ang Thong Marine National Park (full day)."
+     },
+     {
+      "t": "sunset",
+      "ko": "라마이 해변.",
+      "en": "Lamai Beach.",
+      "c": 4
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "코팡안(배)",
+     "en": "Koh Phangan (by boat)",
+     "h": "#thailand/koh-phangan"
+    }
+   ]
+  },
+  "thailand/koh-phangan": {
+   "stay": [
+    {
+     "area": {
+      "ko": "하드린",
+      "en": "Haad Rin"
+     },
+     "q": "Haad Rin, Koh Phangan",
+     "for": {
+      "ko": "풀문 파티 해변, 밤이 시끄럽습니다.",
+      "en": "The Full Moon Party beach; noisy at night."
+     }
+    },
+    {
+     "area": {
+      "ko": "통나이판",
+      "en": "Thong Nai Pan"
+     },
+     "q": "Thong Nai Pan, Koh Phangan",
+     "for": {
+      "ko": "조용한 북동쪽 만.",
+      "en": "Quiet bays in the north-east."
+     }
+    },
+    {
+     "area": {
+      "ko": "스리타누",
+      "en": "Srithanu"
+     },
+     "q": "Srithanu, Koh Phangan",
+     "for": {
+      "ko": "요가와 서쪽 노을.",
+      "en": "Yoga retreats and west-facing sunsets."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "보틀 비치 같은 한적한 해변.",
+      "en": "A quiet beach such as Bottle Beach."
+     },
+     {
+      "t": "pm",
+      "ko": "섬 안쪽 폭포(판 폭포).",
+      "en": "An inland waterfall such as Phaeng."
+     },
+     {
+      "t": "sunset",
+      "ko": "서쪽 해변(스리타누, 하드야오)에서 노을.",
+      "en": "Sunset from the west coast (Srithanu or Haad Yao).",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "보름 무렵이면 하드린 풀문 파티(날짜 확인).",
+      "en": "The Full Moon Party at Haad Rin around the full moon (check dates)."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "코사무이(배)",
+     "en": "Koh Samui (by boat)",
+     "h": "#thailand/koh-samui"
+    }
+   ]
+  },
+  "israel/jerusalem": {
+   "stay": [
+    {
+     "area": {
+      "ko": "구시가지",
+      "en": "Old City"
+     },
+     "q": "Old City, Jerusalem",
+     "for": {
+      "ko": "성지 한가운데, 골목 숙소.",
+      "en": "In the middle of the holy sites."
+     }
+    },
+    {
+     "area": {
+      "ko": "마밀라·시내 중심",
+      "en": "Mamilla & City Centre"
+     },
+     "q": "Mamilla, Jerusalem",
+     "for": {
+      "ko": "구시가지 바로 앞, 식당이 많습니다.",
+      "en": "Just outside the Old City, with many restaurants."
+     }
+    },
+    {
+     "area": {
+      "ko": "저먼 콜로니",
+      "en": "German Colony"
+     },
+     "q": "German Colony, Jerusalem",
+     "for": {
+      "ko": "조용한 동네와 카페.",
+      "en": "A quiet neighbourhood with cafés."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "통곡의 벽(단정한 복장).",
+      "en": "The Western Wall (dress modestly).",
+      "c": 0
+     },
+     {
+      "t": "pm",
+      "ko": "성묘교회와 비아 돌로로사.",
+      "en": "The Church of the Holy Sepulchre and the Via Dolorosa."
+     },
+     {
+      "t": "sunset",
+      "ko": "올리브산 전망대에서 구시가지.",
+      "en": "The Old City from the Mount of Olives."
+     },
+     {
+      "t": "night",
+      "ko": "마하네 예후다 시장의 저녁.",
+      "en": "Evening at Mahane Yehuda market."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "야드 바셈(홀로코스트 기념관).",
+      "en": "Yad Vashem, the Holocaust memorial."
+     },
+     {
+      "t": "pm",
+      "ko": "이스라엘 박물관(사해 사본).",
+      "en": "The Israel Museum (the Dead Sea Scrolls)."
+     },
+     {
+      "t": "night",
+      "ko": "다윗의 탑 야간 조명 쇼.",
+      "en": "The night show at the Tower of David."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "사해와 마사다",
+     "en": "The Dead Sea and Masada"
+    }
+   ]
+  },
+  "uk/weymouth": {
+   "stay": [
+    {
+     "area": {
+      "ko": "웨이머스 해변 앞",
+      "en": "Weymouth seafront"
+     },
+     "q": "Weymouth",
+     "for": {
+      "ko": "모래 해변과 항구, 기차역이 가깝습니다.",
+      "en": "Sandy beach, harbour and the railway station."
+     }
+    },
+    {
+     "area": {
+      "ko": "라임 레지스",
+      "en": "Lyme Regis"
+     },
+     "q": "Lyme Regis",
+     "for": {
+      "ko": "화석 해변의 작은 항구 마을.",
+      "en": "A small harbour town on the fossil coast."
+     }
+    },
+    {
+     "area": {
+      "ko": "도체스터",
+      "en": "Dorchester"
+     },
+     "q": "Dorchester, Dorset",
+     "for": {
+      "ko": "내륙의 옛 시장 도시, 해안 여러 곳으로 이동하기 좋습니다.",
+      "en": "An old market town, central for the coast."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "웨이머스 해변과 옛 항구.",
+      "en": "Weymouth beach and the old harbour.",
+      "c": 0
+     },
+     {
+      "t": "pm",
+      "ko": "포틀랜드 섬과 체실 비치의 긴 자갈 둑.",
+      "en": "The Isle of Portland and the long shingle bank of Chesil Beach.",
+      "c": 1
+     },
+     {
+      "t": "sunset",
+      "ko": "체실 비치에서 지는 해.",
+      "en": "Sunset on Chesil Beach.",
+      "c": 1
+     },
+     {
+      "t": "night",
+      "ko": "항구 펍에서 피시 앤 칩스.",
+      "en": "Fish and chips at a harbour pub."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "더들 도어의 바위 아치와 러울워스 코브.",
+      "en": "The rock arch of Durdle Door and Lulworth Cove."
+     },
+     {
+      "t": "pm",
+      "ko": "라임 레지스 해변에서 화석 찾기(물때 확인).",
+      "en": "Fossil hunting on the beach at Lyme Regis (check the tides).",
+      "c": 2
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "본머스·풀",
+     "en": "Bournemouth & Poole",
+     "h": "#uk/bournemouth"
+    }
+   ]
+  },
+  "uk/bournemouth": {
+   "stay": [
+    {
+     "area": {
+      "ko": "본머스 시내·부두",
+      "en": "Bournemouth centre & pier"
+     },
+     "q": "Bournemouth",
+     "for": {
+      "ko": "해변 산책로와 식당, 기차역.",
+      "en": "The promenade, restaurants and the station."
+     }
+    },
+    {
+     "area": {
+      "ko": "보스콤",
+      "en": "Boscombe"
+     },
+     "q": "Boscombe, Bournemouth",
+     "for": {
+      "ko": "조금 더 조용한 해변과 부두.",
+      "en": "A quieter beach and pier."
+     }
+    },
+    {
+     "area": {
+      "ko": "샌드뱅크스(풀)",
+      "en": "Sandbanks (Poole)"
+     },
+     "q": "Sandbanks, Poole",
+     "for": {
+      "ko": "고급 해변 반도.",
+      "en": "An upmarket beach peninsula."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "본머스 해변 산책로.",
+      "en": "The Bournemouth promenade."
+     },
+     {
+      "t": "pm",
+      "ko": "풀 부두와 샌드뱅크스, 체인 페리로 스터드랜드.",
+      "en": "Poole Quay and Sandbanks, then the chain ferry to Studland.",
+      "c": 1
+     },
+     {
+      "t": "sunset",
+      "ko": "보스콤 부두.",
+      "en": "Boscombe Pier.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "본머스 시내.",
+      "en": "Bournemouth town centre."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "스터드랜드에서 올드 해리 록스까지 절벽길.",
+      "en": "The cliff path from Studland to Old Harry Rocks."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "웨이머스·쥬라기 해안",
+     "en": "Weymouth & the Jurassic Coast",
+     "h": "#uk/weymouth"
+    },
+    {
+     "ko": "런던(열차 약 2시간)",
+     "en": "London (about 2 hours by train)",
+     "h": "#uk/london"
+    }
+   ]
+  },
+  "ireland/dublin": {
+   "stay": [
+    {
+     "area": {
+      "ko": "템플 바",
+      "en": "Temple Bar"
+     },
+     "q": "Temple Bar, Dublin",
+     "for": {
+      "ko": "펍과 음악 한가운데(밤에는 시끄러움).",
+      "en": "In the middle of the pubs and music (noisy at night)."
+     }
+    },
+    {
+     "area": {
+      "ko": "세인트 스티븐스 그린 주변",
+      "en": "St Stephen's Green"
+     },
+     "q": "St Stephen's Green, Dublin",
+     "for": {
+      "ko": "공원과 쇼핑 거리, 조금 더 차분합니다.",
+      "en": "Park and shops, a little calmer."
+     }
+    },
+    {
+     "area": {
+      "ko": "스미스필드",
+      "en": "Smithfield"
+     },
+     "q": "Smithfield, Dublin",
+     "for": {
+      "ko": "비교적 합리적, 기네스 스토어하우스가 가깝습니다.",
+      "en": "Better value, near the Guinness Storehouse."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "트리니티 칼리지 도서관과 켈스의 서.",
+      "en": "Trinity College Library and the Book of Kells."
+     },
+     {
+      "t": "pm",
+      "ko": "그래프턴 거리에서 세인트 스티븐스 그린까지.",
+      "en": "Grafton Street to St Stephen's Green."
+     },
+     {
+      "t": "sunset",
+      "ko": "하페니 다리와 리피강.",
+      "en": "The Ha'penny Bridge over the Liffey.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "템플 바 펍의 아일랜드 음악.",
+      "en": "Irish music in a Temple Bar pub."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "기네스 스토어하우스.",
+      "en": "The Guinness Storehouse."
+     },
+     {
+      "t": "pm",
+      "ko": "킬메이넘 감옥(예약).",
+      "en": "Kilmainham Gaol (booking needed)."
+     },
+     {
+      "t": "sunset",
+      "ko": "다트 열차로 호스 항구와 절벽길.",
+      "en": "The DART train to Howth harbour and cliff path."
+     }
+    ]
+   ]
+  },
+  "france/cannes": {
+   "stay": [
+    {
+     "area": {
+      "ko": "크루아제트 거리",
+      "en": "La Croisette"
+     },
+     "q": "La Croisette, Cannes",
+     "for": {
+      "ko": "해변 호텔과 영화제 거리.",
+      "en": "Beachfront hotels on the festival boulevard."
+     }
+    },
+    {
+     "area": {
+      "ko": "르 쉬케",
+      "en": "Le Suquet"
+     },
+     "q": "Le Suquet, Cannes",
+     "for": {
+      "ko": "언덕 위 구시가지.",
+      "en": "The old town on the hill."
+     }
+    },
+    {
+     "area": {
+      "ko": "기차역 주변",
+      "en": "Near the station"
+     },
+     "q": "Cannes train station",
+     "for": {
+      "ko": "니스·앙티브 기차 이동이 편합니다.",
+      "en": "Easy trains to Nice and Antibes."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "크루아제트 산책로와 영화제 궁전.",
+      "en": "La Croisette and the Palais des Festivals."
+     },
+     {
+      "t": "pm",
+      "ko": "구항 서쪽 해변.",
+      "en": "The beaches west of the old port.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "르 쉬케 언덕에서 바다 노을.",
+      "en": "Sunset over the sea from Le Suquet."
+     },
+     {
+      "t": "night",
+      "ko": "구항 식당가.",
+      "en": "Restaurants by the old port."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "배로 레랭 제도의 생트마르그리트 섬.",
+      "en": "Boat to Île Sainte-Marguerite in the Lérins Islands."
+     },
+     {
+      "t": "pm",
+      "ko": "섬 숲길과 바닷가 산책.",
+      "en": "Forest and shoreline paths on the island."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "니스",
+     "en": "Nice"
+    },
+    {
+     "ko": "앙티브",
+     "en": "Antibes"
+    },
+    {
+     "ko": "향수 마을 그라스",
+     "en": "Grasse, the perfume town"
+    }
+   ]
+  },
+  "france/saint-malo": {
+   "stay": [
+    {
+     "area": {
+      "ko": "성벽 안 구시가지",
+      "en": "Intra-Muros"
+     },
+     "q": "Intra Muros, Saint-Malo",
+     "for": {
+      "ko": "성벽과 해변을 걸어서.",
+      "en": "Walk the ramparts and beaches."
+     }
+    },
+    {
+     "area": {
+      "ko": "시용 해변",
+      "en": "Le Sillon"
+     },
+     "q": "Sillon, Saint-Malo",
+     "for": {
+      "ko": "긴 해변 앞 숙소.",
+      "en": "Hotels on the long beach."
+     }
+    },
+    {
+     "area": {
+      "ko": "디나르",
+      "en": "Dinard"
+     },
+     "q": "Dinard",
+     "for": {
+      "ko": "강 건너 우아한 해변 휴양지.",
+      "en": "An elegant resort across the estuary."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "구시가지 성벽길 한 바퀴.",
+      "en": "A loop of the ramparts."
+     },
+     {
+      "t": "pm",
+      "ko": "썰물 때 걸어서 그랑베 섬(밀물 시간을 꼭 확인).",
+      "en": "Walk to Grand Bé island at low tide (always check the tide times)."
+     },
+     {
+      "t": "sunset",
+      "ko": "시용 해변.",
+      "en": "Sillon beach.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "갈레트와 크레프, 시드르.",
+      "en": "Galettes, crêpes and cider."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "몽생미셸(차로 약 1시간)",
+     "en": "Mont-Saint-Michel (about an hour by car)"
+    },
+    {
+     "ko": "굴 마을 캉칼",
+     "en": "Cancale, for oysters"
+    }
+   ]
+  },
+  "france/lourdes": {
+   "stay": [
+    {
+     "area": {
+      "ko": "성지 주변",
+      "en": "Near the Sanctuary"
+     },
+     "q": "Lourdes",
+     "for": {
+      "ko": "성지와 촛불 행렬을 걸어서.",
+      "en": "Walk to the Sanctuary and the evening procession."
+     }
+    },
+    {
+     "area": {
+      "ko": "기차역 주변",
+      "en": "Near the station"
+     },
+     "q": "Lourdes train station",
+     "for": {
+      "ko": "기차로 오가기 편합니다.",
+      "en": "Handy for trains."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "성모 발현 동굴(마사비엘).",
+      "en": "The Grotto of Massabielle.",
+      "c": 0
+     },
+     {
+      "t": "pm",
+      "ko": "대성당들과 가브 강변.",
+      "en": "The basilicas and the Gave river."
+     },
+     {
+      "t": "night",
+      "ko": "촛불 행렬(보통 4~10월 매일 밤).",
+      "en": "The torchlight procession (nightly, usually April to October)."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "피레네의 가바르니 권곡",
+     "en": "Cirque de Gavarnie in the Pyrenees"
+    },
+    {
+     "ko": "피크 뒤 미디 천문대",
+     "en": "Pic du Midi observatory"
+    }
+   ]
+  },
+  "spain/costa-brava": {
+   "stay": [
+    {
+     "area": {
+      "ko": "타마리우 등 작은 만 마을",
+      "en": "Tamariu and the small coves"
+     },
+     "q": "Tamariu",
+     "for": {
+      "ko": "맑은 물의 조용한 만.",
+      "en": "Quiet coves with clear water."
+     }
+    },
+    {
+     "area": {
+      "ko": "팔라프루젤",
+      "en": "Palafrugell"
+     },
+     "q": "Palafrugell",
+     "for": {
+      "ko": "해안 마을들의 중심.",
+      "en": "The hub for the coastal villages."
+     }
+    },
+    {
+     "area": {
+      "ko": "지로나",
+      "en": "Girona"
+     },
+     "q": "Girona",
+     "for": {
+      "ko": "중세 도시, 바르셀로나 고속철.",
+      "en": "A medieval city with high-speed trains to Barcelona."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "칼레야 데 팔라프루젤의 하얀 어촌.",
+      "en": "The white fishing village of Calella de Palafrugell."
+     },
+     {
+      "t": "pm",
+      "ko": "해안 절벽길(카미 데 론다).",
+      "en": "The cliff-top coast path (Camí de Ronda)."
+     },
+     {
+      "t": "sunset",
+      "ko": "타마리우 만.",
+      "en": "The cove at Tamariu.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "바닷가 해산물 저녁.",
+      "en": "Seafood by the sea."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "지로나 구시가지와 성벽.",
+      "en": "Girona's old town and walls."
+     },
+     {
+      "t": "pm",
+      "ko": "피게레스의 달리 극장박물관.",
+      "en": "The Dalí Theatre-Museum in Figueres."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "바르셀로나",
+     "en": "Barcelona"
+    }
+   ]
+  },
+  "spain/mallorca": {
+   "stay": [
+    {
+     "area": {
+      "ko": "팔마 구시가지",
+      "en": "Palma old town"
+     },
+     "q": "Palma Old Town",
+     "for": {
+      "ko": "대성당과 식당가, 공항이 가깝습니다.",
+      "en": "Cathedral, restaurants and the airport nearby."
+     }
+    },
+    {
+     "area": {
+      "ko": "소예르",
+      "en": "Sóller"
+     },
+     "q": "Soller, Mallorca",
+     "for": {
+      "ko": "산과 항구, 옛 열차.",
+      "en": "Mountains, a harbour and a vintage train."
+     }
+    },
+    {
+     "area": {
+      "ko": "알쿠디아",
+      "en": "Alcúdia"
+     },
+     "q": "Alcudia, Mallorca",
+     "for": {
+      "ko": "얕고 긴 가족 해변.",
+      "en": "Long, shallow family beaches."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "팔마 대성당(라 세우).",
+      "en": "Palma Cathedral (La Seu)."
+     },
+     {
+      "t": "pm",
+      "ko": "구시가지 골목과 벨베르 성.",
+      "en": "The old-town lanes and Bellver Castle."
+     },
+     {
+      "t": "sunset",
+      "ko": "팔마 항구 산책로.",
+      "en": "The Palma harbour promenade."
+     },
+     {
+      "t": "night",
+      "ko": "산타 카탈리나 동네.",
+      "en": "The Santa Catalina neighbourhood."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "옛 나무 열차로 팔마에서 소예르까지.",
+      "en": "The vintage wooden train from Palma to Sóller."
+     },
+     {
+      "t": "pm",
+      "ko": "포트 데 소예르 항구.",
+      "en": "Port de Sóller."
+     },
+     {
+      "t": "sunset",
+      "ko": "해변에서 노을.",
+      "en": "Sunset on the beach.",
+      "c": 0
+     }
+    ]
+   ]
+  },
+  "italy/florence": {
+   "stay": [
+    {
+     "area": {
+      "ko": "두오모 주변",
+      "en": "Around the Duomo"
+     },
+     "q": "Duomo, Florence",
+     "for": {
+      "ko": "명소를 모두 걸어서.",
+      "en": "Walk to everything."
+     }
+    },
+    {
+     "area": {
+      "ko": "산타 크로체",
+      "en": "Santa Croce"
+     },
+     "q": "Santa Croce, Florence",
+     "for": {
+      "ko": "식당과 밤 산책이 좋은 동네.",
+      "en": "Great for dinner and evening walks."
+     }
+    },
+    {
+     "area": {
+      "ko": "올트라르노",
+      "en": "Oltrarno"
+     },
+     "q": "Oltrarno, Florence",
+     "for": {
+      "ko": "강 건너 공방 동네, 조금 더 조용합니다.",
+      "en": "The artisans' quarter across the river, a little quieter."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "우피치 미술관(예약).",
+      "en": "The Uffizi Gallery (booking needed)."
+     },
+     {
+      "t": "pm",
+      "ko": "두오모 돔 오르기(예약).",
+      "en": "Climb Brunelleschi's dome (booking needed).",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "미켈란젤로 광장에서 도시 노을.",
+      "en": "Sunset over the city from Piazzale Michelangelo."
+     },
+     {
+      "t": "night",
+      "ko": "올트라르노에서 저녁.",
+      "en": "Dinner in the Oltrarno."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "아카데미아 미술관의 다비드상(예약).",
+      "en": "Michelangelo's David at the Accademia (booking needed)."
+     },
+     {
+      "t": "pm",
+      "ko": "베키오 다리를 건너 피티 궁전과 보볼리 정원.",
+      "en": "Across the Ponte Vecchio to the Pitti Palace and Boboli Gardens."
+     },
+     {
+      "t": "sunset",
+      "ko": "산 미니아토 알 몬테 성당.",
+      "en": "San Miniato al Monte."
+     },
+     {
+      "t": "night",
+      "ko": "산타 크로체 광장.",
+      "en": "Piazza Santa Croce."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "피사",
+     "en": "Pisa"
+    },
+    {
+     "ko": "시에나",
+     "en": "Siena"
+    },
+    {
+     "ko": "로마(고속열차)",
+     "en": "Rome (high-speed train)",
+     "h": "#italy/rome"
+    }
+   ]
+  },
+  "italy/gallipoli": {
+   "stay": [
+    {
+     "area": {
+      "ko": "구시가지 섬",
+      "en": "The old town island"
+     },
+     "q": "Gallipoli old town",
+     "for": {
+      "ko": "성벽 안 골목과 바다 노을.",
+      "en": "Lanes inside the walls and sea sunsets."
+     }
+    },
+    {
+     "area": {
+      "ko": "신시가지 해변 쪽",
+      "en": "The beach side"
+     },
+     "q": "Baia Verde, Gallipoli",
+     "for": {
+      "ko": "남쪽 해변과 가까운 숙소.",
+      "en": "Close to the southern beaches."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "구시가지 성벽길과 대성당.",
+      "en": "The old-town walls and cathedral."
+     },
+     {
+      "t": "pm",
+      "ko": "푸리타 해변.",
+      "en": "Purità beach.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "구시가지 서쪽 성벽에서 이오니아해 노을.",
+      "en": "Sunset over the Ionian Sea from the old town's western walls."
+     },
+     {
+      "t": "night",
+      "ko": "항구의 해산물 식당.",
+      "en": "Seafood by the harbour."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "바로크 도시 레체",
+     "en": "Lecce, the baroque city"
+    },
+    {
+     "ko": "오트란토",
+     "en": "Otranto"
+    }
+   ]
+  },
+  "italy/lampedusa": {
+   "stay": [
+    {
+     "area": {
+      "ko": "람페두사 항구 마을",
+      "en": "Lampedusa town"
+     },
+     "q": "Lampedusa",
+     "for": {
+      "ko": "항구와 식당, 섬의 유일한 마을.",
+      "en": "The harbour, restaurants and the island's only town."
+     }
+    },
+    {
+     "area": {
+      "ko": "섬 외곽 숙소",
+      "en": "Outside the town"
+     },
+     "q": "Lampedusa island",
+     "for": {
+      "ko": "조용한 바다 전망.",
+      "en": "Quiet sea views."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "토끼 해변(바다거북 보호구역, 여름엔 입장 예약이 필요할 수 있음).",
+      "en": "Rabbit Beach (a turtle reserve; summer entry may need booking)."
+     },
+     {
+      "t": "pm",
+      "ko": "보트로 섬 해안 일주.",
+      "en": "A boat trip round the island's coves.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "섬 서쪽 절벽.",
+      "en": "The cliffs on the west of the island."
+     },
+     {
+      "t": "night",
+      "ko": "마을 큰길(비아 로마) 산책.",
+      "en": "An evening walk along Via Roma."
+     }
+    ]
+   ]
+  },
+  "germany/munich": {
+   "stay": [
+    {
+     "area": {
+      "ko": "구시가지(마리엔 광장)",
+      "en": "Altstadt (Marienplatz)"
+     },
+     "q": "Marienplatz, Munich",
+     "for": {
+      "ko": "명소와 맥주홀을 걸어서.",
+      "en": "Walk to the sights and beer halls."
+     }
+    },
+    {
+     "area": {
+      "ko": "중앙역 주변",
+      "en": "Around the Hauptbahnhof"
+     },
+     "q": "Munich Hauptbahnhof",
+     "for": {
+      "ko": "공항·근교 열차가 편하고 선택지가 많습니다.",
+      "en": "Airport and regional trains, lots of choice."
+     }
+    },
+    {
+     "area": {
+      "ko": "슈바빙",
+      "en": "Schwabing"
+     },
+     "q": "Schwabing, Munich",
+     "for": {
+      "ko": "카페와 영국 정원 옆 동네.",
+      "en": "Cafés beside the English Garden."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "마리엔 광장 신시청사의 글로켄슈필(인형 시계).",
+      "en": "The Glockenspiel at the New Town Hall on Marienplatz.",
+      "c": 0
+     },
+     {
+      "t": "pm",
+      "ko": "레지덴츠 궁전과 영국 정원의 아이스바흐 서퍼.",
+      "en": "The Residenz and the Eisbach surfers in the English Garden."
+     },
+     {
+      "t": "sunset",
+      "ko": "성 페터 교회 탑(알터 페터)에서 구시가지.",
+      "en": "The old town from St Peter's tower (Alter Peter)."
+     },
+     {
+      "t": "night",
+      "ko": "호프브로이하우스.",
+      "en": "The Hofbräuhaus."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "님펜부르크 궁전.",
+      "en": "Nymphenburg Palace."
+     },
+     {
+      "t": "pm",
+      "ko": "BMW 벨트와 올림픽 공원.",
+      "en": "BMW Welt and the Olympic Park."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "노이슈반슈타인성(예약)",
+     "en": "Neuschwanstein Castle (booking needed)"
+    },
+    {
+     "ko": "잘츠부르크",
+     "en": "Salzburg"
+    }
+   ]
+  },
+  "germany/hamburg": {
+   "stay": [
+    {
+     "area": {
+      "ko": "구시가지·중앙역",
+      "en": "Altstadt & Hauptbahnhof"
+     },
+     "q": "Hamburg Altstadt",
+     "for": {
+      "ko": "교통과 명소가 가깝습니다.",
+      "en": "Close to transport and sights."
+     }
+    },
+    {
+     "area": {
+      "ko": "하펜시티",
+      "en": "HafenCity"
+     },
+     "q": "HafenCity, Hamburg",
+     "for": {
+      "ko": "엘프필하모니와 새 항구 지구.",
+      "en": "The Elbphilharmonie and the new harbour district."
+     }
+    },
+    {
+     "area": {
+      "ko": "장크트 파울리",
+      "en": "St. Pauli"
+     },
+     "q": "St. Pauli, Hamburg",
+     "for": {
+      "ko": "밤 문화와 항구.",
+      "en": "Nightlife and the harbour."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "시청에서 성 미하엘 교회 탑으로.",
+      "en": "The Town Hall, then the tower of St Michael's Church.",
+      "c": 1
+     },
+     {
+      "t": "pm",
+      "ko": "슈파이허슈타트 창고 거리와 미니어처 원더랜드(예약 권장).",
+      "en": "The Speicherstadt warehouses and Miniatur Wunderland (booking advised)."
+     },
+     {
+      "t": "sunset",
+      "ko": "엘프필하모니 플라자 전망대(무료, 티켓 필요).",
+      "en": "The Elbphilharmonie Plaza (free, with a ticket)."
+     },
+     {
+      "t": "night",
+      "ko": "장크트 파울리 레퍼반.",
+      "en": "The Reeperbahn in St. Pauli."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "일요일 새벽 피쉬마르크트(어시장).",
+      "en": "The Sunday-morning Fischmarkt."
+     },
+     {
+      "t": "pm",
+      "ko": "항구 유람선.",
+      "en": "A harbour cruise.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "알스터 호수 산책.",
+      "en": "A walk round the Alster lakes."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "바르네뮌데",
+     "en": "Warnemünde",
+     "h": "#germany/warnemuende"
+    }
+   ]
+  },
+  "germany/warnemuende": {
+   "stay": [
+    {
+     "area": {
+      "ko": "해변 앞",
+      "en": "On the beachfront"
+     },
+     "q": "Warnemunde",
+     "for": {
+      "ko": "발트해 모래사장 바로 앞.",
+      "en": "Right on the Baltic sands."
+     }
+    },
+    {
+     "area": {
+      "ko": "알터 슈트롬 운하",
+      "en": "Alter Strom"
+     },
+     "q": "Alter Strom, Warnemunde",
+     "for": {
+      "ko": "어선 운하와 식당가.",
+      "en": "The fishing-boat canal and restaurants."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "등대와 넓은 모래 해변.",
+      "en": "The lighthouse and the wide sandy beach.",
+      "c": 0
+     },
+     {
+      "t": "pm",
+      "ko": "알터 슈트롬 운하 거리.",
+      "en": "Along the Alter Strom canal."
+     },
+     {
+      "t": "sunset",
+      "ko": "서쪽 방파제에서 지는 해와 크루즈선.",
+      "en": "Sunset and cruise ships from the west pier."
+     },
+     {
+      "t": "night",
+      "ko": "생선 샌드위치(피쉬브뢰첸).",
+      "en": "A fish sandwich (Fischbrötchen)."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "로스토크 구시가지",
+     "en": "Rostock old town"
+    },
+    {
+     "ko": "함부르크",
+     "en": "Hamburg",
+     "h": "#germany/hamburg"
+    }
+   ]
+  },
+  "switzerland/lucerne": {
+   "stay": [
+    {
+     "area": {
+      "ko": "구시가지",
+      "en": "Old Town"
+     },
+     "q": "Old Town, Lucerne",
+     "for": {
+      "ko": "카펠교와 골목을 걸어서.",
+      "en": "Walk to the Chapel Bridge and lanes."
+     }
+    },
+    {
+     "area": {
+      "ko": "호숫가",
+      "en": "Lakeside"
+     },
+     "q": "Lucerne lakefront",
+     "for": {
+      "ko": "호수와 산 전망 호텔.",
+      "en": "Hotels with lake and mountain views."
+     }
+    },
+    {
+     "area": {
+      "ko": "중앙역 주변",
+      "en": "Near the station"
+     },
+     "q": "Lucerne station",
+     "for": {
+      "ko": "산악 열차·유람선 출발점이 가깝습니다.",
+      "en": "Close to the mountain trains and boats."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "카펠교와 구시가지.",
+      "en": "The Chapel Bridge and the old town.",
+      "c": 0
+     },
+     {
+      "t": "pm",
+      "ko": "빈사의 사자상과 무제크 성벽.",
+      "en": "The Lion Monument and the Musegg Wall."
+     },
+     {
+      "t": "sunset",
+      "ko": "루체른 호수 유람선.",
+      "en": "A cruise on Lake Lucerne."
+     },
+     {
+      "t": "night",
+      "ko": "호숫가 산책.",
+      "en": "A walk along the lakeside."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "필라투스산(톱니바퀴 열차는 보통 5~11월, 곤돌라는 연중).",
+      "en": "Mt. Pilatus (cogwheel railway usually May to November; cable cars all year)."
+     },
+     {
+      "t": "pm",
+      "ko": "리기산 또는 티틀리스.",
+      "en": "Mt. Rigi or Titlis."
+     }
+    ]
+   ]
+  },
+  "netherlands/amsterdam": {
+   "stay": [
+    {
+     "area": {
+      "ko": "운하 지구",
+      "en": "Canal Ring"
+     },
+     "q": "Canal Ring, Amsterdam",
+     "for": {
+      "ko": "운하 옆 옛 건물 숙소.",
+      "en": "Old canal houses."
+     }
+    },
+    {
+     "area": {
+      "ko": "요르단",
+      "en": "Jordaan"
+     },
+     "q": "Jordaan, Amsterdam",
+     "for": {
+      "ko": "카페와 갈색 술집, 조용한 골목.",
+      "en": "Cafés, brown bars and quiet lanes."
+     }
+    },
+    {
+     "area": {
+      "ko": "뮤지엄 지구",
+      "en": "Museum Quarter"
+     },
+     "q": "Museumplein, Amsterdam",
+     "for": {
+      "ko": "미술관과 공원, 조금 더 차분합니다.",
+      "en": "Museums and the park; a bit calmer."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "국립미술관(라익스뮤지엄).",
+      "en": "The Rijksmuseum."
+     },
+     {
+      "t": "pm",
+      "ko": "반 고흐 미술관(시간 지정 예약).",
+      "en": "The Van Gogh Museum (timed booking)."
+     },
+     {
+      "t": "sunset",
+      "ko": "운하 보트.",
+      "en": "A canal boat."
+     },
+     {
+      "t": "night",
+      "ko": "요르단의 갈색 카페.",
+      "en": "A brown café in the Jordaan."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "안네 프랑크의 집(온라인 예약 필수).",
+      "en": "The Anne Frank House (online booking essential)."
+     },
+     {
+      "t": "pm",
+      "ko": "담 광장과 꽃시장.",
+      "en": "Dam Square and the flower market.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "A'DAM 전망대.",
+      "en": "A'DAM Lookout."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "풍차 마을 잔세스칸스",
+     "en": "Zaanse Schans windmills"
+    },
+    {
+     "ko": "큐켄호프 튤립 정원(봄)",
+     "en": "Keukenhof tulip gardens (spring)"
+    }
+   ]
+  },
+  "croatia/hvar": {
+   "stay": [
+    {
+     "area": {
+      "ko": "흐바르 타운",
+      "en": "Hvar Town"
+     },
+     "q": "Hvar Town",
+     "for": {
+      "ko": "항구와 밤 문화.",
+      "en": "The harbour and nightlife."
+     }
+    },
+    {
+     "area": {
+      "ko": "스타리 그라드",
+      "en": "Stari Grad"
+     },
+     "q": "Stari Grad, Hvar",
+     "for": {
+      "ko": "조용한 옛 마을, 본토 페리 항구.",
+      "en": "A quieter old town with the mainland car ferry."
+     }
+    },
+    {
+     "area": {
+      "ko": "옐사",
+      "en": "Jelsa"
+     },
+     "q": "Jelsa, Hvar",
+     "for": {
+      "ko": "작은 항구와 가족 해변.",
+      "en": "A small harbour and family beaches."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "스페인 요새(포르티차).",
+      "en": "The Spanish Fortress (Fortica)."
+     },
+     {
+      "t": "pm",
+      "ko": "성 스테판 광장과 항구.",
+      "en": "St Stephen's Square and the harbour.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "요새나 항구에서 노을.",
+      "en": "Sunset from the fortress or the harbour."
+     },
+     {
+      "t": "night",
+      "ko": "항구의 바와 식당.",
+      "en": "Harbour bars and restaurants."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "수상택시로 파클레니 섬.",
+      "en": "Water taxi to the Pakleni Islands."
+     },
+     {
+      "t": "pm",
+      "ko": "섬의 작은 만에서 수영(라벤더는 6~7월).",
+      "en": "Swimming in the islands' coves (lavender blooms in June and July)."
+     }
+    ]
+   ]
+  },
+  "slovenia/kranjska-gora": {
+   "stay": [
+    {
+     "area": {
+      "ko": "마을 중심",
+      "en": "Village centre"
+     },
+     "q": "Kranjska Gora",
+     "for": {
+      "ko": "슬로프와 식당을 걸어서.",
+      "en": "Walk to the slopes and restaurants."
+     }
+    },
+    {
+     "area": {
+      "ko": "야스나 호수 근처",
+      "en": "Near Lake Jasna"
+     },
+     "q": "Lake Jasna, Kranjska Gora",
+     "for": {
+      "ko": "호수와 숲, 브르시치 고개 길목.",
+      "en": "Lake and forest, on the road to Vršič."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "야스나 호수.",
+      "en": "Lake Jasna.",
+      "c": 1
+     },
+     {
+      "t": "pm",
+      "ko": "브르시치 고개 드라이브(눈이 녹는 계절에만 개방).",
+      "en": "A drive over the Vršič Pass (open only once the snow clears)."
+     },
+     {
+      "t": "sunset",
+      "ko": "플라니차 계곡.",
+      "en": "The Planica valley.",
+      "c": 2
+     },
+     {
+      "t": "night",
+      "ko": "마을 중심에서 저녁(겨울엔 스키).",
+      "en": "Dinner in the village (skiing in winter).",
+      "c": 0
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "블레드 호수(차로 약 40분)",
+     "en": "Lake Bled (about 40 minutes by car)"
+    }
+   ]
+  },
+  "portugal/madeira": {
+   "stay": [
+    {
+     "area": {
+      "ko": "푼샬",
+      "en": "Funchal"
+     },
+     "q": "Funchal, Madeira",
+     "for": {
+      "ko": "섬의 중심, 식당과 버스.",
+      "en": "The capital, with restaurants and buses."
+     }
+    },
+    {
+     "area": {
+      "ko": "칼례타",
+      "en": "Calheta"
+     },
+     "q": "Calheta, Madeira",
+     "for": {
+      "ko": "해가 잘 드는 남서쪽 해변.",
+      "en": "The sunny south-west beach."
+     }
+    },
+    {
+     "area": {
+      "ko": "포르투 모니스",
+      "en": "Porto Moniz"
+     },
+     "q": "Porto Moniz, Madeira",
+     "for": {
+      "ko": "북서쪽 용암 수영장 마을.",
+      "en": "The lava-pool village in the north-west."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "메르카두 두스 라브라도르스 시장.",
+      "en": "Mercado dos Lavradores.",
+      "c": 3
+     },
+     {
+      "t": "pm",
+      "ko": "케이블카로 몬테, 버들 썰매로 내려오기.",
+      "en": "Cable car to Monte, then down in a wicker toboggan."
+     },
+     {
+      "t": "sunset",
+      "ko": "푼샬 마리나.",
+      "en": "Funchal marina.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "구시가지 산타 마리아 거리의 그림 그린 문들.",
+      "en": "The painted doors of Rua de Santa Maria in the old town."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "피쿠 두 아리에이루 일출(구름 위로 오를 때가 많음).",
+      "en": "Sunrise on Pico do Arieiro (often above the clouds)."
+     },
+     {
+      "t": "pm",
+      "ko": "레바다(수로) 산책길.",
+      "en": "A levada walk."
+     },
+     {
+      "t": "sunset",
+      "ko": "포르투 모니스 용암 수영장.",
+      "en": "The lava pools of Porto Moniz.",
+      "c": 1
+     }
+    ]
+   ]
+  },
+  "sweden/stockholm": {
+   "stay": [
+    {
+     "area": {
+      "ko": "감라스탄",
+      "en": "Gamla stan"
+     },
+     "q": "Gamla Stan, Stockholm",
+     "for": {
+      "ko": "구시가지 골목 한가운데.",
+      "en": "In the old-town lanes."
+     }
+    },
+    {
+     "area": {
+      "ko": "노르말름",
+      "en": "Norrmalm"
+     },
+     "q": "Norrmalm, Stockholm",
+     "for": {
+      "ko": "중앙역과 쇼핑, 공항 열차.",
+      "en": "Central Station, shops and the airport train."
+     }
+    },
+    {
+     "area": {
+      "ko": "쇠데르말름",
+      "en": "Södermalm"
+     },
+     "q": "Sodermalm, Stockholm",
+     "for": {
+      "ko": "카페·빈티지 가게와 전망 언덕.",
+      "en": "Cafés, vintage shops and viewpoints."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "감라스탄과 왕궁.",
+      "en": "Gamla stan and the Royal Palace."
+     },
+     {
+      "t": "pm",
+      "ko": "유르고르덴의 바사 박물관.",
+      "en": "The Vasa Museum on Djurgården."
+     },
+     {
+      "t": "sunset",
+      "ko": "쇠데르말름 몬텔리우스 전망길.",
+      "en": "Monteliusvägen viewpoint on Södermalm.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "쇠데르말름에서 저녁.",
+      "en": "Dinner on Södermalm."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "스톡홀름 시청 탑.",
+      "en": "The City Hall tower."
+     },
+     {
+      "t": "pm",
+      "ko": "군도 유람선과 피카(커피 타임).",
+      "en": "An archipelago boat and fika."
+     }
+    ]
+   ]
+  },
+  "norway/geiranger": {
+   "stay": [
+    {
+     "area": {
+      "ko": "게이랑에르 마을",
+      "en": "Geiranger village"
+     },
+     "q": "Geiranger",
+     "for": {
+      "ko": "피오르 바로 앞.",
+      "en": "Right on the fjord."
+     }
+    },
+    {
+     "area": {
+      "ko": "헬레쉴트",
+      "en": "Hellesylt"
+     },
+     "q": "Hellesylt",
+     "for": {
+      "ko": "피오르 페리의 반대편 항구.",
+      "en": "The fjord ferry's other port."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "달스니바 전망대(도로는 보통 늦봄~9월 개방).",
+      "en": "Dalsnibba viewpoint (the road usually opens late spring to September)."
+     },
+     {
+      "t": "pm",
+      "ko": "피오르 페리로 '일곱 자매' 폭포.",
+      "en": "A fjord ferry past the Seven Sisters waterfall.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "독수리 길 전망대(외르네스빙엔).",
+      "en": "The Eagle Road viewpoint (Ørnesvingen)."
+     },
+     {
+      "t": "night",
+      "ko": "마을에서 쉬기.",
+      "en": "A quiet evening in the village."
+     }
+    ]
+   ]
+  },
+  "iceland/reykjavik": {
+   "stay": [
+    {
+     "area": {
+      "ko": "시내 중심(라우가베구르)",
+      "en": "Downtown (Laugavegur)"
+     },
+     "q": "Laugavegur, Reykjavik",
+     "for": {
+      "ko": "식당과 상점, 투어 버스 승차장.",
+      "en": "Restaurants, shops and tour pick-ups."
+     }
+    },
+    {
+     "area": {
+      "ko": "할그림스키르캬 주변",
+      "en": "Around Hallgrímskirkja"
+     },
+     "q": "Hallgrimskirkja, Reykjavik",
+     "for": {
+      "ko": "언덕 위 조용한 동네.",
+      "en": "A quieter area on the hill."
+     }
+    },
+    {
+     "area": {
+      "ko": "항구 주변",
+      "en": "Old Harbour"
+     },
+     "q": "Old Harbour, Reykjavik",
+     "for": {
+      "ko": "하르파와 고래 관찰 배.",
+      "en": "Harpa and whale-watching boats."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "할그림스키르캬 교회 탑.",
+      "en": "The tower of Hallgrímskirkja."
+     },
+     {
+      "t": "pm",
+      "ko": "하르파 콘서트홀과 옛 항구.",
+      "en": "Harpa concert hall and the Old Harbour."
+     },
+     {
+      "t": "sunset",
+      "ko": "바닷가의 썬 보야저 조형물.",
+      "en": "The Sun Voyager sculpture by the sea."
+     },
+     {
+      "t": "night",
+      "ko": "오로라 카메라로 하늘을 확인하고 시외로(9월~4월 중순).",
+      "en": "Check the aurora cam, then head out of town (September to mid-April).",
+      "c": 0
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "골든 서클 투어(싱벨리어, 게이시르, 굴포스).",
+      "en": "The Golden Circle (Þingvellir, Geysir, Gullfoss)."
+     },
+     {
+      "t": "night",
+      "ko": "블루 라군(예약).",
+      "en": "The Blue Lagoon (booking needed)."
+     }
+    ]
+   ]
+  },
+  "usa/washington": {
+   "stay": [
+    {
+     "area": {
+      "ko": "펜 쿼터·다운타운",
+      "en": "Penn Quarter & Downtown"
+     },
+     "q": "Penn Quarter, Washington DC",
+     "for": {
+      "ko": "내셔널 몰과 박물관을 걸어서.",
+      "en": "Walk to the National Mall and museums."
+     }
+    },
+    {
+     "area": {
+      "ko": "조지타운",
+      "en": "Georgetown"
+     },
+     "q": "Georgetown, Washington DC",
+     "for": {
+      "ko": "강변과 옛 거리의 상점·식당.",
+      "en": "The riverfront and old streets full of shops."
+     }
+    },
+    {
+     "area": {
+      "ko": "듀폰 서클",
+      "en": "Dupont Circle"
+     },
+     "q": "Dupont Circle, Washington DC",
+     "for": {
+      "ko": "식당이 많고 지하철이 편합니다.",
+      "en": "Lots of restaurants and an easy Metro ride."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "내셔널 몰과 워싱턴 기념탑.",
+      "en": "The National Mall and the Washington Monument.",
+      "c": 0
+     },
+     {
+      "t": "pm",
+      "ko": "스미스소니언 박물관들(대부분 무료).",
+      "en": "The Smithsonian museums (most are free)."
+     },
+     {
+      "t": "sunset",
+      "ko": "링컨 기념관 계단에서 리플렉팅 풀.",
+      "en": "The Reflecting Pool from the Lincoln Memorial steps."
+     },
+     {
+      "t": "night",
+      "ko": "불 켜진 기념관들(밤 산책).",
+      "en": "The memorials lit up at night."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "국회의사당(투어 예약)과 의회도서관.",
+      "en": "The Capitol (book a tour) and the Library of Congress."
+     },
+     {
+      "t": "pm",
+      "ko": "조지타운 거리와 강변.",
+      "en": "Georgetown's streets and waterfront."
+     },
+     {
+      "t": "sunset",
+      "ko": "포토맥 강변.",
+      "en": "Along the Potomac."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "필라델피아",
+     "en": "Philadelphia",
+     "h": "#usa/philadelphia"
+    },
+    {
+     "ko": "뉴욕(열차 약 3시간)",
+     "en": "New York (about 3 hours by train)",
+     "h": "#usa/new-york"
+    }
+   ]
+  },
+  "usa/chicago": {
+   "stay": [
+    {
+     "area": {
+      "ko": "리버 노스",
+      "en": "River North"
+     },
+     "q": "River North, Chicago",
+     "for": {
+      "ko": "식당과 갤러리, 강변 산책.",
+      "en": "Restaurants, galleries and the riverwalk."
+     }
+    },
+    {
+     "area": {
+      "ko": "루프",
+      "en": "The Loop"
+     },
+     "q": "The Loop, Chicago",
+     "for": {
+      "ko": "건축 명소와 공원 한가운데.",
+      "en": "In the middle of the architecture and parks."
+     }
+    },
+    {
+     "area": {
+      "ko": "매그니피선트 마일",
+      "en": "Magnificent Mile"
+     },
+     "q": "Magnificent Mile, Chicago",
+     "for": {
+      "ko": "쇼핑 거리와 호수 가까이.",
+      "en": "The shopping avenue, near the lake."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "밀레니엄 파크의 클라우드 게이트('콩').",
+      "en": "Cloud Gate (\"the Bean\") in Millennium Park."
+     },
+     {
+      "t": "pm",
+      "ko": "시카고 미술관.",
+      "en": "The Art Institute of Chicago."
+     },
+     {
+      "t": "sunset",
+      "ko": "윌리스 타워 스카이덱.",
+      "en": "The Willis Tower Skydeck.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "딥디시 피자와 재즈 클럽.",
+      "en": "Deep-dish pizza and a jazz club."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "시카고 강 건축 보트 투어.",
+      "en": "An architecture boat tour on the Chicago River."
+     },
+     {
+      "t": "pm",
+      "ko": "네이비 피어와 미시간 호숫가.",
+      "en": "Navy Pier and the Lake Michigan shore."
+     },
+     {
+      "t": "sunset",
+      "ko": "노스 애비뉴 비치에서 본 스카이라인.",
+      "en": "The skyline from North Avenue Beach."
+     }
+    ]
+   ]
+  },
+  "usa/niagara": {
+   "stay": [
+    {
+     "area": {
+      "ko": "캐나다 쪽 폴스뷰",
+      "en": "Fallsview (Canadian side)"
+     },
+     "q": "Fallsview, Niagara Falls Ontario",
+     "for": {
+      "ko": "폭포가 보이는 호텔 방(여권 필요).",
+      "en": "Rooms that look onto the falls (passport needed)."
+     }
+    },
+    {
+     "area": {
+      "ko": "미국 쪽 다운타운",
+      "en": "US side downtown"
+     },
+     "q": "Niagara Falls, New York",
+     "for": {
+      "ko": "주립공원을 걸어서.",
+      "en": "Walk to the state park."
+     }
+    },
+    {
+     "area": {
+      "ko": "나이아가라 온 더 레이크",
+      "en": "Niagara-on-the-Lake"
+     },
+     "q": "Niagara-on-the-Lake",
+     "for": {
+      "ko": "와이너리와 조용한 옛 마을.",
+      "en": "Wineries and a quiet old town."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "배로 폭포 아래까지(미국 쪽 메이드 오브 더 미스트, 캐나다 쪽 혼블로어, 보통 봄~가을).",
+      "en": "A boat to the foot of the falls (Maid of the Mist or the Hornblower, usually spring to autumn).",
+      "c": 0
+     },
+     {
+      "t": "pm",
+      "ko": "케이브 오브 더 윈즈 또는 저니 비하인드 더 폴스.",
+      "en": "Cave of the Winds or Journey Behind the Falls."
+     },
+     {
+      "t": "sunset",
+      "ko": "테이블 록 전망대.",
+      "en": "Table Rock lookout."
+     },
+     {
+      "t": "night",
+      "ko": "폭포 야간 조명(매일 밤)과 계절별 불꽃놀이.",
+      "en": "The nightly illumination, with fireworks in season."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "토론토(차로 약 1시간 30분)",
+     "en": "Toronto (about 90 minutes by car)"
+    },
+    {
+     "ko": "나이아가라 와이너리",
+     "en": "Niagara wineries"
+    }
+   ]
+  },
+  "usa/miami": {
+   "stay": [
+    {
+     "area": {
+      "ko": "사우스 비치",
+      "en": "South Beach"
+     },
+     "q": "South Beach, Miami Beach",
+     "for": {
+      "ko": "해변과 아르데코 거리.",
+      "en": "The beach and Art Deco streets."
+     }
+    },
+    {
+     "area": {
+      "ko": "브리켈·다운타운",
+      "en": "Brickell & Downtown"
+     },
+     "q": "Brickell, Miami",
+     "for": {
+      "ko": "고층 호텔과 만 전망.",
+      "en": "High-rise hotels with bay views."
+     }
+    },
+    {
+     "area": {
+      "ko": "할리우드 비치",
+      "en": "Hollywood Beach"
+     },
+     "q": "Hollywood Beach, Florida",
+     "for": {
+      "ko": "조금 더 조용한 보드워크 해변.",
+      "en": "A quieter boardwalk beach."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "사우스 비치와 오션 드라이브 아르데코 건물.",
+      "en": "South Beach and the Art Deco buildings on Ocean Drive."
+     },
+     {
+      "t": "pm",
+      "ko": "윈우드 월스 벽화 거리.",
+      "en": "The Wynwood Walls murals."
+     },
+     {
+      "t": "sunset",
+      "ko": "비스케인 만과 맥아더 코즈웨이.",
+      "en": "Biscayne Bay and the MacArthur Causeway.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "리틀 아바나의 쿠바 음식과 음악.",
+      "en": "Cuban food and music in Little Havana."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "에버글레이즈 국립공원 에어보트.",
+      "en": "An airboat in the Everglades."
+     },
+     {
+      "t": "pm",
+      "ko": "할리우드 비치 보드워크.",
+      "en": "The Hollywood Beach Broadwalk.",
+      "c": 1
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "키웨스트(차로 약 4시간)",
+     "en": "Key West (about 4 hours by car)",
+     "h": "#usa/key-west"
+    }
+   ]
+  },
+  "usa/las-vegas": {
+   "stay": [
+    {
+     "area": {
+      "ko": "스트립 중심",
+      "en": "Center Strip"
+     },
+     "q": "Las Vegas Strip",
+     "for": {
+      "ko": "대형 호텔과 쇼를 걸어서.",
+      "en": "Walk between the big hotels and shows."
+     }
+    },
+    {
+     "area": {
+      "ko": "다운타운(프리몬트)",
+      "en": "Downtown (Fremont)"
+     },
+     "q": "Fremont Street, Las Vegas",
+     "for": {
+      "ko": "옛 라스베이거스, 비교적 합리적.",
+      "en": "Old Vegas, usually better value."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "호텔 수영장이나 쇼핑(한낮은 매우 덥습니다).",
+      "en": "A hotel pool or shopping (midday is very hot)."
+     },
+     {
+      "t": "pm",
+      "ko": "스트립 호텔 구경(베네시안, 시저스 팰리스).",
+      "en": "The Strip's hotels (the Venetian, Caesars Palace).",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "고층 전망대나 관람차(하이 롤러).",
+      "en": "A high viewpoint or the High Roller wheel."
+     },
+     {
+      "t": "night",
+      "ko": "벨라지오 분수 쇼와 공연.",
+      "en": "The Bellagio fountains and a show."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "레드 록 캐니언.",
+      "en": "Red Rock Canyon."
+     },
+     {
+      "t": "night",
+      "ko": "프리몬트 거리 조명 쇼.",
+      "en": "The light show on Fremont Street."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "그랜드 캐니언(투어나 차, 하루 종일)",
+     "en": "The Grand Canyon (tour or car, full day)"
+    },
+    {
+     "ko": "후버 댐",
+     "en": "Hoover Dam"
+    }
+   ]
+  },
+  "usa/los-angeles": {
+   "stay": [
+    {
+     "area": {
+      "ko": "산타모니카",
+      "en": "Santa Monica"
+     },
+     "q": "Santa Monica",
+     "for": {
+      "ko": "해변과 부두, 걷기 좋은 동네.",
+      "en": "Beach, pier and walkable streets."
+     }
+    },
+    {
+     "area": {
+      "ko": "할리우드",
+      "en": "Hollywood"
+     },
+     "q": "Hollywood, Los Angeles",
+     "for": {
+      "ko": "명소와 지하철역.",
+      "en": "The sights and a Metro station."
+     }
+    },
+    {
+     "area": {
+      "ko": "다운타운",
+      "en": "Downtown"
+     },
+     "q": "Downtown Los Angeles",
+     "for": {
+      "ko": "공연장과 식당, 교통의 중심.",
+      "en": "Venues, food and transport hub."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "그리피스 천문대에서 할리우드 사인.",
+      "en": "The Hollywood Sign from Griffith Observatory."
+     },
+     {
+      "t": "pm",
+      "ko": "할리우드 명예의 거리.",
+      "en": "The Hollywood Walk of Fame.",
+      "c": 1
+     },
+     {
+      "t": "sunset",
+      "ko": "베니스 비치와 산타모니카 부두.",
+      "en": "Venice Beach and the Santa Monica Pier.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "산타모니카 서드 스트리트.",
+      "en": "Third Street Promenade in Santa Monica."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "게티 센터(무료, 주차 유료).",
+      "en": "The Getty Center (free entry, paid parking)."
+     },
+     {
+      "t": "pm",
+      "ko": "유니버설 스튜디오 할리우드(종일권).",
+      "en": "Universal Studios Hollywood (full day)."
+     }
+    ]
+   ]
+  },
+  "usa/honolulu": {
+   "stay": [
+    {
+     "area": {
+      "ko": "와이키키",
+      "en": "Waikiki"
+     },
+     "q": "Waikiki, Honolulu",
+     "for": {
+      "ko": "해변과 상점, 대부분의 호텔.",
+      "en": "The beach, shops and most hotels."
+     }
+    },
+    {
+     "area": {
+      "ko": "코 올리나",
+      "en": "Ko Olina"
+     },
+     "q": "Ko Olina, Oahu",
+     "for": {
+      "ko": "서쪽의 조용한 리조트 석호.",
+      "en": "Quiet resort lagoons on the west side."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "다이아몬드 헤드 오르기(입장 예약).",
+      "en": "Hike Diamond Head (entry reservation needed)."
+     },
+     {
+      "t": "pm",
+      "ko": "와이키키 해변과 서핑 강습.",
+      "en": "Waikiki Beach and a surf lesson.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "와이키키 해변 노을.",
+      "en": "Sunset on Waikiki Beach.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "알라 모아나와 와이키키 거리.",
+      "en": "Ala Moana and Waikiki's main street."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "하나우마 베이 스노클링(예약, 화요일 휴무).",
+      "en": "Snorkelling at Hanauma Bay (booking needed; closed Tuesdays)."
+     },
+     {
+      "t": "pm",
+      "ko": "진주만 기념관.",
+      "en": "Pearl Harbor National Memorial."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "노스쇼어",
+     "en": "The North Shore"
+    }
+   ]
+  },
+  "usa/philadelphia": {
+   "stay": [
+    {
+     "area": {
+      "ko": "올드 시티",
+      "en": "Old City"
+     },
+     "q": "Old City, Philadelphia",
+     "for": {
+      "ko": "독립기념관을 걸어서.",
+      "en": "Walk to Independence Hall."
+     }
+    },
+    {
+     "area": {
+      "ko": "센터 시티",
+      "en": "Center City"
+     },
+     "q": "Center City, Philadelphia",
+     "for": {
+      "ko": "식당과 교통이 편합니다.",
+      "en": "Restaurants and transit."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "독립기념관과 자유의 종(시간 지정 티켓).",
+      "en": "Independence Hall and the Liberty Bell (timed tickets)."
+     },
+     {
+      "t": "pm",
+      "ko": "리딩 터미널 마켓에서 필리 치즈스테이크.",
+      "en": "A Philly cheesesteak at Reading Terminal Market.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "필라델피아 미술관 '록키 계단'.",
+      "en": "The \"Rocky steps\" of the Philadelphia Museum of Art."
+     },
+     {
+      "t": "night",
+      "ko": "센터 시티 저녁.",
+      "en": "Dinner in Center City."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "워싱턴 DC",
+     "en": "Washington, DC",
+     "h": "#usa/washington"
+    },
+    {
+     "ko": "뉴욕",
+     "en": "New York",
+     "h": "#usa/new-york"
+    }
+   ]
+  },
+  "usa/new-orleans": {
+   "stay": [
+    {
+     "area": {
+      "ko": "프렌치 쿼터",
+      "en": "French Quarter"
+     },
+     "q": "French Quarter, New Orleans",
+     "for": {
+      "ko": "음악과 식당 한가운데(밤에 시끄러움).",
+      "en": "In the middle of the music and food (noisy at night)."
+     }
+    },
+    {
+     "area": {
+      "ko": "가든 디스트릭트",
+      "en": "Garden District"
+     },
+     "q": "Garden District, New Orleans",
+     "for": {
+      "ko": "저택 거리, 전차로 시내까지.",
+      "en": "Mansions, with a streetcar into town."
+     }
+    },
+    {
+     "area": {
+      "ko": "마리니",
+      "en": "Marigny"
+     },
+     "q": "Marigny, New Orleans",
+     "for": {
+      "ko": "프렌치먼 거리의 재즈 클럽.",
+      "en": "The jazz clubs of Frenchmen Street."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "카페 뒤 몽드의 베녜와 잭슨 광장.",
+      "en": "Beignets at Café du Monde and Jackson Square."
+     },
+     {
+      "t": "pm",
+      "ko": "프렌치 쿼터 골목과 발코니 건물.",
+      "en": "The French Quarter's lanes and balconies.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "미시시피강 산책로.",
+      "en": "The Mississippi riverfront."
+     },
+     {
+      "t": "night",
+      "ko": "프렌치먼 거리의 라이브 재즈.",
+      "en": "Live jazz on Frenchmen Street."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "세인트찰스 전차로 가든 디스트릭트.",
+      "en": "The St. Charles streetcar to the Garden District."
+     },
+     {
+      "t": "pm",
+      "ko": "국립 2차대전 박물관.",
+      "en": "The National WWII Museum."
+     },
+     {
+      "t": "night",
+      "ko": "버번 스트리트.",
+      "en": "Bourbon Street.",
+      "c": 1
+     }
+    ]
+   ]
+  },
+  "usa/jersey-shore": {
+   "stay": [
+    {
+     "area": {
+      "ko": "시사이드 하이츠",
+      "en": "Seaside Heights"
+     },
+     "q": "Seaside Heights, New Jersey",
+     "for": {
+      "ko": "보드워크와 놀이공원.",
+      "en": "Boardwalk and rides."
+     }
+    },
+    {
+     "area": {
+      "ko": "와일드우드",
+      "en": "Wildwood"
+     },
+     "q": "Wildwood, New Jersey",
+     "for": {
+      "ko": "넓은 무료 해변과 레트로 모텔.",
+      "en": "Wide free beaches and retro motels."
+     }
+    },
+    {
+     "area": {
+      "ko": "케이프 메이",
+      "en": "Cape May"
+     },
+     "q": "Cape May, New Jersey",
+     "for": {
+      "ko": "빅토리아풍 마을과 조용한 해변.",
+      "en": "A Victorian town and calmer beaches."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "해변(여름엔 해변 입장권이 필요한 곳이 많음).",
+      "en": "The beach (many need a beach tag in summer).",
+      "c": 0
+     },
+     {
+      "t": "pm",
+      "ko": "와일드우드 보드워크.",
+      "en": "The Wildwood boardwalk.",
+      "c": 1
+     },
+     {
+      "t": "sunset",
+      "ko": "케이프 메이 선셋 비치.",
+      "en": "Sunset Beach in Cape May."
+     },
+     {
+      "t": "night",
+      "ko": "보드워크 놀이공원(보통 여름 성수기에 운영).",
+      "en": "Boardwalk rides (usually summer season)."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "뉴욕",
+     "en": "New York",
+     "h": "#usa/new-york"
+    },
+    {
+     "ko": "필라델피아",
+     "en": "Philadelphia",
+     "h": "#usa/philadelphia"
+    }
+   ]
+  },
+  "usa/key-west": {
+   "stay": [
+    {
+     "area": {
+      "ko": "듀발 스트리트 주변",
+      "en": "Around Duval Street"
+     },
+     "q": "Duval Street, Key West",
+     "for": {
+      "ko": "식당·바와 명소를 걸어서.",
+      "en": "Walk to bars, food and sights."
+     }
+    },
+    {
+     "area": {
+      "ko": "올드 타운 게스트하우스",
+      "en": "Old Town guesthouses"
+     },
+     "q": "Old Town, Key West",
+     "for": {
+      "ko": "열대 정원의 옛 목조 주택.",
+      "en": "Old wooden houses with tropical gardens."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "헤밍웨이의 집과 미국 최남단 표지.",
+      "en": "The Hemingway Home and the Southernmost Point buoy."
+     },
+     {
+      "t": "pm",
+      "ko": "스노클링 보트나 포트 재커리 테일러 해변.",
+      "en": "A snorkel boat or Fort Zachary Taylor beach.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "맬러리 광장 일몰 축제(매일 저녁).",
+      "en": "The nightly Sunset Celebration at Mallory Square."
+     },
+     {
+      "t": "night",
+      "ko": "듀발 스트리트와 키라임 파이.",
+      "en": "Duval Street and key lime pie."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "드라이 토르투가스 국립공원(배·수상비행기)",
+     "en": "Dry Tortugas National Park (ferry or seaplane)"
+    }
+   ]
+  },
+  "usa/maui": {
+   "stay": [
+    {
+     "area": {
+      "ko": "카아나팔리",
+      "en": "Kaanapali"
+     },
+     "q": "Kaanapali, Maui",
+     "for": {
+      "ko": "리조트 해변과 산책로(라하이나는 2023년 화재 뒤 복구 중).",
+      "en": "Resort beaches and a beach walk (Lahaina is rebuilding after the 2023 fire)."
+     }
+    },
+    {
+     "area": {
+      "ko": "와일레아",
+      "en": "Wailea"
+     },
+     "q": "Wailea, Maui",
+     "for": {
+      "ko": "맑은 날이 많은 남쪽 해변.",
+      "en": "Sunny south-shore beaches."
+     }
+    },
+    {
+     "area": {
+      "ko": "키헤이",
+      "en": "Kihei"
+     },
+     "q": "Kihei, Maui",
+     "for": {
+      "ko": "비교적 합리적인 콘도.",
+      "en": "Better-value condos."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "할레아칼라 일출(예약 필수, 정상은 춥습니다).",
+      "en": "Sunrise at Haleakalā (reservation required; it is cold at the top)."
+     },
+     {
+      "t": "pm",
+      "ko": "와일레아 해변.",
+      "en": "Wailea Beach.",
+      "c": 1
+     },
+     {
+      "t": "sunset",
+      "ko": "카아나팔리 해변의 블랙 록.",
+      "en": "Black Rock on Kaanapali Beach.",
+      "c": 2
+     },
+     {
+      "t": "night",
+      "ko": "루아우(하와이 전통 연회).",
+      "en": "A luau."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "하나로 가는 길 드라이브(종일).",
+      "en": "The Road to Hana (full day)."
+     },
+     {
+      "t": "sunset",
+      "ko": "나필리 해변.",
+      "en": "Napili Beach.",
+      "c": 0
+     }
+    ]
+   ]
+  },
+  "usa/lake-tahoe": {
+   "stay": [
+    {
+     "area": {
+      "ko": "팰리세이즈 타호",
+      "en": "Palisades Tahoe"
+     },
+     "q": "Palisades Tahoe",
+     "for": {
+      "ko": "스키장 바로 앞 빌리지.",
+      "en": "The village at the foot of the slopes."
+     }
+    },
+    {
+     "area": {
+      "ko": "사우스 레이크 타호",
+      "en": "South Lake Tahoe"
+     },
+     "q": "South Lake Tahoe",
+     "for": {
+      "ko": "호숫가 호텔과 식당, 헤븐리 스키장.",
+      "en": "Lakeside hotels, restaurants and Heavenly."
+     }
+    },
+    {
+     "area": {
+      "ko": "타호 시티",
+      "en": "Tahoe City"
+     },
+     "q": "Tahoe City",
+     "for": {
+      "ko": "조용한 북쪽 호숫가.",
+      "en": "The quieter north shore."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "팰리세이즈 타호에서 스키(겨울) 또는 곤돌라(여름).",
+      "en": "Ski at Palisades Tahoe in winter, or ride the gondola in summer.",
+      "c": 0
+     },
+     {
+      "t": "pm",
+      "ko": "에메랄드 베이 전망대.",
+      "en": "The Emerald Bay viewpoint."
+     },
+     {
+      "t": "sunset",
+      "ko": "호숫가에서 노을.",
+      "en": "Sunset on the lakeshore."
+     },
+     {
+      "t": "night",
+      "ko": "스키 빌리지에서 저녁.",
+      "en": "Dinner in the ski village."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "샌프란시스코(차로 약 3~4시간)",
+     "en": "San Francisco (3–4 hours by car)",
+     "h": "#usa/san-francisco"
+    }
+   ]
+  },
+  "canada/banff": {
+   "stay": [
+    {
+     "area": {
+      "ko": "밴프 타운",
+      "en": "Banff town"
+     },
+     "q": "Banff, Alberta",
+     "for": {
+      "ko": "식당과 상점, 투어 출발점.",
+      "en": "Restaurants, shops and tour pick-ups."
+     }
+    },
+    {
+     "area": {
+      "ko": "캔모어",
+      "en": "Canmore"
+     },
+     "q": "Canmore, Alberta",
+     "for": {
+      "ko": "조금 더 합리적, 공원 입구 밖.",
+      "en": "Better value, just outside the park gate."
+     }
+    },
+    {
+     "area": {
+      "ko": "레이크 루이스",
+      "en": "Lake Louise"
+     },
+     "q": "Lake Louise, Alberta",
+     "for": {
+      "ko": "호수 바로 옆, 비쌉니다.",
+      "en": "Right by the lake, but pricey."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "모레인 호수와 레이크 루이스(여름엔 셔틀 예약; 모레인 도로는 보통 6~10월).",
+      "en": "Moraine Lake and Lake Louise (book the summer shuttle; the Moraine road is usually open June to October)."
+     },
+     {
+      "t": "pm",
+      "ko": "밴프 곤돌라로 설퍼산.",
+      "en": "The Banff Gondola up Sulphur Mountain."
+     },
+     {
+      "t": "sunset",
+      "ko": "버밀리언 호수.",
+      "en": "Vermilion Lakes."
+     },
+     {
+      "t": "night",
+      "ko": "밴프 애비뉴 저녁과 온천(밴프 어퍼 핫 스프링스).",
+      "en": "Dinner on Banff Avenue and the Banff Upper Hot Springs.",
+      "c": 0
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "아이스필드 파크웨이 드라이브(종일).",
+      "en": "A drive along the Icefields Parkway (full day)."
+     },
+     {
+      "t": "night",
+      "ko": "캔모어 메인 스트리트.",
+      "en": "Canmore's Main Street.",
+      "c": 1
+     }
+    ]
+   ]
+  },
+  "canada/vancouver": {
+   "stay": [
+    {
+     "area": {
+      "ko": "다운타운",
+      "en": "Downtown"
+     },
+     "q": "Downtown Vancouver",
+     "for": {
+      "ko": "항구와 스탠리 파크, 교통이 편합니다.",
+      "en": "The harbour, Stanley Park and transit."
+     }
+    },
+    {
+     "area": {
+      "ko": "개스타운",
+      "en": "Gastown"
+     },
+     "q": "Gastown, Vancouver",
+     "for": {
+      "ko": "옛 거리의 식당과 바.",
+      "en": "Bars and restaurants in the old streets."
+     }
+    },
+    {
+     "area": {
+      "ko": "키칠라노",
+      "en": "Kitsilano"
+     },
+     "q": "Kitsilano, Vancouver",
+     "for": {
+      "ko": "해변 동네.",
+      "en": "A beach neighbourhood."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "스탠리 파크 방파제 자전거.",
+      "en": "Cycling the Stanley Park Seawall."
+     },
+     {
+      "t": "pm",
+      "ko": "그랜빌 아일랜드 시장.",
+      "en": "Granville Island Public Market."
+     },
+     {
+      "t": "sunset",
+      "ko": "잉글리시 베이 해변.",
+      "en": "English Bay Beach."
+     },
+     {
+      "t": "night",
+      "ko": "개스타운 증기 시계와 저녁.",
+      "en": "Gastown's steam clock and dinner."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "캐필라노 서스펜션 브리지.",
+      "en": "The Capilano Suspension Bridge."
+     },
+     {
+      "t": "pm",
+      "ko": "그라우스 마운틴(곤돌라).",
+      "en": "Grouse Mountain by gondola.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "그라우스 마운틴에서 도시 노을.",
+      "en": "Sunset over the city from Grouse Mountain.",
+      "c": 0
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "휘슬러",
+     "en": "Whistler"
+    },
+    {
+     "ko": "빅토리아(페리)",
+     "en": "Victoria (ferry)"
+    }
+   ]
+  },
+  "mexico/cancun": {
+   "stay": [
+    {
+     "area": {
+      "ko": "호텔존",
+      "en": "Hotel Zone"
+     },
+     "q": "Hotel Zone, Cancun",
+     "for": {
+      "ko": "카리브해 앞 대형 리조트.",
+      "en": "Big resorts on the Caribbean."
+     }
+    },
+    {
+     "area": {
+      "ko": "칸쿤 시내",
+      "en": "Downtown Cancún"
+     },
+     "q": "Downtown Cancun",
+     "for": {
+      "ko": "현지 식당, 비교적 합리적.",
+      "en": "Local food, better value."
+     }
+    },
+    {
+     "area": {
+      "ko": "플라야 델 카르멘",
+      "en": "Playa del Carmen"
+     },
+     "q": "Playa del Carmen",
+     "for": {
+      "ko": "걷기 좋은 5번가와 섬 페리.",
+      "en": "Walkable Fifth Avenue and the island ferry."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "호텔존 해변.",
+      "en": "The Hotel Zone beaches.",
+      "c": 0
+     },
+     {
+      "t": "pm",
+      "ko": "페리로 이슬라 무헤레스.",
+      "en": "The ferry to Isla Mujeres."
+     },
+     {
+      "t": "sunset",
+      "ko": "석호 쪽 해 지는 풍경.",
+      "en": "Sunset over the lagoon side."
+     },
+     {
+      "t": "night",
+      "ko": "호텔존 저녁.",
+      "en": "Dinner in the Hotel Zone."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "치첸이트사(이른 출발, 차로 약 2~3시간).",
+      "en": "Chichén Itzá (leave early; about 2–3 hours by car)."
+     },
+     {
+      "t": "pm",
+      "ko": "세노테에서 수영.",
+      "en": "A swim in a cenote."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "툴룸 유적",
+     "en": "The Tulum ruins"
+    },
+    {
+     "ko": "바칼라르 석호",
+     "en": "Bacalar lagoon",
+     "h": "#mexico/bacalar"
+    }
+   ]
+  },
+  "mexico/mexico-city": {
+   "stay": [
+    {
+     "area": {
+      "ko": "로마·콘데사",
+      "en": "Roma & Condesa"
+     },
+     "q": "Condesa, Mexico City",
+     "for": {
+      "ko": "나무 많은 거리의 카페와 식당.",
+      "en": "Cafés and restaurants on leafy streets."
+     }
+    },
+    {
+     "area": {
+      "ko": "센트로 이스토리코",
+      "en": "Centro Histórico"
+     },
+     "q": "Centro Historico, Mexico City",
+     "for": {
+      "ko": "소칼로와 박물관을 걸어서.",
+      "en": "Walk to the Zócalo and museums."
+     }
+    },
+    {
+     "area": {
+      "ko": "폴랑코",
+      "en": "Polanco"
+     },
+     "q": "Polanco, Mexico City",
+     "for": {
+      "ko": "고급 동네, 인류학 박물관 근처.",
+      "en": "Upscale, near the Anthropology Museum."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "소칼로 광장과 대성당, 템플로 마요르.",
+      "en": "The Zócalo, the cathedral and the Templo Mayor.",
+      "c": 2
+     },
+     {
+      "t": "pm",
+      "ko": "국립예술궁전과 알라메다 공원.",
+      "en": "The Palacio de Bellas Artes and Alameda Park.",
+      "c": 1
+     },
+     {
+      "t": "sunset",
+      "ko": "라틴아메리카 타워 전망대.",
+      "en": "The Torre Latinoamericana viewpoint."
+     },
+     {
+      "t": "night",
+      "ko": "로마·콘데사의 타코.",
+      "en": "Tacos in Roma and Condesa."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "국립인류학박물관.",
+      "en": "The National Museum of Anthropology."
+     },
+     {
+      "t": "pm",
+      "ko": "레포르마 거리의 독립기념탑과 차풀테펙.",
+      "en": "The Angel of Independence on Reforma, and Chapultepec.",
+      "c": 3
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "테오티우아칸 피라미드",
+     "en": "The pyramids of Teotihuacán"
+    },
+    {
+     "ko": "과달루페 대성당",
+     "en": "The Basilica of Guadalupe",
+     "h": "#mexico/mexico-city/0"
+    },
+    {
+     "ko": "케레타로",
+     "en": "Querétaro",
+     "h": "#mexico/queretaro"
+    }
+   ]
+  },
+  "mexico/queretaro": {
+   "stay": [
+    {
+     "area": {
+      "ko": "센트로 이스토리코",
+      "en": "Centro Histórico"
+     },
+     "q": "Centro Historico, Queretaro",
+     "for": {
+      "ko": "세계유산 구시가지를 걸어서.",
+      "en": "Walk the UNESCO-listed old town."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "아르마스 광장과 구시가지 성당들.",
+      "en": "Plaza de Armas and the old-town churches.",
+      "c": 1
+     },
+     {
+      "t": "pm",
+      "ko": "수도교 전망대.",
+      "en": "The aqueduct viewpoint."
+     },
+     {
+      "t": "sunset",
+      "ko": "시내 전경.",
+      "en": "A view over the city.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "광장 주변 저녁.",
+      "en": "Dinner around the plazas."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "페냐 데 베르날",
+     "en": "Peña de Bernal"
+    },
+    {
+     "ko": "와이너리 길",
+     "en": "The wine route"
+    },
+    {
+     "ko": "멕시코시티",
+     "en": "Mexico City",
+     "h": "#mexico/mexico-city"
+    }
+   ]
+  },
+  "mexico/bacalar": {
+   "stay": [
+    {
+     "area": {
+      "ko": "석호 앞",
+      "en": "On the lagoon"
+     },
+     "q": "Bacalar",
+     "for": {
+      "ko": "물가 숙소와 부두.",
+      "en": "Waterside stays with their own docks."
+     }
+    },
+    {
+     "area": {
+      "ko": "마을 중심",
+      "en": "Town centre"
+     },
+     "q": "Bacalar town",
+     "for": {
+      "ko": "식당과 요새를 걸어서.",
+      "en": "Walk to food and the fort."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "일곱 빛깔 석호 보트나 패들보드.",
+      "en": "A boat or paddleboard on the Lagoon of Seven Colours.",
+      "c": 0
+     },
+     {
+      "t": "pm",
+      "ko": "세노테 아술에서 수영.",
+      "en": "A swim at Cenote Azul."
+     },
+     {
+      "t": "sunset",
+      "ko": "석호 부두.",
+      "en": "A lagoon dock.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "산펠리페 요새 주변 저녁.",
+      "en": "Dinner near San Felipe fort."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "칸쿤",
+     "en": "Cancún",
+     "h": "#mexico/cancun"
+    }
+   ]
+  },
+  "mexico/popocatepetl": {
+   "stay": [
+    {
+     "area": {
+      "ko": "푸에블라",
+      "en": "Puebla"
+     },
+     "q": "Puebla, Mexico",
+     "for": {
+      "ko": "바로크 도시, 화산 전망.",
+      "en": "A baroque city with volcano views."
+     }
+    },
+    {
+     "area": {
+      "ko": "촐룰라",
+      "en": "Cholula"
+     },
+     "q": "Cholula, Puebla",
+     "for": {
+      "ko": "피라미드 위 성당과 화산.",
+      "en": "A church on a pyramid, with the volcano behind."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "맑은 아침에 화산 카메라 확인 후 촐룰라 피라미드 성당으로(화산은 출입 금지, 경보 확인).",
+      "en": "Check the volcano cam on a clear morning, then go to the church atop Cholula's pyramid (the volcano itself is off-limits; check the alert level).",
+      "c": 0
+     },
+     {
+      "t": "pm",
+      "ko": "푸에블라 구시가지와 탈라베라 도자기.",
+      "en": "Puebla's old town and Talavera pottery."
+     },
+     {
+      "t": "night",
+      "ko": "몰레 포블라노 저녁.",
+      "en": "Mole poblano for dinner."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "멕시코시티",
+     "en": "Mexico City",
+     "h": "#mexico/mexico-city"
+    }
+   ]
+  },
+  "cayman/george-town": {
+   "stay": [
+    {
+     "area": {
+      "ko": "세븐 마일 비치",
+      "en": "Seven Mile Beach"
+     },
+     "q": "Seven Mile Beach, Grand Cayman",
+     "for": {
+      "ko": "하얀 모래 해변의 리조트.",
+      "en": "Resorts on the white-sand beach."
+     }
+    },
+    {
+     "area": {
+      "ko": "조지타운",
+      "en": "George Town"
+     },
+     "q": "George Town, Grand Cayman",
+     "for": {
+      "ko": "항구와 상점.",
+      "en": "The harbour and shops."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "스팅레이 시티 보트 투어.",
+      "en": "A boat trip to Stingray City."
+     },
+     {
+      "t": "pm",
+      "ko": "세븐 마일 비치.",
+      "en": "Seven Mile Beach.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "서쪽 해변 노을.",
+      "en": "Sunset on the west-facing beach.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "캠프 해변 식당.",
+      "en": "A beach restaurant."
+     }
+    ]
+   ]
+  },
+  "brazil/rio": {
+   "stay": [
+    {
+     "area": {
+      "ko": "코파카바나",
+      "en": "Copacabana"
+     },
+     "q": "Copacabana, Rio de Janeiro",
+     "for": {
+      "ko": "해변 앞 호텔이 많습니다.",
+      "en": "Plenty of beachfront hotels."
+     }
+    },
+    {
+     "area": {
+      "ko": "이파네마",
+      "en": "Ipanema"
+     },
+     "q": "Ipanema, Rio de Janeiro",
+     "for": {
+      "ko": "조금 더 세련된 해변 동네.",
+      "en": "A slightly smarter beach neighbourhood."
+     }
+    },
+    {
+     "area": {
+      "ko": "보타포구",
+      "en": "Botafogo"
+     },
+     "q": "Botafogo, Rio de Janeiro",
+     "for": {
+      "ko": "식당과 지하철, 슈가로프 근처.",
+      "en": "Restaurants, Metro, near Sugarloaf."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "코르코바도 예수상(맑은 날, 이른 시간).",
+      "en": "Christ the Redeemer on Corcovado (clear day, early)."
+     },
+     {
+      "t": "pm",
+      "ko": "코파카바나 해변.",
+      "en": "Copacabana Beach.",
+      "c": 0
+     },
+     {
+      "t": "sunset",
+      "ko": "슈가로프산 케이블카.",
+      "en": "The Sugarloaf cable car."
+     },
+     {
+      "t": "night",
+      "ko": "라파의 삼바.",
+      "en": "Samba in Lapa."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "셀라론 계단과 산타 테레자.",
+      "en": "The Selarón Steps and Santa Teresa."
+     },
+     {
+      "t": "pm",
+      "ko": "이파네마 해변.",
+      "en": "Ipanema Beach."
+     },
+     {
+      "t": "sunset",
+      "ko": "아르포아도르 바위에서 박수 치는 일몰.",
+      "en": "Applauding the sunset from Arpoador rock."
+     }
+    ]
+   ]
+  },
+  "south-africa/cape-town": {
+   "stay": [
+    {
+     "area": {
+      "ko": "V&A 워터프런트",
+      "en": "V&A Waterfront"
+     },
+     "q": "V&A Waterfront, Cape Town",
+     "for": {
+      "ko": "항구와 식당, 비교적 안전한 지역.",
+      "en": "Harbour, restaurants and a well-patrolled area."
+     }
+    },
+    {
+     "area": {
+      "ko": "시포인트",
+      "en": "Sea Point"
+     },
+     "q": "Sea Point, Cape Town",
+     "for": {
+      "ko": "바닷가 산책로와 노을.",
+      "en": "The seafront promenade and sunsets."
+     }
+    },
+    {
+     "area": {
+      "ko": "캠스 베이",
+      "en": "Camps Bay"
+     },
+     "q": "Camps Bay, Cape Town",
+     "for": {
+      "ko": "해변과 열두 사도 산.",
+      "en": "The beach and the Twelve Apostles."
+     }
+    }
+   ],
+   "days": [
+    [
+     {
+      "t": "am",
+      "ko": "테이블 마운틴 케이블카(바람이 세면 멈춤).",
+      "en": "The Table Mountain cableway (stops in strong wind)."
+     },
+     {
+      "t": "pm",
+      "ko": "보캅의 알록달록한 집들.",
+      "en": "The colourful houses of Bo-Kaap."
+     },
+     {
+      "t": "sunset",
+      "ko": "시포인트 산책로나 라이언스 헤드.",
+      "en": "The Sea Point promenade or Lion's Head.",
+      "c": 0
+     },
+     {
+      "t": "night",
+      "ko": "V&A 워터프런트.",
+      "en": "The V&A Waterfront."
+     }
+    ],
+    [
+     {
+      "t": "am",
+      "ko": "희망봉과 볼더스 비치의 펭귄(종일).",
+      "en": "The Cape of Good Hope and the penguins at Boulders Beach (full day)."
+     },
+     {
+      "t": "sunset",
+      "ko": "캠스 베이.",
+      "en": "Camps Bay."
+     }
+    ]
+   ],
+   "daytrips": [
+    {
+     "ko": "스텔렌보스 와이너리",
+     "en": "Stellenbosch wineries"
+    },
+    {
+     "ko": "로벤섬(예약)",
+     "en": "Robben Island (booking needed)"
+    }
+   ]
+  }
+ }
 }
