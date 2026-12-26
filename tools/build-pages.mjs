@@ -47,7 +47,10 @@ function makeLang(lang) {
   };
 }
 
-const adMeta = client ? `<meta name="google-adsense-account" content="${esc(client)}">` : '';
+const naver = (mon.site?.naverVerification || '').trim();
+// 확인 태그: 애드센스, 네이버 서치어드바이저
+const adMeta = [client ? `<meta name="google-adsense-account" content="${esc(client)}">` : '',
+  naver ? `<meta name="naver-site-verification" content="${esc(naver)}">` : ''].filter(Boolean).join('\n');
 const adBlock = L => client && listSlot ? `<aside class="wrap ad" aria-label="${L.t('광고', 'Advertisement')}"><small>${L.t('광고', 'Ad')}</small>
 <ins class="adsbygoogle" style="display:block" data-ad-client="${esc(client)}" data-ad-slot="${esc(listSlot)}" data-ad-format="auto" data-full-width-responsive="true"></ins>
 <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(client)}"></script>
@@ -194,7 +197,7 @@ for (const f of ['index.html', 'about.html', '404.html']) {
   if (!existsSync(p)) continue;
   let h = readFileSync(p, 'utf8').split(DEFAULT).join(BASE);
   if (domain) h = h.split('"/world-livecam/').join('"/');
-  if (adMeta && !h.includes('google-adsense-account')) h = h.replace('</head>', `${adMeta}\n</head>`);
+  if (adMeta && !h.includes('google-adsense-account') && !h.includes('naver-site-verification')) h = h.replace('</head>', `${adMeta}\n</head>`);
   writeFileSync(p, h);
 }
 console.log(`안내 페이지 ${pages.length}개(영어·한국어), 사이트맵 ${urls.length}개 주소, 주소 ${BASE}${domain ? ' (CNAME)' : ''}${client ? ', ads.txt' : ''}`);

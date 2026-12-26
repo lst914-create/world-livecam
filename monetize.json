@@ -3,7 +3,9 @@
   "disclosure": "일부 링크는 제휴 링크입니다. 이 링크로 예약하면 ViewMundo가 수수료를 받을 수 있으며, 이용자가 내는 금액은 같습니다.",
   "site": {
     "domain": "viewmundo.com",
-    "domainNote": "개인 도메인(예: viewmundo.com)을 사면 여기에 넣는다. 배포 때 CNAME과 주소(canonical·사이트맵)가 이 도메인으로 바뀐다. 애드센스는 github.io 주소로는 신청할 수 없다."
+    "domainNote": "개인 도메인(예: viewmundo.com)을 사면 여기에 넣는다. 배포 때 CNAME과 주소(canonical·사이트맵)가 이 도메인으로 바뀐다. 애드센스는 github.io 주소로는 신청할 수 없다.",
+    "naverVerification": "",
+    "naverNote": "네이버 서치어드바이저 HTML 태그 확인값(<meta name=\"naver-site-verification\" content=\"...\"> 의 content). 넣으면 배포 때 모든 페이지 <head>에 들어간다."
   },
   "partners": {
     "stay": {
