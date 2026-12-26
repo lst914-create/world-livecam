@@ -101,7 +101,7 @@ ${adBlock(L)}
 <footer class="foot"><div class="wrap">
   <p>${L.t(`${SITE}는 세계 관광지의 지금 모습을 방송사·관광청·지자체 등 공식 채널의 라이브 카메라로 보여 주는 서비스입니다. 안내문은 ${SITE}가 직접 썼습니다.`,
     `${SITE} shows famous places around the world as they are right now, through live cams from official channels such as broadcasters, tourism boards and local governments. Guide texts are written by ${SITE}.`)}</p>
-  <p class="small"><a href="${root}about.html${L.ko ? '?lang=ko' : '?lang=en'}" style="text-decoration:underline">${L.t('서비스 소개 · 저작권 및 개인정보 안내 · 문의', 'About · Copyright &amp; privacy · Contact')}</a></p>
+  <p class="small"><a href="${root}about.html${L.ko ? '?lang=ko' : '?lang=en'}" style="text-decoration:underline">${L.t('서비스 소개', 'About')}</a> · <a href="${root}privacy.html${L.ko ? '?lang=ko' : '?lang=en'}" style="text-decoration:underline">${L.t('개인정보처리방침', 'Privacy policy')}</a> · <a href="${root}about.html${L.ko ? '?lang=ko#contact-ko' : '?lang=en#contact'}" style="text-decoration:underline">${L.t('문의', 'Contact')}</a></p>
 </div></footer>
 </body>
 </html>
@@ -195,6 +195,9 @@ ${c.cities.map(ci => { const cin = L.city(c, ci); return `<section class="g-city
 <h1>🇰🇷 ${L.t('국내 스키장·해수욕장 실시간 카메라', 'South Korea ski resort &amp; beach live cams')}</h1>
 <p class="guide">${L.t('출발 전에 슬로프의 눈 상태와 바다의 파도를 확인할 수 있도록, 리조트·지자체·연구기관이 공개한 카메라를 모았습니다. 일부 스키장은 리조트 홈페이지의 공식 웹캠으로 연결됩니다. 스키장 화면에는 예상 적설과 최저 기온을, 바다 화면에는 앞바다 파도 높이와 수온을 함께 보여 줍니다.',
   'Check the snow on the slopes and the waves at the beach before you set off. These are cameras published by resorts, local governments and research institutes; some ski resorts link to the webcam page on their own (Korean-language) website. Ski pages add expected snowfall and the overnight low; beach pages add offshore wave height and water temperature.')}</p>
+${(() => { const a = readMd(`content/country/kr.${L.lang}.md`); return a ? `<article class="g-article">
+${md(a.body, linker(root, '../'))}
+</article>` : ''; })()}
 ${korea.sections.map(s0 => { const sec = L.section(s0); return `<section class="g-city" id="${sec.id}">
   <h2>${sec.icon || ''} ${esc(sec.name)}</h2>
   <p>${esc(sec.desc || '')}</p>
@@ -339,7 +342,7 @@ build(makeLang('en'));
 build(makeLang('ko'));
 
 // 사이트맵·robots
-const urls = ['', 'about.html', ...pages];
+const urls = ['', 'about.html', 'privacy.html', ...pages];
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
@@ -353,7 +356,7 @@ if (client) writeFileSync(join(OUT, 'ads.txt'), `google.com, ${client.replace(/^
 
 // 첫 화면·소개 화면의 주소와 확인 태그
 // 개인 도메인이면 사이트가 루트(/)에 놓이므로 404.html의 /world-livecam/ 경로도 / 로 바꾼다
-for (const f of ['index.html', 'about.html', '404.html']) {
+for (const f of ['index.html', 'about.html', 'privacy.html', '404.html']) {
   const p = join(OUT, f);
   if (!existsSync(p)) continue;
   let h = readFileSync(p, 'utf8').split(DEFAULT).join(BASE);

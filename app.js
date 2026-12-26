@@ -319,7 +319,7 @@
     const d = wxGet(wxKey(ci));
     const tours = (tripLinks(ci.spots[0]) || []).filter(l => !/booking/i.test(l.site));
     const tourBtns = tours.length ? `<p class="t-actions">${tours.map(l => `<a class="btn" href="${esc(l.href)}" target="_blank" rel="${relAff()}">${esc(l.label)}<small>${esc(l.site)}</small></a>`).join('')}</p>` : '';
-    if (!g) return `<p class="t-note">${tr(`${esc(ci.name)} 추천 코스는 준비 중입니다. 우선 카메라가 있는 명소부터 둘러보세요.`, `A suggested route for ${esc(ci.name)} is coming soon. Start with the landmarks that have cams.`)}</p>
+    if (!g) return `<p class="t-note">${tr(`${esc(ci.name)}에서는 카메라가 있는 명소부터 둘러보세요.`, `In ${esc(ci.name)}, start with the landmarks that have cams.`)}</p>
       <ol class="t-steps">${ci.spots.filter(x => x.type !== 'windy').map(x => `<li><span class="t-slot">📍</span><div><p>${esc(x.name)}</p><a href="${link(x)}">${tr('지금 모습 보기', 'See it now')} ▶</a></div></li>`).join('')}</ol>
       ${c.snap ? '' : `<p class="vc-links"><a href="${KO ? 'ko/' : ''}guide/${c.id}/">${tr(`${esc(c.name)} 여행 안내 읽기 →`, `Read the ${esc(c.name)} guide →`)}</a></p>`}${tourBtns}`;
     const days = g.days.slice(0, Math.max(1, n));
