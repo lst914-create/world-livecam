@@ -2682,5 +2682,157 @@
     "Robben Island (reserva necesaria)"
    ]
   }
+ },
+ "tripCountries": {
+  "japan": {
+   "cur": "Yen japonés (JPY)",
+   "adapter": "Los enchufes son de dos patas planas (tipo A). El voltaje es de 100 V, que admiten casi todos los cargadores de móvil y portátil, pero revisa secadores y planchas de pelo.",
+   "pay": "Las tarjetas se aceptan mucho, pero algunos restaurantes pequeños, santuarios y mercados solo aceptan efectivo. No se suele dejar propina."
+  },
+  "korea": {
+   "cur": "Won surcoreano (KRW)",
+   "adapter": "Los enchufes son de dos patas redondas (tipos C y F), a 220 V.",
+   "pay": "Las tarjetas y los pagos con el móvil se aceptan casi en todas partes. No se suele dejar propina. La tarjeta T-money sirve para metro y autobús."
+  },
+  "taiwan": {
+   "cur": "Nuevo dólar taiwanés (TWD)",
+   "adapter": "Los enchufes son de dos patas planas (tipo A), a 110 V. La mayoría de los cargadores sirven; los aparatos solo de 220 V, no.",
+   "pay": "Los mercados nocturnos y los puestos pequeños prefieren efectivo. La EasyCard sirve para el MRT, los autobuses y las tiendas de conveniencia."
+  },
+  "hong-kong": {
+   "cur": "Dólar de Hong Kong (HKD)",
+   "adapter": "Los enchufes son británicos de tres patas (tipo G), a 220 V.",
+   "pay": "La tarjeta Octopus sirve para el MTR, los tranvías, los ferris y las tiendas de conveniencia."
+  },
+  "thailand": {
+   "cur": "Baht tailandés (THB)",
+   "adapter": "Muchos enchufes admiten clavijas redondas de dos patas (tipo C) y también planas; lo más seguro es un adaptador universal. 220 V.",
+   "pay": "Los puestos callejeros, los mercados y los tuk-tuks solo aceptan efectivo. En los templos hay que cubrir hombros y rodillas."
+  },
+  "indonesia": {
+   "cur": "Rupia indonesia (IDR)",
+   "adapter": "Los enchufes son de dos patas redondas (tipos C y F), a 230 V.",
+   "pay": "Cambia dinero solo en casas de cambio autorizadas. En los templos te pedirán llevar sarong, que suelen prestar en la entrada."
+  },
+  "turkey": {
+   "cur": "Lira turca (TRY)",
+   "adapter": "Los enchufes son de dos patas redondas (tipos C y F), a 230 V.",
+   "pay": "La Istanbulkart sirve para tranvías, metro y ferris. En las mezquitas hay que vestir con discreción, y las mujeres se cubren el pelo."
+  },
+  "israel": {
+   "cur": "Nuevo séquel israelí (ILS)",
+   "adapter": "Los enchufes admiten clavijas finas redondas de dos patas (tipo C) y el tipo H local; lo más seguro es un adaptador universal. 230 V.",
+   "pay": "Consulta las recomendaciones de viaje de tu gobierno antes de ir. Casi todo el transporte público se detiene desde el atardecer del viernes hasta la noche del sábado."
+  },
+  "uk": {
+   "cur": "Libra esterlina (GBP)",
+   "adapter": "Los enchufes son británicos de tres patas (tipo G), a 230 V.",
+   "pay": "Las tarjetas sin contacto funcionan casi en todas partes, incluidos el metro y los autobuses."
+  },
+  "ireland": {
+   "cur": "Euro (EUR)",
+   "adapter": "Los enchufes son británicos de tres patas (tipo G), a 230 V.",
+   "pay": "Las tarjetas se aceptan casi en todas partes."
+  },
+  "france": {
+   "cur": "Euro (EUR)",
+   "adapter": "Los enchufes son de dos patas redondas (tipos C y E), a 230 V.",
+   "pay": "Muchos museos y miradores populares requieren reserva con hora."
+  },
+  "spain": {
+   "cur": "Euro (EUR)",
+   "adapter": "Los enchufes son de dos patas redondas (tipos C y F), a 230 V.",
+   "pay": "La cena suele empezar hacia las 21:00."
+  },
+  "italy": {
+   "cur": "Euro (EUR)",
+   "adapter": "La mayoría de los enchufes admiten dos patas redondas (tipos C y F), pero algunos solo el tipo L de tres patas; un adaptador universal ayuda. 230 V.",
+   "pay": "Los hoteles suelen cobrar al llegar una tasa turística por noche. En las iglesias hay que cubrir hombros y rodillas."
+  },
+  "germany": {
+   "cur": "Euro (EUR)",
+   "adapter": "Los enchufes son de dos patas redondas (tipos C y F), a 230 V.",
+   "pay": "Algunas tiendas pequeñas y panaderías solo aceptan efectivo, y la mayoría de las tiendas cierran los domingos."
+  },
+  "switzerland": {
+   "cur": "Franco suizo (CHF)",
+   "adapter": "Los enchufes admiten clavijas finas redondas de dos patas (tipo C) y el tipo J suizo; las clavijas gruesas tipo F suelen necesitar adaptador. 230 V.",
+   "pay": "Los precios son altos. El Swiss Travel Pass incluye trenes, barcos y muchos museos."
+  },
+  "netherlands": {
+   "cur": "Euro (EUR)",
+   "adapter": "Los enchufes son de dos patas redondas (tipos C y F), a 230 V.",
+   "pay": "Algunas tiendas solo aceptan tarjeta de débito. Cuidado con los carriles bici al caminar."
+  },
+  "czechia": {
+   "cur": "Corona checa (CZK)",
+   "adapter": "Los enchufes son de dos patas redondas (tipos C y E), a 230 V.",
+   "pay": "La moneda es la corona, no el euro. Revisa las comisiones de las casas de cambio de la calle."
+  },
+  "croatia": {
+   "cur": "Euro (EUR)",
+   "adapter": "Los enchufes son de dos patas redondas (tipos C y F), a 230 V.",
+   "pay": "En verano los ferris a las islas se agotan pronto, así que reserva con antelación."
+  },
+  "slovenia": {
+   "cur": "Euro (EUR)",
+   "adapter": "Los enchufes son de dos patas redondas (tipos C y F), a 230 V.",
+   "pay": "Para circular por autopista hace falta la viñeta electrónica."
+  },
+  "portugal": {
+   "cur": "Euro (EUR)",
+   "adapter": "Los enchufes son de dos patas redondas (tipos C y F), a 230 V.",
+   "pay": "En los senderos de montaña de Madeira el tiempo cambia rápido, así que lleva una capa cortavientos."
+  },
+  "sweden": {
+   "cur": "Corona sueca (SEK)",
+   "adapter": "Los enchufes son de dos patas redondas (tipos C y F), a 230 V.",
+   "pay": "Suecia es casi sin efectivo y muchos sitios no lo aceptan, así que lleva tarjeta."
+  },
+  "norway": {
+   "cur": "Corona noruega (NOK)",
+   "adapter": "Los enchufes son de dos patas redondas (tipos C y F), a 230 V.",
+   "pay": "Las tarjetas funcionan casi en todas partes. Los precios son altos."
+  },
+  "iceland": {
+   "cur": "Corona islandesa (ISK)",
+   "adapter": "Los enchufes son de dos patas redondas (tipos C y F), a 230 V.",
+   "pay": "Las tarjetas funcionan casi en todas partes. En invierno, consulta el estado de las carreteras en umferdin.is antes de conducir."
+  },
+  "usa": {
+   "cur": "Dólar estadounidense (USD)",
+   "adapter": "Los enchufes son de dos patas planas (tipos A y B), a 120 V.",
+   "pay": "La propina en restaurantes suele ser del 15–20 %, y el impuesto sobre las ventas se suma al pagar."
+  },
+  "canada": {
+   "cur": "Dólar canadiense (CAD)",
+   "adapter": "Los enchufes son de dos patas planas (tipos A y B), a 120 V.",
+   "pay": "La propina en restaurantes suele ser del 15–20 %, y los impuestos se suman al pagar."
+  },
+  "mexico": {
+   "cur": "Peso mexicano (MXN)",
+   "adapter": "Los enchufes son de dos patas planas (tipos A y B), a 127 V.",
+   "pay": "La propina en restaurantes suele ser del 10–15 %. En mercados y puestos callejeros es mejor llevar efectivo."
+  },
+  "cayman": {
+   "cur": "Dólar de las Islas Caimán (KYD); el dólar estadounidense se acepta mucho",
+   "adapter": "Los enchufes son de dos patas planas (tipos A y B), a 120 V.",
+   "pay": "Los precios son altos y la cuenta del restaurante suele incluir el servicio."
+  },
+  "brazil": {
+   "cur": "Real brasileño (BRL)",
+   "adapter": "Los enchufes admiten clavijas finas redondas de dos patas (tipo C) y el tipo N local. En Río casi todo es de 127 V, así que revisa tus aparatos.",
+   "pay": "Lleva a la playa solo lo necesario y no saques el móvil a la vista en la calle."
+  },
+  "south-africa": {
+   "cur": "Rand sudafricano (ZAR)",
+   "adapter": "Muchos enchufes son del tipo M, de tres patas grandes; lleva un adaptador para Sudáfrica. 230 V.",
+   "pay": "La propina en restaurantes suele ser del 10–15 %. Pregunta en el hotel por los cortes de luz programados (load-shedding)."
+  },
+  "australia": {
+   "cur": "Dólar australiano (AUD)",
+   "adapter": "Los enchufes son de dos o tres patas en ángulo (tipo I), a 230 V.",
+   "pay": "El índice UV es muy alto, así que lleva protector solar y gorra."
+  }
  }
 }
