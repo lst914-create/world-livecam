@@ -309,3 +309,37 @@ h1,h2,h3{letter-spacing:-.025em;margin:0}
   .search{order:5;flex-basis:100%;max-width:none;margin:0}
   .search input{height:40px}
 }
+
+/* 지금 볼 만한 곳 */
+.now-row h3{font-size:17px;margin:0 0 12px}
+.now-row+.now-row{margin-top:26px}
+.now-cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
+.now-cards .cam{scroll-snap-align:start}
+@media(min-width:1100px){.now-cards{grid-auto-columns:calc((100% - 42px)/4)}}
+.now-tag{font-style:normal;color:var(--sun)}
+
+/* 보일까 지수 */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.vcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.vc-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.vcard p,.visbox p{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.vcard p b,.visbox p b{color:var(--ink);font-weight:600}
+.vc-links{display:flex;gap:16px;flex-wrap:wrap}
+.vc-links a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.vbadge{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap;vertical-align:middle;line-height:1.5}
+.vbar{display:flex;gap:2px;height:22px}
+.vbar i{flex:1;border-radius:3px}
+.vbar i.day0{margin-left:5px}
+.v-hi{background:#2fb36b;color:#06150d}
+.v-mid{background:#d9a72b;color:#1a1303}
+.v-lo{background:#c2473c;color:#fff}
+.v-dark{background:#2a2e37;color:var(--mute)}
+.v-na{background:#1d2027;color:var(--mute)}
+.vlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+.vlegend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.visbox h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vhours{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.vhours li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px;font-variant-numeric:tabular-nums}
+.vhours small{color:var(--mute)}
+.vsum{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.vsum li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}

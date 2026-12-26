@@ -6,6 +6,7 @@
 //   https://api.met.no/doc/TermsOfService
 // - 파도 높이: NOAA WAVEWATCH III 전 지구 모델 (PacIOOS ERDDAP 제공, 자유 이용·재배포 가능)
 // - 수온: NOAA Coral Reef Watch 위성 수온 5km (제한 없이 이용 가능, 출처 표시 요청)
+// - 지자기 Kp 예보(오로라): NOAA SWPC (미국 정부 저작물, 자유 이용)
 //
 // 실행: node tools/weather-sync.mjs   (키 필요 없음)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -32,6 +33,65 @@ if (existsSync('korea.json')) {
     add(p, 'Asia/Seoul');
     if (sec.id === 'sea') sea.push(p);
   }
+}
+
+// ---------- 보일까 지수 대상 (views.json) ----------
+const views = existsSync('views.json') ? JSON.parse(readFileSync('views.json', 'utf8')).targets : [];
+const tzOf = path => { const [c, ci] = path.split('/'); const C = feeds.countries.find(x => x.id === c), CI = C && C.cities.find(x => x.id === ci); return (CI && (CI.tz || C.tz)) || 'UTC'; };
+const vByKey = new Map();
+for (const v of views) { add(v, tzOf(v.cams[0])); vByKey.set(key(v), [...(vByKey.get(key(v)) || []), v]); }
+
+// 태양 고도(도). 보일까 지수에서 낮·밤을 가른다.
+function sunAlt(lat, lon, ms) {
+  const rad = Math.PI / 180, d = ms / 864e5 - 10957.5;
+  const g = (357.529 + 0.98560028 * d) * rad, q = 280.459 + 0.98564736 * d;
+  const L = (q + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * rad, e = (23.439 - 0.00000036 * d) * rad;
+  const dec = Math.asin(Math.sin(e) * Math.sin(L)), ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L));
+  const ha = ((18.697374558 + 24.06570982441908 * d) % 24) * 15 * rad + lon * rad - ra;
+  return Math.asin(Math.sin(lat * rad) * Math.sin(dec) + Math.cos(lat * rad) * Math.cos(dec) * Math.cos(ha)) / rad;
+}
+
+// 지자기 Kp 예보 (3시간 간격). 오로라 대상이 있을 때만 받는다.
+let kp = [];
+if (views.some(v => v.type === 'aurora')) {
+  try {
+    const r = await fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json', { headers: { 'User-Agent': UA } });
+    const j = await r.json();
+    const rows = Array.isArray(j[0]) ? j.slice(1).map(x => ({ t: x[0], kp: x[1] })) : j.map(x => ({ t: x.time_tag, kp: x.kp }));
+    kp = rows.map(x => ({ t: Date.parse(/Z$/.test(x.t) ? x.t : x.t.replace(' ', 'T') + 'Z'), kp: +x.kp })).filter(x => Number.isFinite(x.t) && Number.isFinite(x.kp));
+  } catch (e) { console.warn('Kp 실패', e.message); }
+}
+const kpAt = ms => { let v = null; for (const x of kp) if (x.t <= ms && ms < x.t + 3 * 36e5) v = x.kp; return v; };
+
+// 앞으로 48시간, 매시 0~100점. -1은 의미 없는 시간(산: 밤 / 오로라: 밝음), null은 예보 없음.
+// 산(mountain): 낮은·중간 구름과 안개가 정상을 가린다. 스카이라인(skyline): 낮은 구름·안개·비가 문제.
+// 오로라(aurora): 전체 구름 × 지자기 활동, 태양이 지평선 아래 12° 이하일 때만.
+function visOf(j, v) {
+  const byT = new Map(j.properties.timeseries.map(t => [Date.parse(t.time), t]));
+  const t0 = new Date(); t0.setUTCMinutes(0, 0, 0);
+  const s = [], k = [];
+  for (let h = 0; h < 48; h++) {
+    const ms = t0.getTime() + h * 36e5, t = byT.get(ms);
+    if (!t) { s.push(null); continue; }
+    const i = t.data.instant.details, f = x => Math.min(Math.max((x ?? 0) / 100, 0), 1);
+    const L = f(i.cloud_area_fraction_low), M = f(i.cloud_area_fraction_medium), H = f(i.cloud_area_fraction_high), F = f(i.fog_area_fraction);
+    const alt = sunAlt(v.lat, v.lon, ms + 18e5);
+    let c;
+    if (v.type === 'aurora') {
+      const kv = kpAt(ms); k.push(kv);
+      if (alt > -12) { s.push(-1); continue; }
+      const kf = kv == null ? 0.5 : kv >= 4 ? 1 : kv >= 3 ? 0.85 : kv >= 2 ? 0.6 : kv >= 1 ? 0.35 : 0.15;
+      c = (1 - f(i.cloud_area_fraction)) * kf;
+    } else if (v.type === 'mountain') {
+      if (alt < -3) { s.push(-1); continue; }
+      c = (1 - L) * (1 - 0.85 * M) * (1 - 0.15 * H) * (1 - F) * (i.relative_humidity >= 95 ? 0.85 : 1);
+    } else {
+      const rain = t.data.next_1_hours?.details?.precipitation_amount ?? 0;
+      c = (1 - 0.9 * L) * (1 - 0.25 * M) * (1 - F) * (rain >= 1 ? 0.7 : 1);
+    }
+    s.push(Math.round(c * 100));
+  }
+  return { t0: t0.toISOString(), s, ...(v.type === 'aurora' ? { k } : {}) };
 }
 
 // ---------- 일출·일몰 (NOAA 태양 계산식) ----------
@@ -91,19 +151,21 @@ function summarize(j, tz, lat, lon) {
   };
 }
 
-const out = { updated: new Date().toISOString(), w: {}, sea: {} };
+const out = { updated: new Date().toISOString(), w: {}, sea: {}, vis: {} };
 let ok = 0, fail = 0;
 for (const [k, p] of points) {
   const u = `https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=${p.lat.toFixed(2)}&lon=${p.lon.toFixed(2)}`;
   try {
     const r = await fetch(u, { headers: { 'User-Agent': UA } });
     if (!r.ok) throw new Error(r.status);
-    out.w[k] = summarize(await r.json(), p.tz || 'UTC', p.lat, p.lon);
+    const j = await r.json();
+    out.w[k] = summarize(j, p.tz || 'UTC', p.lat, p.lon);
+    for (const v of vByKey.get(k) || []) out.vis[v.id] = visOf(j, v);
     ok++;
   } catch (e) { fail++; console.warn('날씨 실패', k, e.message); }
   await sleep(120); // MET 권장: 초당 20회 이하
 }
-console.log(`날씨 ${ok}곳 성공, ${fail}곳 실패`);
+console.log(`날씨 ${ok}곳 성공, ${fail}곳 실패, 보일까 지수 ${Object.keys(out.vis).length}/${views.length}곳, Kp ${kp.length}칸`);
 
 // ---------- 바다: 파도(WW3, 0.5° 격자) · 수온(CRW, 0.05° 격자) ----------
 // 해안 바로 앞은 격자가 육지로 잡혀 값이 없을 수 있어, 주변 칸 중 가장 가까운 바다 값을 쓴다.

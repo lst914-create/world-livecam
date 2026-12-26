@@ -18,6 +18,8 @@ const OUT = process.argv[2] || '_site';
 const read = f => JSON.parse(readFileSync(f, 'utf8'));
 const feeds = read('feeds.json'), guidesKo = read('guides.json'), mon = read('monetize.json'), EN = read('i18n/en.json');
 const korea = existsSync('korea.json') ? read('korea.json') : null;
+const views = existsSync('views.json') ? read('views.json').targets : [];
+const wx = existsSync('weather.json') ? read('weather.json') : null; // 배포 워크플로가 바로 앞에서 만든다
 const SITE = 'ViewMundo';
 const DEFAULT = 'https://lst914-create.github.io/world-livecam/';
 const domain = (mon.site?.domain || '').trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
@@ -221,6 +223,98 @@ ${md(a.body, linker(root, '../../'))}
       title: `${a.meta.title} | ${SITE}`, desc: (a.meta.desc || '').slice(0, 155), body }));
   }
 
+  // 보일까 지수 (빌드 때의 예보로 만든다. 배포가 매시간 돌아서 매시간 새로 만들어진다)
+  if (views.length) {
+    const tzOf = v => { const [c, ci] = v.cams[0].split('/'); const C = feeds.countries.find(x => x.id === c), CI = C.cities.find(x => x.id === ci); return CI.tz || C.tz; };
+    const camOf = p => { const [c, ci, n] = p.split('/'); const C = feeds.countries.find(x => x.id === c), CI = C.cities.find(x => x.id === ci); return { C, CI, s: CI.spots[+n] }; };
+    const hm = (ms, tz) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms));
+    const dayOf = (ms, tz) => new Intl.DateTimeFormat(L.ko ? 'ko-KR' : 'en-GB', { timeZone: tz, month: 'long', day: 'numeric', weekday: 'short' }).format(new Date(ms));
+    const lev = x => (x == null ? 'na' : x < 0 ? 'dark' : x >= 65 ? 'hi' : x >= 35 ? 'mid' : 'lo');
+    const txt = (l, v) => l === 'dark' ? (v.type === 'aurora' ? L.t('밝은 시간', 'Too bright') : L.t('밤', 'Dark'))
+      : { hi: L.t('높음', 'Good'), mid: L.t('보통', 'Fair'), lo: L.t('낮음', 'Poor'), na: L.t('예보 없음', 'No forecast') }[l];
+    const nm = v => (L.ko ? v.name.ko : v.name.en);
+    const built = Date.now();
+    const krSame = tz => hm(built, tz) === hm(built, 'Asia/Seoul'); // 한국과 같은 시각이면 한국 시각을 따로 적지 않는다
+    // 빌드 시각부터 48시간
+    const state = v => {
+      const d = wx?.vis?.[v.id];
+      if (!d) return null;
+      const t0 = Date.parse(d.t0), i = Math.max(0, Math.floor((built - t0) / 36e5));
+      const hours = d.s.slice(i).map((x, j) => ({ ms: t0 + (i + j) * 36e5, x, k: d.k ? d.k[i + j] : null }));
+      return hours.length ? { hours, now: hours[0].x } : null;
+    };
+    // 현지 날짜별 가장 좋은 때
+    const byDay = (v, st) => {
+      const tz = tzOf(v), days = [];
+      for (const h of st.hours) {
+        const key = dayOf(h.ms, tz);
+        let d = days.find(x => x.key === key);
+        if (!d) days.push(d = { key, hours: [] });
+        d.hours.push(h);
+      }
+      return days.map(d => {
+        const best = Math.max(-1, ...d.hours.map(h => h.x ?? -1));
+        if (best < 0) return { key: d.key, text: v.type === 'aurora' ? L.t('어두운 시간이 남아 있지 않습니다', 'No dark hours left in this period') : L.t('남은 낮 시간이 없습니다', 'No daylight hours left in this period'), lev: 'dark' };
+        const thr = best >= 65 ? 65 : Math.max(best - 5, 0);
+        const good = d.hours.filter(h => h.x != null && h.x >= thr);
+        const from = good[0].ms, to = good[good.length - 1].ms + 36e5;
+        const kst = L.ko && !krSame(tz) ? ` (한국 시각 ${hm(from, 'Asia/Seoul')}–${hm(to, 'Asia/Seoul')})` : '';
+        return { key: d.key, lev: lev(best), text: `${L.t('가장 좋은 때', 'Best')}: ${L.t('현지', 'local')} ${hm(from, tz)}–${hm(to, tz)}${kst}` };
+      });
+    };
+    const bar = (v, st) => `<div class="vbar" aria-hidden="true">${st.hours.map(h => `<i class="v-${lev(h.x)}${hm(h.ms, tzOf(v)).startsWith('00') ? ' day0' : ''}"></i>`).join('')}</div>`;
+    const legend = v => `<p class="vlegend"><span><i class="v-hi"></i>${L.t('높음', 'Good')}</span><span><i class="v-mid"></i>${L.t('보통', 'Fair')}</span><span><i class="v-lo"></i>${L.t('낮음', 'Poor')}</span><span><i class="v-dark"></i>${txt('dark', v)}</span><span>${L.t('한 칸 = 1시간', 'One block = 1 hour')}</span></p>`;
+    const credit = v => `<p class="credit">${L.t('구름 예보', 'Cloud forecast')}: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0)${v.type === 'aurora' ? ` · ${L.t('지자기 Kp 예보', 'Kp forecast')}: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a>` : ''}</p>`;
+    const stamp = wx ? `${L.t('예보 기준', 'Forecast as of')} ${new Date(built).toISOString().slice(0, 16).replace('T', ' ')} UTC · ${L.t('매시간 새로 계산합니다', 'recalculated every hour')}` : L.t('지금은 예보를 불러오지 못했습니다. 잠시 뒤에 다시 확인해 주세요.', 'The forecast is not available right now. Please check back soon.');
+    const method = `<section class="g-city"><h2>${L.t('어떻게 계산하나요', 'How it works')}</h2>
+<article class="g-article"><p>${L.t('노르웨이 기상청(MET Norway)의 시간별 예보에서 낮은 구름, 중간 구름, 높은 구름, 안개의 양을 가져와 0~100점으로 바꿉니다. 65점 이상은 <b>높음</b>, 35~64점은 <b>보통</b>, 34점 이하는 <b>낮음</b>입니다.',
+  'We take the amount of low, medium and high cloud and fog from the hourly forecast of the Norwegian Meteorological Institute (MET Norway) and turn it into a score from 0 to 100. 65 or more is <b>good</b>, 35 to 64 is <b>fair</b> and 34 or less is <b>poor</b>.')}</p>
+<ul><li>${L.t('<b>산</b>(후지산, 포포카테페틀, 게이랑에르): 정상을 가리는 낮은·중간 구름과 안개를 가장 크게 봅니다. 해가 진 뒤에는 산이 보이지 않으므로 \'밤\'으로 표시합니다.', '<b>Mountains</b> (Mt. Fuji, Popocatépetl, Geiranger): low and medium cloud and fog, which hide the summit, count the most. After dark the mountain cannot be seen, so those hours are marked "dark".')}</li>
+<li>${L.t('<b>도시 전망</b>(타이베이 101, 빅토리아 항구, 금문교 등): 낮은 구름, 안개, 비를 봅니다. 야경도 의미가 있어 밤에도 점수를 냅니다.', '<b>City views</b> (Taipei 101, Victoria Harbour, the Golden Gate and more): low cloud, fog and rain. Night views count too, so these are scored around the clock.')}</li>
+<li>${L.t('<b>오로라</b>: 하늘이 충분히 어두울 때(태양이 지평선 아래 12° 이하)만, 전체 구름 양과 NOAA 우주기상예보센터의 지자기 Kp 예보를 곱해 계산합니다.', '<b>Northern lights</b>: only when the sky is dark enough (the sun more than 12° below the horizon), combining total cloud with the geomagnetic Kp forecast from NOAA\'s Space Weather Prediction Center.')}</li></ul>
+<p>${L.t('예보는 예보일 뿐입니다. 산 위에 생기는 작은 구름이나 지역 안개는 예보에 잘 잡히지 않으니, 출발 직전에는 라이브 카메라로 직접 확인하세요.', 'A forecast is only a forecast. Small clouds that form on a mountain, or patches of local fog, are hard to predict, so check the live cam just before you set off.')}</p></article></section>`;
+
+    for (const v of views) {
+      const root = up + '../../../', st = state(v), tz = tzOf(v), n = nm(v);
+      const cams = v.cams.map(camOf);
+      const hours = st ? `<ol class="vhours">${st.hours.map(h => { const l = lev(h.x); return `<li><span>${hm(h.ms, tz)}${L.ko && !krSame(tz) ? ` <small>한국 ${hm(h.ms, 'Asia/Seoul')}</small>` : ''}</span><span class="vbadge v-${l}">${txt(l, v)}${h.x >= 0 ? ` ${h.x}` : ''}</span></li>`; }).join('')}</ol>` : '';
+      const body = `${crumb(L, [[L.t('홈', 'Home'), app(root)], [L.t('여행지 안내', 'Travel guide'), '../../'], [L.t('오늘 보일까?', 'Visible today?'), '../'], [n]])}
+<h1>${esc(L.t(`${n}, 오늘 보일까? 시간대별 보일 가능성`, `Can you see ${n} today? Hourly visibility forecast`))}</h1>
+<p class="guide">${esc(L.t(v.tip.ko, v.tip.en))}</p>
+<p class="g-meta">${stamp}</p>
+${st ? `<section class="g-city"><h2>${L.t('지금', 'Right now')}: <span class="vbadge v-${lev(st.now)}">${txt(lev(st.now), v)}</span></h2>
+${bar(v, st)}${legend(v)}
+<ul class="vsum">${byDay(v, st).map(d => `<li><b>${esc(d.key)}</b> — ${esc(d.text)} <span class="vbadge v-${d.lev}">${txt(d.lev, v)}</span></li>`).join('')}</ul></section>
+<section class="g-city"><h2>${L.t(`시간대별 예보 (현지 시각${L.ko && !krSame(tz) ? ', 한국 시각 함께 표시' : ''})`, 'Hour by hour (local time)')}</h2>${hours}</section>` : ''}
+<section class="g-city"><h2>${L.t('라이브로 직접 확인하기', 'Check it live')}</h2><ul class="g-spots">${cams.map(({ C, CI, s }, i) => `<li><a href="${app(root, '#' + v.cams[i])}">${esc(L.spot(s))}</a><span>${C.flag} ${esc(L.city(C, CI))} · ${esc(L.channel(s.channel || ''))}</span></li>`).join('')}</ul></section>
+${method}
+${credit(v)}
+<p class="g-more"><a href="../">${L.t('다른 명소도 보기 →', 'See other landmarks →')}</a></p>`;
+      write(`${P}guide/visibility/${v.id}/index.html`, page(L, { path: `guide/visibility/${v.id}/`, root,
+        title: L.t(`${n} 오늘 보일까? 시간대별 예보와 라이브 카메라 | ${SITE}`, `Can you see ${n} today? Hourly forecast & live cam | ${SITE}`),
+        desc: L.t(`${n}이(가) 오늘 보일지 구름 예보로 매시간 계산합니다. 가장 잘 보이는 시간, 앞으로 48시간 예보, 라이브 카메라.`, `Will ${n} be visible today? Recalculated every hour from the cloud forecast: the best time to look, the next 48 hours, and the live cam.`).slice(0, 155), body }));
+    }
+
+    // 목록
+    {
+      const root = up + '../../';
+      const body = `${crumb(L, [[L.t('홈', 'Home'), app(root)], [L.t('여행지 안내', 'Travel guide'), '../'], [L.t('오늘 보일까?', 'Visible today?')]])}
+<h1>${L.t('오늘 보일까? 명소별 보일 가능성', 'Will it be visible today? Landmark visibility forecast')}</h1>
+<p class="guide">${L.t('후지산, 타이베이 101, 금문교, 아이슬란드 오로라처럼 \'보여야 의미 있는\' 명소가 지금과 앞으로 하루 동안 보일 가능성을 구름 예보로 계산했습니다. 가장 잘 보이는 시간을 확인하고 라이브 카메라로 직접 보세요.',
+  'For landmarks that only matter if you can see them — Mt. Fuji, Taipei 101, the Golden Gate, the northern lights over Iceland — we work out from the cloud forecast how likely they are to be visible now and over the next day. Find the best time, then watch it live.')}</p>
+<p class="g-meta">${stamp}</p>
+<div class="vgrid">${views.map(v => { const st = state(v); const days = st ? byDay(v, st) : []; return `<div class="vcard"><div class="vc-h"><b><a href="${v.id}/">${esc(nm(v))}</a></b>${st ? `<span class="vbadge v-${lev(st.now)}">${L.t('지금', 'Now')} ${txt(lev(st.now), v)}</span>` : ''}</div>
+${st ? bar(v, { hours: st.hours.slice(0, 24) }) : ''}
+${days[0] ? `<p>${esc(days[0].key)} — ${esc(days[0].text)}</p>` : ''}
+<p class="vc-links"><a href="${v.id}/">${L.t('48시간 예보', '48-hour forecast')} →</a><a href="${app(root, '#' + v.cams[0])}">${L.t('라이브 보기', 'Watch live')}</a></p></div>`; }).join('\n')}</div>
+${method}
+${credit({ type: 'aurora' })}`;
+      write(`${P}guide/visibility/index.html`, page(L, { path: 'guide/visibility/', root,
+        title: L.t(`오늘 보일까? 후지산·타이베이 101·오로라 보일 가능성 예보 | ${SITE}`, `Visible today? Mt. Fuji, Taipei 101 & northern lights visibility forecast | ${SITE}`),
+        desc: L.t('후지산, 타이베이 101, 빅토리아 항구, 금문교, 아이슬란드 오로라 등 명소가 오늘 보일지 구름 예보로 매시간 계산합니다.', 'Hourly visibility forecasts for Mt. Fuji, Taipei 101, Victoria Harbour, the Golden Gate, the northern lights over Iceland and more, from the cloud forecast.'), body }));
+    }
+  }
+
   // 안내 첫 화면
   {
     const root = up + '../';
@@ -229,6 +323,7 @@ ${md(a.body, linker(root, '../../'))}
 <h1>${L.t('여행지 안내', 'Travel guide')}</h1>
 <p class="guide">${L.t('가기 전에 지금 그곳의 날씨와 붐비는 정도를 눈으로 확인해 보세요. 나라마다 시차와 여행하기 좋은 철, 카메라로 보기 좋은 시간을 정리했습니다.',
   'See the weather and the crowds with your own eyes before you go. For each country we note the time difference, the best season to visit and the best time to watch the cams.')}</p>
+${views.length ? `<section class="g-city"><h2>${L.t('오늘 보일까?', 'Visible today?')}</h2><p>${L.t('후지산, 타이베이 101, 금문교, 오로라처럼 보여야 의미 있는 명소가 오늘 보일지 구름 예보로 매시간 계산합니다.', 'Hourly forecasts of whether landmarks such as Mt. Fuji, Taipei 101, the Golden Gate and the northern lights will be visible today.')} <a href="visibility/">${L.t('명소별 예보 보기 →', 'See the forecasts →')}</a></p></section>` : ''}
 ${articleSlugs.length ? `<section class="g-city"><h2>${L.t('읽을거리', 'Articles')}</h2><ul class="g-list">${articleSlugs.map(slug => { const a = article(slug); return a ? `<li><a href="articles/${slug}/"><b>${esc(a.meta.title)}</b></a><p>${esc(a.meta.desc || '')}</p></li>` : ''; }).join('')}</ul></section>` : ''}
 ${regions.map(r => `<section class="g-city"><h2>${esc(L.region(r))}</h2><ul class="g-list">${feeds.countries.filter(c => c.region === r).map(c =>
   `<li><a href="${c.id}/"><b>${c.flag} ${esc(L.country(c))}</b></a><span>${esc(c.cities.map(ci => L.city(c, ci)).join(' · '))}</span><p>${esc(L.gCountry(c.id))}</p></li>`).join('')}</ul></section>`).join('\n')}

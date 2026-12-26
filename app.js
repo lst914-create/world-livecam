@@ -21,7 +21,7 @@
   // 메인 화면에 먼저 보여줄 대표 카메라(영상 ID)
   const FEATURED = ['dfVK7ld38Ys', 'ZxCeWQ3Lcig', 'nviU2HYj-Jc', 'J3xHBUgWRqc', '5uZa3-RMFos', 'IcTMxC_k57A', '6OgYfTMOmhY'];
 
-  let data, all = [], kr = null, kAll = [], mon = null, guide = null, region = '전체', player = null, ytResolve;
+  let data, all = [], kr = null, kAll = [], mon = null, guide = null, views = [], region = '전체', player = null, ytResolve;
   const apiReady = new Promise(r => (ytResolve = r));
   window.onYouTubeIframeAPIReady = () => ytResolve();
   // iframe_api가 이 파일보다 먼저 다 받아졌으면 위 콜백은 불리지 않는다
@@ -110,6 +110,146 @@
   const WX_CREDIT = `${tr('날씨', 'Weather')}: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0)`;
   const wxBox = p => wxKey(p) ? `<section class="wxbox" aria-label="${esc(p.name)} ${tr('날씨', 'weather')}"><h2>${tr(`${esc(p.name)} 날씨`, `Weather in ${esc(p.name)}`)}</h2><div data-wxp="${wxKey(p)}"><p class="wx-off">${tr('날씨를 불러오는 중…', 'Loading weather…')}</p></div><p class="credit">${WX_CREDIT}</p></section>` : '';
 
+  /* ---------- 태양 고도 (도). 지금 볼 만한 곳을 고를 때 브라우저에서 바로 계산한다 ---------- */
+  function sunAlt(lat, lon, ms) {
+    const rad = Math.PI / 180, d = ms / 864e5 - 10957.5;
+    const g = (357.529 + 0.98560028 * d) * rad, q = 280.459 + 0.98564736 * d;
+    const L = (q + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * rad, e = (23.439 - 0.00000036 * d) * rad;
+    const dec = Math.asin(Math.sin(e) * Math.sin(L)), ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L));
+    const ha = ((18.697374558 + 24.06570982441908 * d) % 24) * 15 * rad + lon * rad - ra;
+    return Math.asin(Math.sin(lat * rad) * Math.sin(dec) + Math.cos(lat * rad) * Math.cos(dec) * Math.cos(ha)) / rad;
+  }
+
+  /* ---------- 지금 볼 만한 곳: 해 뜨는 곳 · 해 지는 곳 · 야경 ---------- */
+  // 해 뜨고 지는 무렵: 태양 고도 -5°~7° (노을·블루아워 포함). 야경: -8° 아래이고 현지 18~23시.
+  // 같은 도시는 한 곳만, 대표 카메라를 먼저.
+  function nowPicks() {
+    const now = Date.now(), rise = [], set = [], night = [];
+    for (const s of all) {
+      if (s.type === 'windy' || !Number.isFinite(s.city.lat)) continue;
+      const a = sunAlt(s.city.lat, s.city.lon, now), b = sunAlt(s.city.lat, s.city.lon, now + 9e5);
+      const h = +local(s.city.tz).t.slice(0, 2);
+      const o = { s, a, h };
+      if (a >= -5 && a <= 7) (b > a ? rise : set).push(o);
+      else if (a < -8 && h >= 18 && h <= 23) night.push(o);
+    }
+    const star = o => (FEATURED.includes(o.s.video) ? 1 : 0);
+    const pick = (arr, cost) => {
+      const out = [], cities = new Set();
+      for (const o of arr.sort((x, y) => cost(x) - cost(y))) {
+        const k = o.s.country.id + '/' + o.s.city.id;
+        if (cities.has(k)) continue;
+        cities.add(k); out.push(o);
+        if (out.length === 8) break;
+      }
+      return out;
+    };
+    return {
+      rise: pick(rise, o => Math.abs(o.a - 1) - star(o) * 3),
+      set: pick(set, o => Math.abs(o.a - 1) - star(o) * 3),
+      night: pick(night, o => Math.abs(o.h - 20.5) - star(o)),
+    };
+  }
+  function nowSection() {
+    const p = nowPicks();
+    const card = (o, lab) => `<a class="cam" href="${link(o.s)}">${tile(o.s, false)}
+      <div class="meta"><b>${esc(o.s.name)}</b><span>${o.s.country.flag} ${esc(o.s.city.name)} · <em class="now-tag">${lab}</em></span></div></a>`;
+    const row = (list, title, lab) => list.length ? `<div class="now-row"><h3>${title}</h3><div class="now-cards">${list.map(o => card(o, lab(o))).join('')}</div></div>` : '';
+    const rows = row(p.set, tr('🌇 지금 해 지는 곳', '🌇 Sunset right now'), o => (o.a > 0 ? tr('해 지는 중', 'Sun going down') : tr('노을·블루아워', 'Dusk')))
+      + row(p.rise, tr('🌅 지금 해 뜨는 곳', '🌅 Sunrise right now'), o => (o.a < 0 ? tr('곧 해 뜸', 'Sunrise soon') : tr('해 뜨는 중', 'Sun coming up')))
+      + row(p.night, tr('🌃 지금 야경이 좋은 곳', '🌃 Night views right now'), () => tr('야경', 'Night view'));
+    if (!rows) return '';
+    return `<section class="wrap sec" id="now"><div class="sec-h"><div><h2>${tr('지금 볼 만한 곳', 'Worth watching right now')}</h2>
+      <p>${tr('카메라마다 지금 해의 위치를 계산해, 해가 뜨고 지는 곳과 야경이 좋은 곳을 골랐습니다. 열 때마다 바뀝니다.',
+        'We work out where the sun is at every cam and pick the places with a sunrise, a sunset or a night view at this very moment. It changes every time you look.')}</p></div></div>
+      ${rows}</section>`;
+  }
+  setInterval(() => { const n = $('now'); if (n) n.outerHTML = nowSection() || '<span id="now"></span>'; }, 300000);
+
+  /* ---------- 보일까 지수: 후지산·타이베이 101 같은 명소가 오늘 보일지 ----------
+     tools/weather-sync.mjs가 MET Norway 구름 예보(낮은·중간·높은 구름, 안개)로 앞으로 48시간 매시 점수를 만들어
+     weather.json의 vis에 넣는다. 오로라는 NOAA SWPC의 Kp 예보를 함께 쓴다. -1은 밤(산) 또는 밝은 시간(오로라). */
+  const vName = v => (KO ? v.name.ko : v.name.en);
+  const vPath = s => `${s.country.id}/${s.city.id}/${s.i}`;
+  const vLev = x => (x == null ? 'na' : x < 0 ? 'dark' : x >= 65 ? 'hi' : x >= 35 ? 'mid' : 'lo');
+  const vText = (l, v) => l === 'dark' ? (v.type === 'aurora' ? tr('밝은 시간', 'Too bright') : tr('밤', 'Dark'))
+    : { hi: tr('높음', 'Good'), mid: tr('보통', 'Fair'), lo: tr('낮음', 'Poor'), na: tr('예보 없음', 'No forecast') }[l];
+  const vTz = v => { const [c, ci] = v.cams[0].split('/'); const C = data.countries.find(x => x.id === c); const CI = C && C.cities.find(x => x.id === ci); return (CI && CI.tz) || 'UTC'; };
+  const hh = {};
+  const hourIn = (ms, tz) => (hh[tz || ''] = hh[tz || ''] || new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false })).format(new Date(ms));
+  const visGuide = v => `${KO ? 'ko/' : ''}guide/visibility/${v.id}/`;
+  function visState(v) {
+    const d = wxData && wxData.vis && wxData.vis[v.id];
+    if (!d) return null;
+    const t0 = Date.parse(d.t0), i = Math.floor((Date.now() - t0) / 36e5);
+    if (i < 0 || i >= d.s.length) return null;
+    // 앞으로 24시간 중 가장 좋은 때: 최고점 기준으로 이어지는 시간대
+    let best = -1;
+    for (let j = i; j < Math.min(i + 24, d.s.length); j++) if (d.s[j] != null && d.s[j] > best) best = d.s[j];
+    let win = null;
+    if (best >= 0) {
+      const thr = best >= 65 ? 65 : Math.max(best - 5, 0);
+      let a = i; while (a < i + 24 && !(d.s[a] != null && d.s[a] >= thr)) a++;
+      let b = a; while (b + 1 < Math.min(i + 24, d.s.length) && d.s[b + 1] != null && d.s[b + 1] >= thr) b++;
+      win = { from: t0 + a * 36e5, to: t0 + (b + 1) * 36e5, lev: vLev(best) };
+    }
+    return { d, t0, i, now: d.s[i], win };
+  }
+  const visBar = (v, st, n = 48) => {
+    const tz = vTz(v), cells = [];
+    for (let j = st.i; j < Math.min(st.i + n, st.d.s.length); j++) {
+      const ms = st.t0 + j * 36e5, l = vLev(st.d.s[j]), lt = hourIn(ms, tz);
+      cells.push(`<i class="v-${l}${lt.startsWith('00') ? ' day0' : ''}" title="${tr('현지', 'Local')} ${lt} · ${esc(vText(l, v))}${st.d.s[j] >= 0 ? ` (${st.d.s[j]})` : ''}"></i>`);
+    }
+    return `<div class="vbar" aria-hidden="true">${cells.join('')}</div>`;
+  };
+  const visWin = (v, st) => {
+    if (!st.win) return tr('앞으로 24시간 동안 보기 어렵습니다', 'Unlikely in the next 24 hours');
+    const tz = vTz(v), w = st.win;
+    const mine = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const loc = `${hourIn(w.from, tz)}–${hourIn(w.to, tz)}`;
+    const yl = mine ? `${hourIn(w.from, mine)}–${hourIn(w.to, mine)}` : loc;
+    const you = yl !== loc ? ` · ${tr('내 시각', 'your time')} ${yl}` : '';
+    return `${tr('가장 좋은 때', 'Best')}: <b>${tr('현지', 'local')} ${loc}</b>${you} <span class="vbadge v-${w.lev}">${esc(vText(w.lev, v))}</span>`;
+  };
+  const VIS_CREDIT = v => `${tr('구름 예보', 'Cloud forecast')}: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0)${v.type === 'aurora' ? ` · Kp: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a>` : ''}`;
+  function visCard(v) {
+    const st = visState(v);
+    if (!st) return '';
+    const l = vLev(st.now), cam = v.cams.map(p => all.find(s => vPath(s) === p)).find(Boolean);
+    return `<div class="vcard"><div class="vc-h"><b>${esc(vName(v))}</b><span class="vbadge v-${l}">${tr('지금', 'Now')} ${esc(vText(l, v))}</span></div>
+      ${visBar(v, st, 24)}
+      <p>${visWin(v, st)}</p>
+      <p class="vc-links">${cam ? `<a href="${link(cam)}">${tr('라이브 보기', 'Watch live')} →</a>` : ''}<a href="${visGuide(v)}">${tr('48시간 예보', '48-hour forecast')}</a></p></div>`;
+  }
+  function visHome() {
+    const cards = views.map(visCard).filter(Boolean).slice(0, 6); // 나머지는 '전체 보기' 페이지에
+    if (!cards.length) return '';
+    return `<div class="sec-h"><div><h2>${tr('오늘 보일까?', 'Will it be visible today?')}</h2>
+      <p>${tr('구름 예보로 계산한 명소별 \'보일 가능성\'입니다. 막대 한 칸이 한 시간이고, 초록일수록 잘 보입니다.',
+        'How likely each landmark is to be visible, worked out from the cloud forecast. Each block is one hour; the greener, the clearer.')}</p></div>
+      <a class="btn" href="${KO ? 'ko/' : ''}guide/visibility/">${tr('전체 보기', 'See all')}</a></div>
+      <div class="vgrid">${cards.join('')}</div><p class="credit">${VIS_CREDIT({ type: 'aurora' })}</p>`;
+  }
+  function visBox(v) {
+    const st = visState(v);
+    if (!st) return '';
+    const l = vLev(st.now);
+    return `<h2>${tr(`${esc(vName(v))}, 지금 보일까?`, `Can you see ${esc(vName(v))} right now?`)} <span class="vbadge v-${l}">${esc(vText(l, v))}</span></h2>
+      ${visBar(v, st, 48)}
+      <p class="vlegend"><span><i class="v-hi"></i>${tr('높음', 'Good')}</span><span><i class="v-mid"></i>${tr('보통', 'Fair')}</span><span><i class="v-lo"></i>${tr('낮음', 'Poor')}</span><span><i class="v-dark"></i>${esc(vText('dark', v))}</span><span>${tr('앞으로 48시간, 한 칸 = 1시간', 'Next 48 hours, one block = 1 hour')}</span></p>
+      <p>${visWin(v, st)}</p>
+      <p class="vc-links"><a href="${visGuide(v)}">${tr('시간대별 예보와 보는 요령 →', 'Hourly forecast and tips →')}</a></p>
+      <p class="credit">${VIS_CREDIT(v)}</p>`;
+  }
+  async function fillVis() {
+    await loadWx();
+    const h = $('vis-home');
+    if (h) { const html = visHome(); h.innerHTML = html; h.hidden = !html; }
+    document.querySelectorAll('[data-vis]').forEach(e => { const v = views.find(x => x.id === e.dataset.vis); const html = v ? visBox(v) : ''; e.innerHTML = html; e.hidden = !html; });
+  }
+  const visSlot = s => views.filter(v => v.cams.includes(vPath(s))).map(v => `<section class="wxbox visbox" data-vis="${v.id}" hidden></section>`).join('');
+
   /* ---------- 즐겨찾기 (이 브라우저에만 저장, 어디에도 전송하지 않음) ---------- */
   const sid = s => s.type === 'windy' ? 'w:' + s.windy : s.video;
   const favs = () => { try { return JSON.parse(localStorage.getItem('fav') || '[]'); } catch { return []; } };
@@ -154,6 +294,8 @@
       </div>
       <div class="mosaic">${feat.slice(0, 6).map(s => `<a href="${link(s)}">${tile(s)}</a>`).join('')}</div>
     </div></section>
+    ${nowSection()}
+    <section class="wrap sec" id="vis-home" hidden></section>
     ${KO ? krBanner() : ''}
     ${favSection()}
     <section class="wrap sec" id="explore">
@@ -322,6 +464,7 @@
         <div class="w-title"><div><h1>${esc(s.name)}</h1><p>${where(s)}</p></div>
           <div class="w-time"><b data-tz="${esc(s.city.tz)}" data-big="1">${l.t}</b><span>${tr('현지 시각', 'Local time')}</span></div></div>
         ${s.country === kr ? kxSlot(s, true) : ''}
+        ${visSlot(s)}
         ${wxBox(at(s))}
         ${tripBox(s)}
         <div class="source"><div>${tr('영상 제공', 'Stream by')}<strong>${esc(s.channel)}<em class="kind">${esc(s.kind)}</em></strong></div>
@@ -574,6 +717,7 @@
     document.title = title;
     if (s && s.type !== 'windy') mountPlayer(s);
     fillWx(s ? [s.city] : ci ? [ci] : c ? c.cities : data.countries.map(x => x.cities[0]));
+    fillVis();
     fillAds();
     scrollTo(0, 0);
   }
@@ -685,9 +829,9 @@
   // windy.json은 배포 때 tools/windy-sync.mjs가 만든다. 없으면 YouTube 라이브만 보여 줌.
   const getJson = f => fetch(f).then(r => (r.ok ? r.json() : null)).catch(() => null);
   applyStatic();
-  Promise.all([fetch('feeds.json').then(r => r.json()), getJson('windy.json'), getJson('korea.json'), getJson('monetize.json'), getJson('guides.json'), getJson('i18n/en.json')])
-    .then(([d, w, k, m, g, en]) => {
-      mon = m; EN = en;
+  Promise.all([fetch('feeds.json').then(r => r.json()), getJson('windy.json'), getJson('korea.json'), getJson('monetize.json'), getJson('guides.json'), getJson('i18n/en.json'), getJson('views.json')])
+    .then(([d, w, k, m, g, en, vw]) => {
+      mon = m; EN = en; views = (vw && vw.targets) || [];
       guide = KO || !en ? g : en.guides;
       if (w) for (const c of w.countries) if (!d.countries.some(x => x.id === c.id)) d.countries.push(Object.assign(c, { snap: true }));
       localize(d, k);
