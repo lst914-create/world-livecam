@@ -1,20 +1,28 @@
 {
-  "note": "수익화 설정. params의 빈 값에 각 제휴 프로그램에서 받은 ID를 넣으면 링크에 붙는다(Booking.com aid, GetYourGuide partner_id 등). 하나라도 채워지면 제휴 고지 문구가 자동으로 나온다. links의 _en 묶음은 영어 화면용. adsenseClient를 비워 두면 광고는 나오지 않는다.",
+  "note": "수익화·분석 설정. params의 빈 값에 각 제휴 프로그램 ID를 넣으면 링크에 자동 반영되고 rel=sponsored와 제휴 고지가 표시됩니다(Booking.com aid, GetYourGuide partner_id 등). analytics에 토큰을 넣으면 쿠키 없는 방문자 통계가 켜집니다. ads.slots가 비어 있으면 광고는 표시되지 않습니다.",
   "disclosure": "일부 링크는 제휴 링크입니다. 이 링크로 예약하면 ViewMundo가 수수료를 받을 수 있으며, 이용자가 내는 금액은 같습니다.",
   "site": {
     "domain": "viewmundo.com",
     "domainNote": "개인 도메인(예: viewmundo.com)을 사면 여기에 넣는다. 배포 때 CNAME과 주소(canonical·사이트맵)가 이 도메인으로 바뀐다. 애드센스는 github.io 주소로는 신청할 수 없다.",
     "naverVerification": "92564c268b9b1916b21402f8d9d8fe2e01a686af",
-    "naverNote": "네이버 서치어드바이저 HTML 태그 확인값(<meta name=\"naver-site-verification\" content=\"...\"> 의 content). 넣으면 배포 때 모든 페이지 <head>에 들어간다."
+    "naverNote": "네이버 서치어드바이저 HTML 태그 확인값(<meta name=\"naver-site-verification\" content=\"...\"> 의 content). 넣으면 배포 때 모든 페이지 <head>에 들어간다.",
+    "indexnowKey": ""
+  },
+  "analytics": {
+    "cloudflareToken": "",
+    "goatcounter": "",
+    "note": "쿠키 없는 방문자 분석(선택). Cloudflare Web Analytics 토큰 또는 GoatCounter 코드(예: viewmundo)를 넣으면 배포 때 모든 페이지에 자동 삽입됩니다."
   },
   "partners": {
     "stay": {
       "site": "Booking.com",
       "url": "https://www.booking.com/searchresults.ko.html?ss={q}",
+      "url_en": "https://www.booking.com/searchresults.html?ss={q}",
+      "url_ja": "https://www.booking.com/searchresults.ja.html?ss={q}",
+      "url_es": "https://www.booking.com/searchresults.es.html?ss={q}",
       "params": {
         "aid": ""
-      },
-      "url_en": "https://www.booking.com/searchresults.html?ss={q}"
+      }
     },
     "tour": {
       "site": "마이리얼트립",

@@ -756,7 +756,8 @@
   function tripUrl(pid, q) {
     const p = mon.partners[pid];
     if (!p) return '';
-    const u = new URL(((!KO && p.url_en) || p.url).replace('{q}', encodeURIComponent(q)));
+    const tpl = (LANG === 'ja' && p.url_ja) || (LANG === 'es' && p.url_es) || (!KO && p.url_en) || p.url;
+    const u = new URL(tpl.replace('{q}', encodeURIComponent(q)));
     for (const [k, v] of Object.entries(p.params || {})) if (v) u.searchParams.set(k, v);
     return u.href;
   }
@@ -963,9 +964,16 @@
       b.setAttribute('aria-pressed', on); b.textContent = favText(on);
     }
     if (e.target.closest('#share') && cur) {
-      const b = $('share'), url = location.href, title = `${cur.name} — ${SITE}`;
+      const b = $('share'), su = new URL(location.href);
+      su.searchParams.set('utm_source', 'share'); su.searchParams.set('utm_medium', 'social');
+      const url = su.href, title = tr(`${cur.name} 지금 실시간 모습 — ${SITE}`, `${cur.name} right now (live cam) — ${SITE}`, `${cur.name}のいま（ライブカメラ） — ${SITE}`, `${cur.name} ahora mismo (en vivo) — ${SITE}`);
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: '/event/share/' + (cur.city?.id || 'cam'), title, event: true });
       if (navigator.share) navigator.share({ title, url }).catch(() => {});
       else navigator.clipboard?.writeText(url).then(() => { b.textContent = tr('링크 복사됨', 'Link copied', 'リンクをコピーしました', 'Enlace copiado'); setTimeout(() => (b.textContent = tr('공유', 'Share', '共有', 'Compartir')), 1800); });
+    }
+    const aff = e.target.closest('a[rel~="sponsored"], .trip-btns a, .trip-mini a');
+    if (aff && window.goatcounter && window.goatcounter.count) {
+      try { window.goatcounter.count({ path: '/event/affiliate/' + new URL(aff.href).hostname, title: aff.textContent.trim(), event: true }); } catch {}
     }
     const lb = e.target.closest('[data-lang]');
     if (lb) {
@@ -1095,6 +1103,15 @@
       if (k) indexKr(k);
       if (w && w.countries.length) $('windy-credit').hidden = false;
       $('updated').textContent = d.updated;
+      // 쿠키 없는 방문자 분석(선택): monetize.json의 analytics 값이 있을 때만 불러온다.
+      if (m && m.analytics && m.analytics.cloudflareToken && !document.querySelector('script[data-cf-beacon]')) {
+        const sc = document.createElement('script'); sc.defer = true; sc.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        sc.dataset.cfBeacon = JSON.stringify({ token: m.analytics.cloudflareToken }); document.head.appendChild(sc);
+      }
+      if (m && m.analytics && m.analytics.goatcounter && !document.querySelector('script[data-goatcounter]')) {
+        const sc = document.createElement('script'); sc.async = true; sc.src = '//gc.zgo.at/count.js';
+        sc.dataset.goatcounter = `https://${m.analytics.goatcounter}.goatcounter.com/count`; document.head.appendChild(sc);
+      }
       route();
     }).catch(() => { $('view').innerHTML = `<p class="wrap empty">${tr('카메라 목록을 불러오지 못했습니다.', 'The cam list could not be loaded.', 'カメラ一覧を読み込めませんでした。', 'No se pudo cargar la lista de cámaras.')}</p>`; });
 }
