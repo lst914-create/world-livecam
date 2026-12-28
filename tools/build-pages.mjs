@@ -62,12 +62,13 @@ const analyticsTag = [
   gcCode ? `<script data-goatcounter="https://${esc(gcCode)}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>` : ''
 ].filter(Boolean).join('\n');
 const discText = L => L.t(mon.disclosure || '', mon.disclosure_en || '', '一部のリンクはアフィリエイトリンクです。リンク経由で予約すると、追加料金なしでViewMundoが手数料を受け取ることがあります。', 'Algunos enlaces son de afiliado. Si reservas a través de ellos, ViewMundo puede recibir una comisión sin coste extra para ti.');
+const klookHref = (q, lang) => { const p = mon.partners?.klook; if (!p) return ''; const ko = lang === true || lang === 'ko'; const tpl = (lang === 'ja' && p.url_ja) || (lang === 'es' && p.url_es) || (!ko && p.url_en) || p.url; const u = new URL(tpl.replace('{q}', encodeURIComponent(q))); for (const [k, v] of Object.entries(p.params || {})) if (v) u.searchParams.set(k, v); return u.href; };
 const affCtaBox = (L, title, q) => {
-  const s = stayHref(q, L.lang), t = tourHref(q, L.lang);
-  if (!s && !t) return '';
+  const s = stayHref(q, L.lang), k = klookHref(q, L.lang), t = tourHref(q, L.lang);
+  if (!s && !k && !t) return '';
   return `<section class="g-cta" aria-label="${L.t('여행 준비', 'Plan your trip', '旅行の準備', 'Planea tu viaje')}"><h2>${esc(L.t(`${title} 여행 준비`, `Plan a trip to ${title}`, `${title}への旅行を計画`, `Planea un viaje a ${title}`))}</h2>
 <p class="g-cta-sub">${L.t('라이브로 날씨·혼잡도를 확인했다면, 주변 숙소와 인기 투어·입장권을 바로 찾아보세요.', 'Seen the weather and crowds live? Compare stays and top tours or tickets nearby.', 'ライブで天気や混み具合を確かめたら、周辺の宿や人気のツアー・チケットをチェックしましょう。', '¿Ya viste el tiempo y la gente en vivo? Compara alojamientos y tours o entradas cerca.')}</p>
-<div class="trip-btns">${s ? `<a class="btn" href="${esc(s)}" target="_blank" rel="${affRel}">${L.t('숙소 찾기', 'Find a hotel', 'ホテルを探す', 'Buscar hotel')}<small>Booking.com</small></a>` : ''}${t && t.href ? `<a class="btn" href="${esc(t.href)}" target="_blank" rel="${affRel}">${L.t('투어·입장권', 'Tours & tickets', 'ツアー・チケット', 'Tours y entradas')}<small>${esc(t.site)}</small></a>` : ''}</div>
+<div class="trip-btns">${s ? `<a class="btn" href="${esc(s)}" target="_blank" rel="${affRel}">${L.t('숙소 찾기', 'Find a hotel', 'ホテルを探す', 'Buscar hotel')}<small>Booking.com</small></a>` : ''}${k ? `<a class="btn" href="${esc(k)}" target="_blank" rel="${affRel}">${L.t('티켓·투어', 'Tickets & tours', 'チケット・ツアー', 'Entradas y tours')}<small>Klook</small></a>` : ''}${t && t.href ? `<a class="btn" href="${esc(t.href)}" target="_blank" rel="${affRel}">${L.t('투어·입장권', 'Tours & tickets', 'ツアー・チケット', 'Tours y entradas')}<small>${esc(t.site)}</small></a>` : ''}</div>
 <p class="credit">${affOn ? esc(discText(L)) : L.t('예약 사이트로 이동합니다.', 'Opens a booking site.', '予約サイトが開きます。', 'Abre una web de reservas.')}</p></section>`;
 };
 const shareBar = (L, rawUrl, text) => {

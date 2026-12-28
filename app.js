@@ -767,7 +767,7 @@
     const group = s.country === kr ? s.city.id : 'world';
     // 일·스 화면도 검색어는 영어 이름(예약 사이트가 가장 잘 찾는다)
     const vars = { city: s.country === kr ? s.name : KO ? s.city.name : (s.city.en || s.city.name), name: KO ? s.name : (s.en || s.name) };
-    const LBL = { 'Find a hotel': ['ホテルを探す', 'Buscar hotel'], 'Tours & tickets': ['ツアー・チケット', 'Tours y entradas'], 'Hotels nearby': ['周辺のホテル', 'Hoteles cerca'], 'Things to do': ['周辺の楽しみ', 'Qué hacer'] };
+    const LBL = { 'Find a hotel': ['ホテルを探す', 'Buscar hotel'], 'Tickets & tours': ['チケット・ツアー', 'Entradas y tours'], 'Tours & tickets': ['ツアー・チケット', 'Tours y entradas'], 'Hotels nearby': ['周辺のホテル', 'Hoteles cerca'], 'Things to do': ['周辺の楽しみ', 'Qué hacer'] };
     const lbl = x => (LANG === 'ja' || LANG === 'es') && LBL[x] ? LBL[x][LANG === 'ja' ? 0 : 1] : x;
     return ((!KO && mon.links[group + '_en']) || mon.links[group] || []).map(l => {
       const q = l.q.replace(/\{(\w+)\}/g, (_, k) => vars[k] || '');

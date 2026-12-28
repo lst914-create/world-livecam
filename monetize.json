@@ -36,6 +36,14 @@
       "params": {
         "partner_id": ""
       }
+    },
+    "klook": {
+      "site": "Klook",
+      "url": "https://www.klook.com/ko/search/result/?query={q}",
+      "url_en": "https://www.klook.com/en-US/search/result/?query={q}",
+      "url_ja": "https://www.klook.com/ja/search/result/?query={q}",
+      "url_es": "https://www.klook.com/es/search/result/?query={q}",
+      "params": {}
     }
   },
   "links": {
@@ -43,6 +51,11 @@
       {
         "partner": "stay",
         "label": "숙소 찾기",
+        "q": "{city}"
+      },
+      {
+        "partner": "klook",
+        "label": "티켓·투어",
         "q": "{city}"
       },
       {
@@ -55,6 +68,11 @@
       {
         "partner": "stay",
         "label": "Find a hotel",
+        "q": "{city}"
+      },
+      {
+        "partner": "klook",
+        "label": "Tickets & tours",
         "q": "{city}"
       },
       {
