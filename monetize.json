@@ -28,7 +28,11 @@
     "tour": {
       "site": "마이리얼트립",
       "url": "https://www.myrealtrip.com/search?q={q}",
-      "params": {}
+      "params": {
+        "t_scope": "604800",
+        "mylink_id": "11491279",
+        "utm_source": "mktpartner"
+      }
     },
     "tour_en": {
       "site": "GetYourGuide",
