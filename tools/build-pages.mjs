@@ -44,7 +44,7 @@ const wsym = (code, lang) => {
 const stayHref = (q, lang) => { const p = mon.partners?.stay; if (!p) return ''; const ko = lang === true || lang === 'ko'; const tpl = (lang === 'ja' && p.url_ja) || (lang === 'es' && p.url_es) || (!ko && p.url_en) || p.url; const u = new URL(tpl.replace('{q}', encodeURIComponent(q))); for (const [k, v] of Object.entries(p.params || {})) if (v) u.searchParams.set(k, v); return u.href; };
 const tourHref = (q, lang) => { const ko = lang === true || lang === 'ko'; const p = ko ? mon.partners?.tour : mon.partners?.tour_en; if (!p) return ''; const u = new URL(p.url.replace('{q}', encodeURIComponent(q))); for (const [k, v] of Object.entries(p.params || {})) if (v) u.searchParams.set(k, v); return { href: u.href, site: p.site || '' }; };
 const shareImg = (f, fallback = 'og.png') => (existsSync(join(OUT, 'share', f)) ? `share/${f}` : fallback);
-const affOn = Object.values(mon.partners || {}).some(p => Object.values(p.params || {}).some(Boolean));
+const affOn = !!(mon.site?.travelpayoutsDrive) || Object.values(mon.partners || {}).some(p => Object.values(p.params || {}).some(Boolean));
 const affRel = affOn ? 'sponsored nofollow noopener' : 'nofollow noopener';
 const SITE = 'ViewMundo';
 const DEFAULT = 'https://lst914-create.github.io/world-livecam/';
@@ -52,9 +52,12 @@ const domain = (mon.site?.domain || '').trim().replace(/^https?:\/\//, '').repla
 const BASE = domain ? `https://${domain}/` : DEFAULT;
 const client = (mon.ads?.adsenseClient || '').trim();
 const listSlot = (mon.ads?.slots?.list || '').trim();
+const tpDrive = (mon.site?.travelpayoutsDrive || '').trim();
+const tpTag = tpDrive ? `<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">(function(){var script=document.createElement("script");script.async=1;script.setAttribute("data-cmp-ab","2");script.src=${JSON.stringify(tpDrive)};document.head.appendChild(script);})();</script>` : '';
 const cfToken = (mon.analytics?.cloudflareToken || '').trim();
 const gcCode = (mon.analytics?.goatcounter || '').trim();
 const analyticsTag = [
+  tpTag,
   cfToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${esc(JSON.stringify({ token: cfToken }))}'></script>` : '',
   gcCode ? `<script data-goatcounter="https://${esc(gcCode)}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>` : ''
 ].filter(Boolean).join('\n');
@@ -616,7 +619,10 @@ for (const f of ['index.html', 'about.html', 'privacy.html', '404.html']) {
   let h = readFileSync(p, 'utf8').split(DEFAULT).join(BASE);
   if (domain) h = h.split('"/world-livecam/').join('"/');
   if (adMeta && !h.includes('google-adsense-account') && !h.includes('naver-site-verification')) h = h.replace('</head>', `${adMeta}\n</head>`);
-  if (analyticsTag && !h.includes('static.cloudflareinsights.com') && !h.includes('gc.zgo.at')) h = h.replace('</head>', `${analyticsTag}\n</head>`);
+  if (analyticsTag && !h.includes('static.cloudflareinsights.com') && !h.includes('gc.zgo.at')) {
+    const extra = h.includes('tpembars.com') ? analyticsTag.replace(tpTag, '').trim() : analyticsTag;
+    if (extra) h = h.replace('</head>', `${extra}\n</head>`);
+  }
   writeFileSync(p, h);
 }
 console.log(`안내 페이지 ${pages.length}개(${LANGS.join('·')}), 사이트맵 ${urls.length}개 주소, 주소 ${BASE}${domain ? ' (CNAME)' : ''}${client ? ', ads.txt' : ''}`);

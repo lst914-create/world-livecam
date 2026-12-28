@@ -752,7 +752,7 @@
   /* ---------- 수익화: 여행 예약 제휴 링크 + (설정 시) 광고 ----------
      monetize.json의 제휴 ID가 비어 있으면 그냥 검색 링크로 동작하고 고지 문구도 나오지 않는다.
      광고는 목록 화면에만 넣고, 영상 재생 화면(YouTube·Windy 플레이어 주변)에는 넣지 않는다. */
-  const affOn = () => !!mon && Object.values(mon.partners).some(p => Object.values(p.params || {}).some(Boolean));
+  const affOn = () => !!mon && (!!(mon.site && mon.site.travelpayoutsDrive) || Object.values(mon.partners).some(p => Object.values(p.params || {}).some(Boolean)));
   function tripUrl(pid, q) {
     const p = mon.partners[pid];
     if (!p) return '';
