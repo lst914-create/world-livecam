@@ -384,7 +384,7 @@
       <p class="t-prog"><span style="width:${total ? Math.round(got / total * 100) : 0}%"></span></p><p class="t-note" style="margin-top:6px">${tr(`${total}개 중 ${got}개 챙김`, `${got} of ${total} packed`, `${total}個中${got}個 準備済み`, `${got} de ${total} preparados`)}</p>
       ${items.map(([h, list]) => `<section class="t-sec"><h3>${h}</h3><ul class="t-check">${list.map(([k, label, note]) => `<li><label><input type="checkbox" data-tc="${esc(t.id)}" value="${k}"${done.has(k) ? ' checked' : ''}><span>${esc(label)}${note ? `<small>${esc(note)}</small>` : ''}</span></label></li>`).join('')}</ul></section>`).join('')}
       ${info && L2(info.pay) ? `<p class="t-tip">💡 ${esc(L2(info.pay))}</p>` : ''}
-      ${mon && mon.partners && mon.partners.gear ? `<div class="t-actions"><a class="btn" href="${esc(mon.partners.gear.url)}" target="_blank" rel="${relAff()}">${tr('어댑터·여행용품 보기', 'Travel adapters & gear', '変換プラグ・旅行用品', 'Adaptadores y accesorios')}<small>AliExpress</small></a></div><p class="credit">${affOn() ? disclosure() : ''}</p>` : ''}`;
+      ${mon && mon.partners && (mon.partners.gear || mon.partners.esim) ? `<div class="t-actions">${mon.partners.gear ? `<a class="btn" href="${esc(mon.partners.gear.url)}" target="_blank" rel="${relAff()}">${tr('어댑터·여행용품 보기', 'Travel adapters & gear', '変換プラグ・旅行用品', 'Adaptadores y accesorios')}<small>AliExpress</small></a>` : ''}${mon.partners.esim ? `<a class="btn" href="${esc(mon.partners.esim.url)}" target="_blank" rel="${relAff()}">${tr('해외 데이터 eSIM 보기', 'Travel data eSIM', '海外データeSIM', 'eSIM de datos')}<small>Yesim</small></a>` : ''}</div><p class="credit">${affOn() ? disclosure() : ''}</p>` : ''}`;
   }
   const TABS = [['over', '개요', 'Overview', '概要', 'Resumen'], ['course', '추천 코스', 'Itinerary', 'おすすめコース', 'Itinerario'], ['stay', '숙소', 'Where to stay', '宿泊エリア', 'Dónde alojarse'], ['pack', '준비물', 'Packing', '持ち物', 'Equipaje']];
   function tripCard(t) {
@@ -768,7 +768,7 @@
     const group = s.country === kr ? s.city.id : 'world';
     // 일·스 화면도 검색어는 영어 이름(예약 사이트가 가장 잘 찾는다)
     const vars = { city: s.country === kr ? s.name : KO ? s.city.name : (s.city.en || s.city.name), name: KO ? s.name : (s.en || s.name) };
-    const LBL = { 'Find a hotel': ['ホテルを探す', 'Buscar hotel'], 'Tickets & tours': ['チケット・ツアー', 'Entradas y tours'], 'Tours & tickets': ['ツアー・チケット', 'Tours y entradas'], 'Travel gear': ['旅行用品', 'Artículos de viaje'], 'Hotels nearby': ['周辺のホテル', 'Hoteles cerca'], 'Things to do': ['周辺の楽しみ', 'Qué hacer'] };
+    const LBL = { 'Find a hotel': ['ホテルを探す', 'Buscar hotel'], 'Tickets & tours': ['チケット・ツアー', 'Entradas y tours'], 'Tours & tickets': ['ツアー・チケット', 'Tours y entradas'], 'Travel gear': ['旅行用品', 'Artículos de viaje'], 'Travel eSIM': ['旅行eSIM', 'eSIM de viaje'], 'Hotels nearby': ['周辺のホテル', 'Hoteles cerca'], 'Things to do': ['周辺の楽しみ', 'Qué hacer'] };
     const lbl = x => (LANG === 'ja' || LANG === 'es') && LBL[x] ? LBL[x][LANG === 'ja' ? 0 : 1] : x;
     return ((!KO && mon.links[group + '_en']) || mon.links[group] || []).map(l => {
       const q = l.q.replace(/\{(\w+)\}/g, (_, k) => vars[k] || '');

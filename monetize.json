@@ -53,6 +53,11 @@
       "site": "AliExpress",
       "url": "https://s.click.aliexpress.com/e/_c2xsYiKc",
       "params": {}
+    },
+    "esim": {
+      "site": "Yesim",
+      "url": "https://yesim.tpx.lv/kRksb1ey",
+      "params": {}
     }
   },
   "links": {
@@ -76,6 +81,11 @@
         "partner": "gear",
         "label": "여행용품",
         "q": ""
+      },
+      {
+        "partner": "esim",
+        "label": "해외 eSIM",
+        "q": ""
       }
     ],
     "world_en": [
@@ -97,6 +107,11 @@
       {
         "partner": "gear",
         "label": "Travel gear",
+        "q": ""
+      },
+      {
+        "partner": "esim",
+        "label": "Travel eSIM",
         "q": ""
       }
     ],
