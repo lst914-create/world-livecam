@@ -48,6 +48,11 @@
       "url_ja": "https://www.klook.com/ja/search/result/?query={q}",
       "url_es": "https://www.klook.com/es/search/result/?query={q}",
       "params": {}
+    },
+    "gear": {
+      "site": "AliExpress",
+      "url": "https://s.click.aliexpress.com/e/_c2xsYiKc",
+      "params": {}
     }
   },
   "links": {
@@ -66,6 +71,11 @@
         "partner": "tour",
         "label": "투어·입장권",
         "q": "{city}"
+      },
+      {
+        "partner": "gear",
+        "label": "여행용품",
+        "q": ""
       }
     ],
     "world_en": [
@@ -83,6 +93,11 @@
         "partner": "tour_en",
         "label": "Tours & tickets",
         "q": "{city}"
+      },
+      {
+        "partner": "gear",
+        "label": "Travel gear",
+        "q": ""
       }
     ],
     "ski": [
