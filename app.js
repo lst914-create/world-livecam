@@ -656,8 +656,7 @@
       ${crumb([[s.country.name, '#' + s.country.id], [s.city.name, `#${s.country.id}/${s.city.id}`], [s.name]])}
       <div class="watch"><div>
         <div class="stage" id="stage"><div id="player"></div></div>
-        <div class="ctrl"><button type="button" id="sound" aria-pressed="false">${tr('소리 켜기', 'Sound on', '音を出す', 'Activar sonido')}</button>
-          <button type="button" id="fs">${tr('전체 화면', 'Full screen', '全画面', 'Pantalla completa')}</button>${favBtn(s)}${shareBtn}${s.country === kr ? '' : addTripLink(s.country, s.city)}<span>${tr('YouTube 라이브 영상 · 음소거로 자동 재생됩니다', 'YouTube live stream · plays muted automatically', 'YouTubeライブ配信 · 消音で自動再生', 'Transmisión en vivo de YouTube · se reproduce sin sonido automáticamente')}</span></div>
+        <div class="ctrl"><button type="button" id="fs">${tr('전체 화면', 'Full screen', '全画面', 'Pantalla completa')}</button>${favBtn(s)}${shareBtn}${s.country === kr ? '' : addTripLink(s.country, s.city)}<span>${tr('YouTube 라이브 · 소리·화질은 플레이어에서 조절할 수 있습니다', 'YouTube live stream · adjust sound & quality in the player', 'YouTubeライブ · 音と画質はプレーヤーで調整できます', 'YouTube en vivo · ajusta sonido y calidad en el reproductor')}</span></div>
         <p class="livewarn" id="livewarn" hidden>${tr('지금은 생방송이 아니라 지난 방송을 다시 보여 주고 있을 수 있습니다. 화면 속 시각과 날씨가 현재와 다를 수 있어요.',
           'This may be a replay rather than a live broadcast, so the time and weather on screen may differ from now.', '生放送ではなく録画の可能性があるため、画面の時間帯や天気がいまと違うことがあります。', 'Puede ser una repetición y no una emisión en vivo, así que la hora y el tiempo en pantalla pueden no coincidir con los actuales.')}</p>
         <div class="w-title"><div><h1>${esc(s.name)}</h1><p>${where(s)}</p></div>
@@ -718,9 +717,9 @@
         videoId: s.video,
         // 공식 지원 파라미터만 사용: 음소거 자동재생, 하단 컨트롤 바 숨김(controls=0).
         // 제목·로고 등 YouTube 표시를 덮거나 잘라내는 것은 개발자 정책 위반이라 하지 않는다.
-        playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, origin: location.origin },
+        playerVars: { autoplay: 1, mute: 1, controls: 1, playsinline: 1, rel: 0, origin: location.origin },
         events: {
-          onReady: e => { e.target.mute(); e.target.playVideo(); soundLabel(); },
+          onReady: e => { e.target.mute(); e.target.playVideo(); },
           // 방송이 끝나 녹화본이 재생되는 경우를 알린다 (공식 플레이어가 주는 영상 정보만 읽음)
           onStateChange: e => {
             if (e.data !== 1) return;
@@ -732,13 +731,6 @@
         }
       });
     });
-  }
-  function soundLabel() {
-    const b = $('sound');
-    if (!b || !player || !player.isMuted) return;
-    const muted = player.isMuted();
-    b.textContent = muted ? tr('소리 켜기', 'Sound on', '音を出す', 'Activar sonido') : tr('소리 끄기', 'Sound off', '消音', 'Silenciar');
-    b.setAttribute('aria-pressed', String(!muted));
   }
   // 방송 종료·삭제·임베드 차단(오류 100/101/150) 시 원 채널 링크로 대체
   function fail(s) {
@@ -996,10 +988,6 @@
     const mp = e.target.closest('#map [data-c]');
     if (mp && dragged) { dragged = false; return; } // 끌어서 옮긴 뒤에는 나라로 이동하지 않음
     if (mp) location.hash = mp.dataset.city ? `#${mp.dataset.c}/${mp.dataset.city}` : `#${mp.dataset.c}`;
-    if (e.target.closest('#sound') && player && player.isMuted) {
-      if (player.isMuted()) { player.unMute(); player.setVolume(80); player.playVideo(); } else player.mute();
-      setTimeout(soundLabel, 50);
-    }
     if (e.target.closest('#fs')) {
       const st = $('stage');
       if (document.fullscreenElement) document.exitFullscreen();
