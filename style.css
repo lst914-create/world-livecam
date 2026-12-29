@@ -33,7 +33,7 @@ button{font:inherit;color:inherit}
 .crumb a:hover{color:var(--ink)}
 .crumb i{font-style:normal;opacity:.5}
 h1,h2,h3{letter-spacing:-.025em;margin:0}
-.sec{margin:48px 0}
+.sec{margin-top:48px;margin-bottom:48px}
 .sec-h{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
 .sec-h h2{font-size:26px}
 .sec-h p{margin:4px 0 0;color:var(--mute)}
