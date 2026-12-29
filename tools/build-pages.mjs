@@ -126,10 +126,11 @@ const adBlock = L => client && listSlot ? `<aside class="wrap ad" aria-label="${
 <script>(window.adsbygoogle=window.adsbygoogle||[]).push({});</script></aside>` : '';
 
 // path: 언어 접두어 없는 경로 (예: guide/japan/). 한·영 두 페이지의 주소를 hreflang으로 묶는다.
-function page(L, { path, title, desc, body, root, noAds = false, image = 'og.png', langs = LANGS, ld = [] }) {
+function page(L, { path, title, desc, body, root, noAds = false, noIndex = false, image = 'og.png', langs = LANGS, ld = [] }) {
   const url = BASE + L.prefix + path;
   const app = `${root}?lang=${L.lang}`;
   const pre = l => (l === 'en' ? '' : l + '/');
+  const robotsMeta = noIndex ? '<meta name="robots" content="noindex,follow">\n' : '';
   const ldTags = ld.filter(Boolean).map(j => `<script type="application/ld+json">${typeof j === 'string' ? j : JSON.stringify(j)}</script>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="${L.lang}">
@@ -138,7 +139,7 @@ function page(L, { path, title, desc, body, root, noAds = false, image = 'og.png
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${url}">
+${robotsMeta}<link rel="canonical" href="${url}">
 ${langs.map(l => `<link rel="alternate" hreflang="${l}" href="${BASE}${pre(l)}${path}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${BASE}${path}">
 <meta property="og:type" content="article">
@@ -217,7 +218,12 @@ const articleSlugs = existsSync('content/articles')
 
 const crumb = (L, items) => `<nav class="crumb" aria-label="${L.t('위치', 'Breadcrumb', '現在地', 'Ruta de navegación')}">${items.map(([t, h]) => h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`).join('<i>/</i>')}</nav>`;
 const pages = [];
-const write = (path, html) => { const f = join(OUT, path); mkdirSync(join(f, '..'), { recursive: true }); writeFileSync(f, html); pages.push(path.replace(/index\.html$/, '')); };
+const write = (path, html) => {
+  const f = join(OUT, path);
+  mkdirSync(join(f, '..'), { recursive: true });
+  writeFileSync(f, html);
+  if (!html.includes('content="noindex')) pages.push(path.replace(/index\.html$/, ''));
+};
 
 function build(L) {
   const P = L.prefix, up = P ? '../' : ''; // ko/·ja/·es/ 아래는 한 단계 더 깊다
@@ -253,7 +259,7 @@ ${c.cities.map(ci => { const cin = L.city(c, ci); return `<section class="g-city
 <p class="credit">${L.t('영상은 각 채널이 YouTube에 공개한 라이브를 공식 플레이어로 재생합니다. 채널 이름은 영상 제공처입니다.', 'Video is each channel\'s public YouTube live stream, played in the official player. The channel name shows who provides it.', '映像は各チャンネルがYouTubeで公開しているライブ配信を、公式プレーヤーで再生しています。チャンネル名は映像の提供元です。', 'El vídeo es la transmisión pública en YouTube de cada canal, reproducida en el reproductor oficial. El nombre del canal indica quién la ofrece.')}</p>`;
     const cityNames = c.cities.map(ci => L.city(c, ci)).join(', ');
     const short = cityNames.length > 40 ? cityNames.slice(0, 40) + '…' : cityNames;
-    write(`${P}guide/${c.id}/index.html`, page(L, { path: `guide/${c.id}/`, root, noAds: !existsSync(`content/country/${c.id}.${L.lang}.md`),
+    write(`${P}guide/${c.id}/index.html`, page(L, { path: `guide/${c.id}/`, root, noAds: !existsSync(`content/country/${c.id}.${L.lang}.md`), noIndex: !full,
       title: L.t(`${cn} 라이브 카메라 — ${short} 지금 모습 | ${SITE}`, `${cn} live cams — ${short} right now | ${SITE}`, `${cn}のライブカメラ — ${short}のいま | ${SITE}`, `Cámaras en vivo de ${cn}: ${short} ahora mismo | ${SITE}`),
       desc: L.t(`${L.gCountry(c.id)} ${cityNames}의 공식 라이브 카메라 ${n}대.`, `${L.gCountry(c.id)} ${plural(n, 'official live cam')} in ${cityNames}.`, `${L.gCountry(c.id)} ${cityNames}の公式ライブカメラ${n}台。`, `${L.gCountry(c.id)} ${n} ${n === 1 ? 'cámara oficial en vivo' : 'cámaras oficiales en vivo'} en ${cityNames}.`).slice(0, 155), body }));
   }
@@ -332,7 +338,7 @@ ${copyScript}
       [L.t(`${cin} 라이브캠은 실시간인가요?`, `Are these ${cin} cams really live?`, `${cin}のカメラはリアルタイムですか？`, `¿Son en tiempo real las cámaras de ${cin}?`), L.t(`각 방송사·관광청·지자체 등 공식 채널의 YouTube 라이브를 공식 플레이어로 재생하며 보통 수 초~1분 지연됩니다.`, `Official public YouTube live broadcasts played in the official player, usually a few seconds to a minute behind.`, `公式チャンネルのYouTubeライブを公式プレーヤーで再生しており、数秒〜1分程度の遅れがあります。`, `Directos oficiales públicos en YouTube con unos segundos a un minuto de retraso.`)],
       [L.t(`${cin}의 날씨와 시차는 어떻게 되나요?`, `What is the time zone and weather forecast for ${cin}?`, `${cin}の時差と天気予報は？`, `¿Cuál es la zona horaria y el tiempo en ${cin}?`), L.t(`${cin}은(는) ${gap} 기준이며, 4일 예보는 MET Norway 데이터를 매시간 갱신합니다.`, `${cin} uses ${gap}, with a 4-day MET Norway forecast refreshed hourly.`, `${cin}は${gap}基準で、4日間予報を1時間ごとに更新します。`, `${cin} usa ${gap}, con previsión de 4 días de MET Norway actualizada cada hora.`)]
     ]);
-    write(`${P}guide/${key}/index.html`, page(L, { path: `guide/${key}/`, root, noAds: true,
+    write(`${P}guide/${key}/index.html`, page(L, { path: `guide/${key}/`, root, noAds: true, noIndex: !full,
       ld: [crumbJsonLd(L, [[L.t('홈', 'Home', 'ホーム', 'Inicio'), BASE + P], [L.t('여행지 안내', 'Travel guide', '旅行ガイド', 'Guía de viaje'), `${BASE}${P}guide/`], [cn, `${BASE}${P}guide/${c.id}/`], [cin]], `${BASE}${P}guide/${key}/`), cityFaq],
       title: L.t(`${cin} 라이브캠 — ${names.slice(0, 2).join(', ')} 실시간 | 날씨·현지 시각 | ${SITE}`, `${cin} live cams — ${names.slice(0, 2).join(', ')} | weather & local time | ${SITE}`, `${cin}ライブカメラ — ${names.slice(0, 2).join('、')} リアルタイム | 天気・現地時刻 | ${SITE}`, `${cin} en vivo — ${names.slice(0, 2).join(', ')} | cámaras, tiempo y hora local | ${SITE}`),
       desc: L.t(`${cn} ${cin}의 공식 라이브 카메라 ${live.length}대(${names.slice(0, 4).join(', ')})를 현지 시각, 오늘 날씨와 함께 봅니다. 추천 코스와 머물기 좋은 지역도 정리했습니다.`,
@@ -426,7 +432,7 @@ ${copyScript}
   tick(); setInterval(tick, 1000);
 })();
 </script>`;
-    write(`${P}guide/new-year/index.html`, page(L, { path: 'guide/new-year/', root, noAds: true, image: shareImg(`new-year-${L.lang}.png`),
+    write(`${P}guide/new-year/index.html`, page(L, { path: 'guide/new-year/', root, noAds: true, noIndex: !full, image: shareImg(`new-year-${L.lang}.png`),
       ld: [JSON.stringify({ '@context': 'https://schema.org', '@type': 'Event', name: L.t(`${Y} 새해 카운트다운 라이브캠`, `New Year ${Y} countdown live cams`, `${Y}年 新年カウントダウン ライブカメラ`, `Cuenta atrás de Año Nuevo ${Y} en vivo`), startDate: `${Y - 1}-12-31T10:00:00Z`, endDate: `${Y}-01-01T12:00:00Z`, eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode', location: { '@type': 'VirtualLocation', url: `${BASE}${P}guide/new-year/` }, organizer: { '@type': 'Organization', name: SITE, url: BASE } })],
       title: L.t(`${Y} 새해 카운트다운 라이브캠 — 시드니·서울·뉴욕 자정을 실시간으로 | ${SITE}`, `New Year ${Y} countdown live cams — watch midnight in Sydney, Tokyo, London & New York | ${SITE}`, `${Y}年 新年カウントダウン ライブカメラ — シドニー・東京・ロンドン・ニューヨークの0時をリアルタイムで | ${SITE}`, `Cuenta atrás de Año Nuevo ${Y} en vivo — medianoche en Sídney, Tokio, Londres y Nueva York | ${SITE}`),
       desc: L.t(`${Y} 새해를 세계의 공식 라이브 카메라로 맞으세요. 시드니 불꽃, 서울 보신각, 타이베이 101, 런던, 리우 코파카바나, 타임스스퀘어 볼 드롭까지 자정이 오는 순서대로 자동으로 보여 줍니다.`, `Watch New Year ${Y} arrive on official live cams: Sydney Harbour, Seoul, Taipei 101, London, Copacabana and the Times Square ball drop, shown automatically in the order midnight arrives.`, `${Y}年の新年を世界の公式ライブカメラで迎えましょう。シドニーの花火、ソウル、台北101、ロンドン、リオのコパカバーナ、タイムズスクエアのボールドロップまで、0時を迎える順に自動で表示します。`, `Recibe el Año Nuevo ${Y} con cámaras oficiales en vivo: la bahía de Sídney, Seúl, Taipei 101, Londres, Copacabana y la bola de Times Square, en el orden en que llega la medianoche.`),
@@ -548,7 +554,7 @@ ${copyScript}`;
         [L.t(`${n}, 오늘 보일 가능성은?`, `Can you see ${n} today?`, `${n}は今日見えますか？`, `¿Se verá ${n} hoy?`), st ? L.t(`현재 보일 가능성은 '${txt(lev(st.now), v)}'입니다. 시간별 점수는 MET Norway 구름 예보로 매시간 다시 계산합니다.`, `Right now the visibility score is ${txt(lev(st.now), v)}. Scores are recalculated hourly from MET Norway cloud forecasts.`, `現在の見えやすさは「${txt(lev(st.now), v)}」です。MET Norwayの雲予報で毎時計算しています。`, `Ahora mismo la visibilidad es ${txt(lev(st.now), v)}, calculada cada hora con previsiones de nubes de MET Norway.`) : L.t(`구름 예보를 바탕으로 매시간 보일 가능성을 계산합니다.`, `Scores are recalculated hourly from cloud forecasts.`, `雲の予報で毎時計算します。`, `Se calcula cada hora con la previsión de nubes.`)],
         [L.t(`${n} 보일까 지수는 어떻게 계산하나요?`, `How is the ${n} visibility score calculated?`, `${n}の見えやすさスコアの計算方法は？`, `¿Cómo se calcula la visibilidad de ${n}?`), L.ko ? v.tip.ko : L.tx(v.tip)]
       ]);
-      write(`${P}guide/visibility/${v.id}/index.html`, page(L, { path: `guide/visibility/${v.id}/`, root, image: shareImg(`vis-${v.id}-${L.lang}.png`),
+      write(`${P}guide/visibility/${v.id}/index.html`, page(L, { path: `guide/visibility/${v.id}/`, root, noIndex: !full, image: shareImg(`vis-${v.id}-${L.lang}.png`),
         ld: [crumbJsonLd(L, [[L.t('홈', 'Home', 'ホーム', 'Inicio'), BASE + P], [L.t('여행지 안내', 'Travel guide', '旅行ガイド', 'Guía de viaje'), `${BASE}${P}guide/`], [L.t('오늘 보일까?', 'Visible today?', '今日は見える？', '¿Se verá hoy?'), `${BASE}${P}guide/visibility/`], [n]], `${BASE}${P}guide/visibility/${v.id}/`), visFaq],
         title: L.t(`${n} 오늘 보일까? 시간대별 예보와 라이브 카메라 | ${SITE}`, `Can you see ${n} today? Hourly forecast & live cam | ${SITE}`, `${n}は今日見える？ 時間ごとの予報とライブカメラ | ${SITE}`, `¿Se verá ${n} hoy? Previsión por horas y cámara en vivo | ${SITE}`),
         desc: L.t(`${n}이(가) 오늘 보일지 구름 예보로 매시간 계산합니다. 가장 잘 보이는 시간, 앞으로 48시간 예보, 라이브 카메라.`, `Will ${n} be visible today? Recalculated every hour from the cloud forecast: the best time to look, the next 48 hours, and the live cam.`, `${n}が今日見えるかを、雲の予報から毎時計算します。いちばん見えやすい時間、48時間先までの予報、ライブカメラ。`, `¿Se verá ${n} hoy? Calculado cada hora a partir de la previsión de nubes: el mejor momento, las próximas 48 horas y la cámara en vivo.`).slice(0, 155), body }));
@@ -568,7 +574,7 @@ ${days[0] ? `<p>${esc(days[0].key)} — ${esc(days[0].text)}</p>` : ''}
 <p class="vc-links"><a href="${v.id}/">${L.t('48시간 예보', '48-hour forecast', '48時間予報', 'Previsión de 48 horas')} →</a><a href="${app(root, '#' + v.cams[0])}">${L.t('라이브 보기', 'Watch live', 'ライブを見る', 'Ver en vivo')}</a></p></div>`; }).join('\n')}</div>
 ${method}
 ${credit({ type: 'aurora' })}`;
-      write(`${P}guide/visibility/index.html`, page(L, { path: 'guide/visibility/', root, image: shareImg(`visibility-${L.lang}.png`),
+      write(`${P}guide/visibility/index.html`, page(L, { path: 'guide/visibility/', root, noIndex: !full, image: shareImg(`visibility-${L.lang}.png`),
         title: L.t(`오늘 보일까? 후지산·타이베이 101·오로라 보일 가능성 예보 | ${SITE}`, `Visible today? Mt. Fuji, Taipei 101 & northern lights visibility forecast | ${SITE}`, `今日は見える？ 富士山・台北101・オーロラの見えやすさ予報 | ${SITE}`, `¿Se verá hoy? Previsión de visibilidad del monte Fuji, Taipei 101 y la aurora boreal | ${SITE}`),
         desc: L.t('후지산, 타이베이 101, 빅토리아 항구, 금문교, 아이슬란드 오로라 등 명소가 오늘 보일지 구름 예보로 매시간 계산합니다.', 'Hourly visibility forecasts for Mt. Fuji, Taipei 101, Victoria Harbour, the Golden Gate, the northern lights over Iceland and more, from the cloud forecast.', '富士山、台北101、ビクトリア・ハーバー、ゴールデンゲートブリッジ、アイスランドのオーロラなどが今日見えるかを、雲の予報から毎時計算します。', 'Previsión de visibilidad por horas del monte Fuji, Taipei 101, el puerto Victoria, el Golden Gate, la aurora boreal en Islandia y más, a partir de la previsión de nubes.'), body }));
     }
@@ -588,7 +594,7 @@ ${full && articleSlugs.length ? `<section class="g-city"><h2>${L.t('읽을거리
 ${regions.map(r => `<section class="g-city"><h2>${esc(L.region(r))}</h2><ul class="g-list">${feeds.countries.filter(c => c.region === r).map(c =>
   `<li><a href="${c.id}/"><b>${c.flag} ${esc(L.country(c))}</b></a><span>${esc(c.cities.map(ci => L.city(c, ci)).join(' · '))}</span><p>${esc(L.gCountry(c.id))}</p></li>`).join('')}</ul></section>`).join('\n')}
 ${korea && full ? `<section class="g-city"><h2>🇰🇷 ${L.t('국내 스키장·해수욕장', 'South Korea: ski resorts &amp; beaches')}</h2><p>${L.t('스키장 슬로프와 동해·남해 바다를 예상 적설, 파도, 수온과 함께 봅니다.', 'Ski slopes and the east and south coasts, with expected snowfall, waves and water temperature.')} <a href="kr/">${L.t('국내 안내 보기 →', 'Open the Korea guide →')}</a></p></section>` : ''}`;
-    write(`${P}guide/index.html`, page(L, { path: 'guide/', root,
+    write(`${P}guide/index.html`, page(L, { path: 'guide/', root, noIndex: !full,
       title: L.t(`여행지 안내 — 나라별 라이브 카메라와 시차·여행 시기 | ${SITE}`, `Travel guide — live cams by country, time differences and when to go | ${SITE}`, `旅行ガイド — 国別ライブカメラと時差・ベストシーズン | ${SITE}`, `Guía de viaje — cámaras en vivo por país, diferencia horaria y cuándo ir | ${SITE}`),
       desc: L.t(`일본, 미국, 유럽 등 ${feeds.countries.length}개 나라와 지역 관광지의 공식 라이브 카메라를 시차, 여행하기 좋은 철과 함께 정리했습니다.`,
         `Official live cams from landmarks in ${feeds.countries.length} countries — Japan, the US, Europe and more — with time differences and the best time to visit.`, `日本、アメリカ、ヨーロッパなど${feeds.countries.length}の国と地域の観光地の公式ライブカメラを、時差やベストシーズンと一緒にまとめました。`, `Cámaras oficiales en vivo de lugares famosos en ${feeds.countries.length} países —Japón, Estados Unidos, Europa y más— con la diferencia horaria y la mejor época para viajar.`), body }));
