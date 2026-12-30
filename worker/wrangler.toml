@@ -1,0 +1,15 @@
+# ViewMundo 방문 집계 (Cloudflare Worker + D1)
+# 사이트가 보내는 조회를 날짜별로 세고, 관리자 화면(/stats/)에 숫자를 돌려준다.
+name = "viewmundo-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "viewmundo_stats"
+database_id = "60ec71de-7e8c-4b2c-b271-995edaab001c"
+
+# 매일 한국 시간 새벽 4시: 지난 날의 방문자 해시와 무작위 값을 지운다
+[triggers]
+crons = ["0 19 * * *"]

@@ -173,6 +173,7 @@ ${noAds ? '' : adBlock(L)}
     `${SITE} shows famous places around the world as they are right now, through live cams from official channels such as broadcasters, tourism boards and local governments. Guide texts are written by ${SITE}.`, `${SITE}は、放送局・観光局・自治体などの公式チャンネルのライブカメラで、世界の観光地の「いま」をお見せするサービスです。ガイドの文章は${SITE}が書いています。`, `${SITE} muestra lugares famosos de todo el mundo tal como están ahora, a través de cámaras en vivo de canales oficiales como televisiones, oficinas de turismo y ayuntamientos. Los textos de la guía los escribe ${SITE}.`)}</p>
   <p class="small"><a href="${root}about.html?lang=${L.lang}" style="text-decoration:underline">${L.t('서비스 소개', 'About', 'サービス紹介', 'Acerca de')}</a> · <a href="${root}privacy.html?lang=${L.lang}" style="text-decoration:underline">${L.t('개인정보처리방침', 'Privacy policy', 'プライバシーポリシー', 'Política de privacidad')}</a> · <a href="${root}about.html${L.ko ? '?lang=ko#contact-ko' : '?lang=en#contact'}" style="text-decoration:underline">${L.t('문의', 'Contact', 'お問い合わせ', 'Contacto')}</a></p>
 </div></footer>
+<script src="${root}vm.js" defer></script>
 </body>
 </html>
 `;

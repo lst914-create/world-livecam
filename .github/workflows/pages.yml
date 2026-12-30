@@ -49,8 +49,8 @@ jobs:
       - name: 웹 파일만 모으기
         run: |
           mkdir _site
-          cp index.html about.html privacy.html 404.html app.js style.css feeds.json korea.json monetize.json guides.json views.json trip-guide.json favicon.svg world.svg og.png robots.txt .nojekyll manifest.webmanifest icon-192.png icon-512.png icon-512-maskable.png apple-touch-icon.png _site/
-          cp -r i18n _site/
+          cp index.html about.html privacy.html 404.html app.js vm.js style.css feeds.json korea.json monetize.json guides.json views.json trip-guide.json favicon.svg world.svg og.png robots.txt .nojekyll manifest.webmanifest icon-192.png icon-512.png icon-512-maskable.png apple-touch-icon.png _site/
+          cp -r i18n stats _site/
           if [ -f windy.json ]; then cp windy.json _site/; fi
           if [ -f weather.json ]; then cp weather.json _site/; fi
       # SNS 공유 이미지(보일까 지수·새해 카드)와 share/ 도우미 페이지. 실패해도 배포는 계속한다(기본 공유 이미지 사용).

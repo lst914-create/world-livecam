@@ -20,6 +20,8 @@
   const LOCALE = { ko: 'ko-KR', en: 'en-GB', ja: 'ja-JP', es: 'es-ES' }[LANG];
   const GP = LANG === 'en' ? '' : LANG + '/'; // 안내 페이지 언어 경로
   document.documentElement.lang = LANG;
+  window.vmApp = 1; // vm.js 방문 집계: 화면을 바꿀 때마다 vmHit()
+  const hit = () => { if (window.vmHit) window.vmHit(); };
   let EN = null, XL = null; // i18n/en.json, i18n/{ja,es}.json
   const REGIONS = ['전체', '아시아', '유럽', '북미', '중남미', '아프리카', '오세아니아'];
   const regionName = r => (KO || !EN ? r : XL?.regions?.[r] || EN.regions[r] || r);
@@ -1029,7 +1031,7 @@
     if (e.key === 'Escape') { $('results').hidden = true; e.target.blur(); }
     if (e.key === 'Enter') { const a = $('results').querySelector('a'); if (a) { location.hash = a.getAttribute('href'); $('results').hidden = true; e.target.value = ''; } }
   });
-  addEventListener('hashchange', route);
+  addEventListener('hashchange', () => { route(); hit(); });
 
   /* ---------- 고정 문구(index.html)와 데이터 이름을 지금 언어로 ---------- */
   // index.html은 영어로 쓰여 있고, 한국어 문구는 data-ko에 있다
@@ -1101,6 +1103,6 @@
         const sc = document.createElement('script'); sc.async = true; sc.src = '//gc.zgo.at/count.js';
         sc.dataset.goatcounter = `https://${m.analytics.goatcounter}.goatcounter.com/count`; document.head.appendChild(sc);
       }
-      route();
+      route(); hit();
     }).catch(() => { $('view').innerHTML = `<p class="wrap empty">${tr('카메라 목록을 불러오지 못했습니다.', 'The cam list could not be loaded.', 'カメラ一覧を読み込めませんでした。', 'No se pudo cargar la lista de cámaras.')}</p>`; });
 }
