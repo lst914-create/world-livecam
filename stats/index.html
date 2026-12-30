@@ -60,6 +60,7 @@ h2{font-size:16px;margin:26px 0 8px}
 .btn{background:var(--g2);color:#d6ffd9;border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer}
 .ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--mut);font-size:13px}
 .err{color:var(--r);font-size:14px;min-height:20px}
+.upd{text-align:center;margin:0}.ghost{white-space:nowrap}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
 .live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g)}
 @media (max-width:520px){.grid2{grid-template-columns:1fr}.sum .card b{font-size:26px}}
@@ -107,7 +108,7 @@ h2{font-size:16px;margin:26px 0 8px}
     if (!k) return login();
     fetch(API + '/s?d=' + st.d + '&span=' + st.span, { headers: { Authorization: 'Bearer ' + k }, cache: 'no-store' })
       .then(function (r) { if (r.status === 401) { localStorage.removeItem(KEY); throw new Error('auth'); } if (!r.ok) throw new Error('http'); return r.json(); })
-      .then(function (j) { st.data = j; render(); })
+      .then(function (j) { st.data = j; st.at = Date.now(); render(); })
       .catch(function (e) { if (e.message === 'auth') login('비밀번호가 맞지 않습니다.'); else if (!st.data) $app.innerHTML = '<p class="empty">통계를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>'; });
   }
 
@@ -169,9 +170,10 @@ h2{font-size:16px;margin:26px 0 8px}
   function render() {
     var j = st.data, today = kst();
     $app.innerHTML =
-      '<header><div class="bar"><h1>View<b>Mundo</b> 통계</h1>' + (st.d === today ? '<span class="live">1분마다 새로고침</span>' : '') + '<button class="ghost" id="out">로그아웃</button></div></header>' +
+      '<header><div class="bar"><h1>View<b>Mundo</b> 통계</h1>' + '<button class="ghost" id="rf" aria-label="지금 새로고침">↻</button><button class="ghost" id="out">로그아웃</button></div></header>' +
       '<div class="wrap">' +
       '<div class="date"><button id="prev" aria-label="이전">‹</button><div class="lbl"><b>' + title() + '</b><small>' + (st.span === 1 ? dayLabel(st.d) : dayLabel(addDays(st.d, 1 - st.span)) + ' – ' + dayLabel(st.d).slice(6)) + '</small><input type="date" id="pick" max="' + today + '" value="' + st.d + '"></div><button id="next" aria-label="다음"' + (st.d >= today ? ' disabled' : '') + '>›</button></div>' +
+      '<p class="upd"><span class="live">' + new Date(st.at).toTimeString().slice(0, 5) + ' 기준' + (st.d === today ? ' · 매시 정각 갱신' : '') + '</span></p>' +
       '<div class="seg" role="group">' + [[1, '일'], [7, '7일'], [30, '30일']].map(function (x) { return '<button data-span="' + x[0] + '" aria-pressed="' + (st.span === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
       '<div class="sum"><div class="card"><span class="mut">조회수</span><b>' + fmt(j.views[0]) + '</b>' + pct(j.views[0], j.views[1]) + ' <span class="mut">이전 대비</span></div>' +
       '<div class="card"><span class="mut">방문자</span><b>' + fmt(j.visitors[0]) + '</b>' + pct(j.visitors[0], j.visitors[1]) + ' <span class="mut">이전 대비</span></div></div>' +
@@ -187,6 +189,7 @@ h2{font-size:16px;margin:26px 0 8px}
       '</div>';
     paintMap();
     var on = function (id, f) { var e = document.getElementById(id); if (e) e.onclick = f; };
+    on('rf', function () { load(); });
     on('prev', function () { st.d = addDays(st.d, -st.span); load(); });
     on('next', function () { var n = addDays(st.d, st.span); st.d = n > today ? today : n; load(); });
     on('out', function () { if (confirm('이 기기에서 로그아웃할까요? 로그아웃하면 이 기기의 방문도 다시 집계됩니다.')) { localStorage.removeItem(KEY); login(); } });
@@ -198,7 +201,13 @@ h2{font-size:16px;margin:26px 0 8px}
 
   fetch('map.svg').then(function (r) { return r.text(); }).then(function (t) { st.map = t; paintMap(); }).catch(function () {});
   load();
-  setInterval(function () { if (st.data && st.d === kst() && document.visibilityState === 'visible') load(); }, 60000);
+  // 오늘을 보고 있으면 매시 정각에 새로 받는다. 화면이 꺼져 있다 돌아왔을 때 정각을 지났으면 그때 받는다
+  var hourOf = function (ms) { return Math.floor(ms / 36e5); };
+  (function tick() {
+    var now = new Date(), next = new Date(now); next.setMinutes(0, 0, 0); next.setHours(next.getHours() + 1);
+    setTimeout(function () { if (st.data && st.d === st.data.today && document.visibilityState === 'visible') load(); tick(); }, next - now + 1500);
+  })();
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && st.data && st.d === st.data.today && hourOf(Date.now()) > hourOf(st.at)) load(); });
   // 자정이 지나 '오늘'이 바뀌면 오늘로
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && st.data && st.data.today !== kst() && st.d === st.data.today) { st.d = kst(); load(); } });
 })();
