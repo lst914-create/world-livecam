@@ -194,17 +194,31 @@ function md(src, link) {
   const inline = t => esc(t)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, txt, url) => `<a href="${link(url.replace(/&amp;/g, '&'))}">${txt}</a>`);
-  const out = []; let list = null, para = [];
-  const flush = () => { if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; } if (list) { out.push(`<ul>${list.map(li => `<li>${inline(li.t)}${li.sub.length ? `<ul>${li.sub.map(x => `<li>${inline(x)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>`); list = null; } };
+  const out = []; let list = null, listTag = 'ul', para = [], table = null;
+  const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  const flush = () => {
+    if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; }
+    if (list) { out.push(`<${listTag}>${list.map(li => `<li>${inline(li.t)}${li.sub.length ? `<ul>${li.sub.map(x => `<li>${inline(x)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</${listTag}>`); list = null; }
+    if (table) { // | 머리 | ... | 다음 줄 |---|---| 다음부터 본문
+      const [head, ...rest] = table.filter(r => !/^\|[\s:|-]+\|$/.test(r));
+      out.push(`<div class="g-table"><table><thead><tr>${cells(head).map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${rest.map(r => `<tr>${cells(r).map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      table = null;
+    }
+  };
   for (const line of src.split('\n')) {
     const t = line.trim();
     if (!t) { flush(); continue; }
     let h;
     if ((h = t.match(/^(#{2,3})\s+(.*)$/))) { flush(); out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`); continue; }
-    if (t.startsWith('- ')) {
+    if (t.startsWith('|')) { if (!table) flush(); (table ||= []).push(t); continue; }
+    if (table) flush();
+    const ol = t.match(/^\d+\.\s+(.*)$/);
+    if (t.startsWith('- ') || ol) {
       if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; }
-      if (/^\s{2,}- /.test(line) && list?.length) list[list.length - 1].sub.push(t.slice(2)); // 들여 쓴 줄은 한 단계 아래 목록
-      else (list ||= []).push({ t: t.slice(2), sub: [] });
+      const tag = ol ? 'ol' : 'ul';
+      if (!ol && /^\s{2,}- /.test(line) && list?.length) { list[list.length - 1].sub.push(t.slice(2)); continue; } // 들여 쓴 줄은 한 단계 아래 목록
+      if (list && listTag !== tag) flush();
+      listTag = tag; (list ||= []).push({ t: ol ? ol[1] : t.slice(2), sub: [] });
       continue;
     }
     if (list) flush();
