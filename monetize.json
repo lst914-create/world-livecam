@@ -7,7 +7,9 @@
     "naverVerification": "92564c268b9b1916b21402f8d9d8fe2e01a686af",
     "naverNote": "네이버 서치어드바이저 HTML 태그 확인값(<meta name=\"naver-site-verification\" content=\"...\"> 의 content). 넣으면 배포 때 모든 페이지 <head>에 들어간다.",
     "indexnowKey": "a2c60046573901649733f3c2ff0d4ce0",
-    "travelpayoutsDrive": "https://tpembars.com/NjI3MDc5.js?t=627079"
+    "travelpayoutsDrive": "",
+    "travelpayoutsDrivePaused": "https://tpembars.com/NjI3MDc5.js?t=627079",
+    "travelpayoutsDriveNote": "애드센스 심사 기간(2027-01-01~)에는 꺼 둠. 글 속 단어를 자동으로 제휴 링크로 바꾸는 기능이라 심사에서 광고성 콘텐츠로 보일 수 있음. 승인 후 travelpayoutsDrivePaused 값을 travelpayoutsDrive로 옮기면 다시 켜짐."
   },
   "analytics": {
     "cloudflareToken": "",
