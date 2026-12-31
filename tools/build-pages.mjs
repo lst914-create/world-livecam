@@ -193,7 +193,7 @@ function readMd(f) {
 function md(src, link) {
   const inline = t => esc(t)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, txt, url) => `<a href="${link(url.replace(/&amp;/g, '&'))}">${txt}</a>`);
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, txt, url) => { const h = link(url.replace(/&amp;/g, '&')); return h ? `<a href="${h}">${txt}</a>` : txt; });
   const out = []; let list = null, listTag = 'ul', para = [], table = null;
   const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
   const flush = () => {
@@ -227,9 +227,16 @@ function md(src, link) {
   flush();
   return out.join('\n');
 }
+// 예약 발행: 머리의 date:가 오늘(한국 시간) 이후인 글은 아직 만들지 않는다. 매시간 배포가 날짜가 되면 자동으로 공개한다.
+// 목록은 최신 글이 위로 온다.
+const todayKST = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const articleDate = slug => (readMd(`content/articles/${slug}.en.md`)?.meta.date || '0000-00-00');
 const articleSlugs = existsSync('content/articles')
-  ? [...new Set(readdirSync('content/articles').filter(f => f.endsWith('.md')).map(f => f.replace(/\.(en|ko)\.md$/, '')))].sort()
+  ? [...new Set(readdirSync('content/articles').filter(f => f.endsWith('.md')).map(f => f.replace(/\.(en|ko)\.md$/, '')))]
+    .filter(slug => articleDate(slug) <= todayKST)
+    .sort((a, b) => articleDate(b).localeCompare(articleDate(a)) || a.localeCompare(b))
   : [];
+const articleSet = new Set(articleSlugs);
 
 const crumb = (L, items) => `<nav class="crumb" aria-label="${L.t('위치', 'Breadcrumb', '現在地', 'Ruta de navegación')}">${items.map(([t, h]) => h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`).join('<i>/</i>')}</nav>`;
 const pages = [];
@@ -247,8 +254,9 @@ function build(L) {
   // depth: 글이 놓인 곳에서 guide/ 까지 올라가는 경로
   const linker = (root, toGuide) => url =>
     url.startsWith('app:') ? app(root, url.slice(4))
-    : url.startsWith('guide:') ? `${toGuide}${url.slice(6)}/`
-    : url.startsWith('article:') ? `${toGuide}articles/${url.slice(8)}/`
+    : url.startsWith('guide:') ? (url.slice(6) ? `${toGuide}${url.slice(6)}/` : toGuide)
+    // 아직 공개 전(예약)인 글로 가는 링크는 링크 없이 글자만 남긴다.
+    : url.startsWith('article:') ? (articleSet.has(url.slice(8)) ? `${toGuide}articles/${url.slice(8)}/` : null)
     : esc(url);
   const article = (slug) => readMd(`content/articles/${slug}.${L.lang}.md`);
 

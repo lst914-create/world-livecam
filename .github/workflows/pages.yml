@@ -68,3 +68,8 @@ jobs:
           path: _site
       - id: deploy
         uses: actions/deploy-pages@v4
+      # 예약 글은 한국 시간 자정이 지나면 공개된다. 그 직후 실행(15시 UTC)에서 오늘 글만 검색엔진에 알린다.
+      - name: 오늘 공개된 글 검색엔진에 알리기
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%H)" = "15" ]; then sleep 60; node tools/indexnow-today.mjs || true; fi
