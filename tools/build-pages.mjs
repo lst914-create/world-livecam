@@ -263,7 +263,7 @@ function build(L) {
   // 나라별
   for (const c of feeds.countries) {
     const root = up + '../../';
-    const n = c.cities.reduce((a, ci) => a + ci.spots.length, 0);
+    const n = c.cities.reduce((a, ci) => a + ci.spots.filter(s => !s.off).length, 0);
     const cn = L.country(c);
     const body = `${crumb(L, [[L.t('홈', 'Home', 'ホーム', 'Inicio'), app(root)], [L.t('여행지 안내', 'Travel guide', '旅行ガイド', 'Guía de viaje'), '../'], [cn]])}
 <h1>${c.flag} ${esc(L.t(`${cn} 라이브 카메라와 여행 안내`, `${cn} live cams & travel guide`, `${cn}のライブカメラと旅行ガイド`, `${cn}: cámaras en vivo y guía de viaje`))}</h1>
@@ -275,7 +275,7 @@ ${md(a.body, linker(root, '../'))}
 ${c.cities.map(ci => { const cin = L.city(c, ci); return `<section class="g-city" id="${ci.id}">
   <h2><a href="${ci.id}/">${esc(cin)}</a></h2>
   <p>${esc(L.gCity(c.id + '/' + ci.id))}</p>
-  <ul class="g-spots">${ci.spots.map((s, i) => `<li><a href="${app(root, `#${c.id}/${ci.id}/${i}`)}">${esc(L.spot(s))}</a>
+  <ul class="g-spots">${ci.spots.map((s, i) => s.off ? '' : `<li><a href="${app(root, `#${c.id}/${ci.id}/${i}`)}">${esc(L.spot(s))}</a>
   <span>${esc(L.channel(s.channel || ''))}${s.kind ? ` · ${esc(L.kind(s.kind))}` : ''}</span></li>`).join('')}</ul>
   <p class="g-more"><a href="${ci.id}/">${esc(L.t(`${cin} 라이브캠, 날씨, 추천 코스와 숙소 지역 →`, `${cin} live cams, weather, itinerary and where to stay →`, `${cin}のライブカメラ・天気・おすすめコース・宿泊エリア →`, `${cin}: cámaras en vivo, tiempo, itinerario y dónde alojarse →`))}</a></p>
 </section>`; }).join('\n')}
@@ -291,7 +291,7 @@ ${c.cities.map(ci => { const cin = L.city(c, ci); return `<section class="g-city
   // ---- 도시별 라이브캠 페이지: guide/{나라}/{도시}/ (검색용. 영상이 있는 페이지라 광고 없음) ----
   for (const c of feeds.countries) for (const ci of c.cities) {
     const root = up + '../../../', key = `${c.id}/${ci.id}`, cn = L.country(c), cin = L.city(c, ci), tz = ci.tz || c.tz;
-    const live = ci.spots.map((s, i) => ({ s, i })).filter(x => x.s.video);
+    const live = ci.spots.map((s, i) => ({ s, i })).filter(x => x.s.video && !x.s.off);
     if (!live.length) continue;
     const names = live.map(x => L.spot(x.s));
     const top = names.slice(0, 2).join(L.lang === 'ja' ? '、' : ', ') + (names.length > 2 ? L.t(' 등', ' & more', 'ほか', ' y más') : '');
@@ -308,7 +308,7 @@ ${c.cities.map(ci => { const cin = L.city(c, ci); return `<section class="g-city
     const L2 = o => (o ? (L.ko ? o.ko : o.en) || '' : ''); // tg는 위에서 언어에 맞춰 en 자리에 넣어 둔다
     const SL = { am: ['🌤️', '오전', 'Morning', '午前', 'Mañana'], pm: ['☀️', '오후', 'Afternoon', '午後', 'Tarde'], sunset: ['🌇', '해 질 녘', 'Sunset', '夕暮れ', 'Atardecer'], night: ['🌃', '밤', 'Evening', '夜', 'Noche'] };
     const deg = n => `${Math.round(n)}°`;
-    const others = c.cities.filter(x => x !== ci && x.spots.some(s => s.video));
+    const others = c.cities.filter(x => x !== ci && x.spots.some(s => s.video && !s.off));
     const first = live[0];
     const body = `${crumb(L, [[L.t('홈', 'Home', 'ホーム', 'Inicio'), app(root)], [L.t('여행지 안내', 'Travel guide', '旅行ガイド', 'Guía de viaje'), '../../'], [cn, '../'], [cin]])}
 <h1>${c.flag} ${esc(L.t(`${cin} 라이브캠: ${top}`, `${cin} live cams: ${top}`, `${cin}のライブカメラ：${top}`, `Cámaras en vivo de ${cin}: ${top}`))}</h1>
@@ -332,7 +332,7 @@ ${w && w.d ? `<h2 class="ny-h2">${L.t(`${cin} 날씨`, `${cin} weather`, `${cin}
 <p class="credit">${L.t('날씨', 'Weather', '天気', 'Tiempo')}: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0) · ${L.t('한 시간마다 갱신', 'updated hourly', '1時間ごとに更新', 'se actualiza cada hora')}</p>` : ''}
 ${vs.length ? `<h2 class="ny-h2">${L.t('오늘 보일까?', 'Visible today?', '今日は見える？', '¿Se verá hoy?')}</h2><ul class="g-spots">${vs.map(v => `<li><a href="../../visibility/${v.id}/">${esc(L.tx(v.name))}</a><span>${L.t('시간대별 보일 가능성 예보 →', 'Hourly visibility forecast →', '時間ごとの見えやすさ予報 →', 'Previsión de visibilidad por horas →')}</span></li>`).join('')}</ul>` : ''}
 ${tg ? `<h2 class="ny-h2">${L.t(`${cin} 추천 코스`, `Suggested ${cin} itinerary`, `${cin}のおすすめコース`, `Itinerario sugerido por ${cin}`)}</h2>
-${tg.days.map((day, di) => `<section class="t-day"><h3>${tg.days.length > 1 ? L.t(`${di + 1}일째`, `Day ${di + 1}`, `${di + 1}日目`, `Día ${di + 1}`) : L.t('하루 코스', 'One day', '1日コース', 'Un día')}</h3><ol class="t-steps">${day.map(st => { const [ic, k, e, j, es] = SL[st.t] || SL.am; const cam = st.c != null && ci.spots[st.c]; return `<li><span class="t-slot">${ic}<small>${L.t(k, e, j, es)}</small></span><div><p>${esc(L2(st))}</p>${cam ? `<a href="${app(root, `#${key}/${st.c}`)}">${L.t('지금 모습 보기', 'See it now', 'いまの様子を見る', 'Verlo ahora')} ▶</a>` : ''}</div></li>`; }).join('')}</ol></section>`).join('')}
+${tg.days.map((day, di) => `<section class="t-day"><h3>${tg.days.length > 1 ? L.t(`${di + 1}일째`, `Day ${di + 1}`, `${di + 1}日目`, `Día ${di + 1}`) : L.t('하루 코스', 'One day', '1日コース', 'Un día')}</h3><ol class="t-steps">${day.map(st => { const [ic, k, e, j, es] = SL[st.t] || SL.am; const cam = st.c != null && ci.spots[st.c] && !ci.spots[st.c].off && ci.spots[st.c]; return `<li><span class="t-slot">${ic}<small>${L.t(k, e, j, es)}</small></span><div><p>${esc(L2(st))}</p>${cam ? `<a href="${app(root, `#${key}/${st.c}`)}">${L.t('지금 모습 보기', 'See it now', 'いまの様子を見る', 'Verlo ahora')} ▶</a>` : ''}</div></li>`; }).join('')}</ol></section>`).join('')}
 ${tg.daytrips ? `<p class="g-more">${L.t('당일치기', 'Day trips', '日帰り', 'Excursiones de un día')}: ${tg.daytrips.map(L2).map(esc).join(' · ')}</p>` : ''}
 <h2 class="ny-h2">${L.t(`${cin}에서 머물기 좋은 지역`, `Where to stay in ${cin}`, `${cin}の泊まりやすいエリア`, `Dónde alojarse en ${cin}`)}</h2>
 <p class="guide sm">${L.t('특정 호텔을 광고하지 않고 지역을 추천합니다. 버튼을 누르면 그 지역의 숙소 검색 결과가 열립니다.', 'We recommend areas, not specific hotels. Each button opens a search for places to stay in that area.', '特定のホテルではなく、エリアをおすすめしています。ボタンを押すと、そのエリアの宿泊施設の検索結果が開きます。', 'Recomendamos zonas, no hoteles concretos. Cada botón abre una búsqueda de alojamiento en esa zona.')}</p>
@@ -392,9 +392,9 @@ ${copyScript}
     };
     const groups = new Map();
     for (const c of feeds.countries) for (const ci of c.cities) {
-      const live = ci.spots.filter(s => s.video);
+      const live = ci.spots.filter(s => s.video && !s.off);
       if (!live.length) continue;
-      const k = `${c.id}/${ci.id}`, h = HL[k], n = h && ci.spots[h[0]] ? h[0] : ci.spots.indexOf(live[0]);
+      const k = `${c.id}/${ci.id}`, h = HL[k], n = h && ci.spots[h[0]] && !ci.spots[h[0]].off ? h[0] : ci.spots.indexOf(live[0]);
       const t = midnight(ci.tz || c.tz);
       if (!groups.has(t)) groups.set(t, []);
       groups.get(t).push({ k, flag: c.flag, name: L.city(c, ci), country: L.country(c), v: ci.spots[n].video, spot: L.spot(ci.spots[n]), href: app(root, `#${k}/${n}`), note: h ? L.t(h[1], h[2], h[3], h[4]) : '' });
@@ -475,7 +475,7 @@ ${md(a.body, linker(root, '../'))}
 ${korea.sections.map(s0 => { const sec = L.section(s0); return `<section class="g-city" id="${sec.id}">
   <h2>${sec.icon || ''} ${esc(sec.name)}</h2>
   <p>${esc(sec.desc || '')}</p>
-  <ul class="g-spots">${s0.places.map(p0 => { const p = L.place(p0); return `<li>${p.video ? `<a href="${app(root, `#kr/${sec.id}/${s0.places.filter(x => x.video).indexOf(p0)}`)}">${esc(p.name)}</a>` : `<a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.name)} ↗</a>`}
+  <ul class="g-spots">${s0.places.map(p0 => { if (p0.off) return ''; const p = L.place(p0); return `<li>${p.video ? `<a href="${app(root, `#kr/${sec.id}/${s0.places.filter(x => x.video).indexOf(p0)}`)}">${esc(p.name)}</a>` : `<a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.name)} ↗</a>`}
     <span>${esc(p.area || '')} · ${esc(p.channel || '')}${p.video ? '' : L.t(' (리조트 공식 웹캠으로 이동)', ' (opens the resort\'s official webcam)')}</span></li>`; }).join('')}</ul>
   <p class="g-more"><a href="${app(root, `#kr/${sec.id}`)}">${esc(L.t(`${sec.name} 화면에서 날씨와 함께 보기 →`, `See ${sec.name.toLowerCase()} with the weather →`))}</a></p>
 </section>`; }).join('\n')}`;
@@ -556,7 +556,7 @@ ${md(a.body, linker(root, '../../'))}
 
     for (const v of views) {
       const root = up + '../../../', st = state(v), tz = tzOf(v), n = nm(v);
-      const cams = v.cams.map(camOf);
+      const cams = v.cams.map(camOf).filter(x => x.s && !x.s.off);
       const hours = st ? `<ol class="vhours">${st.hours.map(h => { const l = lev(h.x); return `<li><span>${hm(h.ms, tz)}${home && !krSame(tz) ? ` <small>${homeS} ${hm(h.ms, 'Asia/Seoul')}</small>` : ''}</span><span class="vbadge v-${l}">${txt(l, v)}${h.x >= 0 ? ` ${h.x}` : ''}</span></li>`; }).join('')}</ol>` : '';
       const body = `${crumb(L, [[L.t('홈', 'Home', 'ホーム', 'Inicio'), app(root)], [L.t('여행지 안내', 'Travel guide', '旅行ガイド', 'Guía de viaje'), '../../'], [L.t('오늘 보일까?', 'Visible today?', '今日は見える？', '¿Se verá hoy?'), '../'], [n]])}
 <h1>${esc(L.t(`${n}, 오늘 보일까? 시간대별 보일 가능성`, `Can you see ${n} today? Hourly visibility forecast`, `${n}は今日見える？ 時間ごとの見えやすさ予報`, `¿Se verá ${n} hoy? Previsión de visibilidad por horas`))}</h1>

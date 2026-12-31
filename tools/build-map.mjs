@@ -37,7 +37,7 @@ const lands = world.map(f => {
   const d = path(f);
   if (!d) return '';
   if (!c) return `<path d="${d}"/>`;
-  const n = c.cities.reduce((a, ci) => a + ci.spots.length, 0);
+  const n = c.cities.reduce((a, ci) => a + ci.spots.filter(s => !s.off).length, 0);
   return `<path class="has${c.snap ? ' snap' : ''}" data-c="${c.id}" data-label="${esc(`${c.name} · ${c.snap ? "타임랩스" : "카메라"} ${n}대`)}" d="${d}"/>`;
 }).join('');
 

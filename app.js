@@ -40,8 +40,11 @@
       ci.tz = ci.tz || c.tz;
       ci.spots.forEach((s, i) => {
         if (s.type === 'windy') Object.assign(s, { channel: 'Windy.com', kind: tr('타임랩스', 'Timelapse', 'タイムラプス', 'Timelapse') });
-        all.push(Object.assign(s, { country: c, city: ci, i }));
+        Object.assign(s, { country: c, city: ci, i });
+        if (!s.off) all.push(s);
       });
+      // 배포 전 점검에서 임베드가 막힌 카메라는 off로 표시된다. 목록에서는 빼되, 번호(i)는 그대로 두어 글 속 링크가 다른 카메라로 가지 않게 한다.
+      ci.spots = ci.spots.filter(s => !s.off);
     }
   }
   const link = s => `#${s.country.id}/${s.city.id}/${s.i}`;
@@ -331,7 +334,7 @@
       ${c.snap ? '' : `<p class="vc-links"><a href="${KO ? 'ko/' : ''}guide/${c.id}/">${tr(`${esc(c.name)} 여행 안내 읽기 →`, `Read the ${esc(c.name)} guide →`, `${esc(c.name)}のガイドを読む →`, `Leer la guía de ${esc(c.name)} →`)}</a></p>`}${tourBtns}`;
     const days = g.days.slice(0, Math.max(1, n));
     return `${days.map((day, i) => `<section class="t-day"><h3>${tr(`${i + 1}일째`, `Day ${i + 1}`, `${i + 1}日目`, `Día ${i + 1}`)}${n > 1 ? ` <small>${dfmt(addDays(t.from, i))}</small>` : ''}</h3>
-      <ol class="t-steps">${day.map(st => { const [ic, ko, en, ja, es] = SLOT[st.t] || SLOT.am; const cam = st.c != null && ci.spots[st.c];
+      <ol class="t-steps">${day.map(st => { const [ic, ko, en, ja, es] = SLOT[st.t] || SLOT.am; const cam = st.c != null && ci.spots.find(x => x.i === st.c);
         return `<li><span class="t-slot">${ic}<small>${tr(ko, en, ja, es)}${st.t === 'sunset' && d && d.ss ? `<br>${tr('일몰', 'sunset', '日没', 'atardecer')} ${d.ss}` : ''}</small></span><div><p>${esc(L2(st))}</p>${cam ? `<a href="${link(cam)}">${tr('지금 모습 보기', 'See it now', 'いまの様子を見る', 'Verlo ahora')} ▶</a>` : ''}</div></li>`; }).join('')}</ol></section>`).join('')}
       ${n > g.days.length && g.daytrips ? `<section class="t-day"><h3>${tr('남은 날에는: 당일치기', 'More days: day trips', '日数に余裕があれば：日帰り', 'Si tienes más días: excursiones')}</h3><ul class="t-trips">${g.daytrips.map(x => `<li>${x.h ? `<a href="${x.h}">${esc(L2(x))} →</a>` : esc(L2(x))}</li>`).join('')}</ul></section>` : ''}
       <p class="t-note">${tr('일몰 시각은 오늘 기준이며 여행 날에는 조금 다를 수 있습니다. 예약이 필요한 곳은 미리 확인하세요.', 'Sunset times are for today and shift slightly by your travel dates. Check ahead for places that need booking.', '日没時刻は今日のもので、旅行日によって少しずれます。予約が必要な場所は事前に確認してください。', 'La hora del atardecer es la de hoy y cambia un poco según tus fechas. Revisa con antelación los lugares que necesitan reserva.')}</p>${tourBtns}`;
@@ -807,10 +810,13 @@
     kr = { id: 'kr', name: tr('국내 스키·바다', 'Korea Ski & Sea', '韓国スキー・海', 'Corea: esquí y playas'), flag: '🇰🇷', tz: 'Asia/Seoul', cities: [] };
     for (const sec of k.sections) {
       const ci = Object.assign(sec, { tz: 'Asia/Seoul', spots: [] });
+      let vi = 0;
       for (const p of sec.places) {
         Object.assign(p, { country: kr, city: ci });
-        if (p.video) { p.i = ci.spots.length; ci.spots.push(p); kAll.push(p); }
+        // off(임베드가 막혀 이번 배포에서 숨김)여도 번호는 하나 차지해, 안내 글의 #kr/구역/번호 링크가 밀리지 않게 한다.
+        if (p.video) { p.i = vi++; if (!p.off) { ci.spots.push(p); kAll.push(p); } }
       }
+      sec.places = sec.places.filter(p => !p.off);
       kr.cities.push(ci);
     }
     // 제철인 구역을 먼저 (11~3월 스키장, 그 밖에는 바다)
@@ -889,7 +895,7 @@
   }
   function routeKr(secId, n) {
     const sec = kr.cities.find(c => c.id === secId) || kr.cities[0];
-    const s = secId && n !== undefined ? sec.spots[+n] : null;
+    const s = secId && n !== undefined ? sec.spots.find(x => x.i === +n) : null;
     $('view').innerHTML = s ? watchView(s) : krView(sec);
     document.title = s ? (LANG === 'es' ? `${s.name} en vivo — ${SITE}` : `${s.name} ${tr('라이브', 'live cam', 'ライブカメラ', 'cámara en vivo')} — ${SITE}`) : `${sec.name} ${tr('라이브 카메라', 'live cams', 'ライブカメラ', 'cámaras en vivo')} — ${SITE}`;
     if (s) { mountPlayer(s); fillWx([s]); fillKx([s]); }
@@ -906,7 +912,7 @@
     if (cid === 'trip') return routeTrip();
     const c = data.countries.find(x => x.id === cid);
     const ci = c && c.cities.find(x => x.id === ciid);
-    const s = ci && ci.spots[+n];
+    const s = ci && ci.spots.find(x => x.i === +n);
     const LIVE = tr('라이브 카메라', 'live cams', 'ライブカメラ', 'cámaras en vivo');
     let html, title = `${SITE} — ${tr('세계 관광지 라이브 카메라', 'Live cams from landmarks around the world', '世界の観光地のライブカメラ', 'Cámaras en vivo de lugares famosos de todo el mundo')}`;
     const ES = LANG === 'es', cap = w => w[0].toUpperCase() + w.slice(1);
@@ -933,7 +939,7 @@
     const [cid, ciid, n] = decodeURIComponent(location.hash.slice(1)).split('/');
     const c = cid === 'kr' ? kr : data && data.countries.find(x => x.id === cid);
     const ci = c && c.cities.find(x => x.id === ciid);
-    return ci && ci.spots[+n];
+    return ci && ci.spots.find(x => x.i === +n);
   }
 
   /* ---------- 검색 ---------- */

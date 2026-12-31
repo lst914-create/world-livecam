@@ -24,8 +24,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # 배포 전에 피드 점검: 임베드가 막혔거나 채널이 바뀐 영상이 있으면 배포를 멈춘다.
-      - run: node verify-feeds.mjs
+      # 배포 전에 피드 점검: 임베드가 막혔거나 채널이 바뀐 카메라는 이번 배포에서만 숨기고(off) 배포는 계속한다.
+      # 문제가 10개를 넘으면 YouTube 쪽 일시 장애로 보고 배포를 멈춘다(지금 사이트 유지). 매일 점검(check-feeds.yml)은 그대로 실패로 알려 준다.
+      - run: node verify-feeds.mjs --mark-off
       # 공식 라이브가 없는 나라를 Windy 타임랩스로 채운다. 키(WINDY_API_KEY)가 없으면 건너뛴다.
       # windy.json은 사이트에만 올리고 저장소에는 커밋하지 않는다.
       - id: pages
