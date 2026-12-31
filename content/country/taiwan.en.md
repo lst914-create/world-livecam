@@ -7,7 +7,7 @@ All 14 Taiwan cams on ViewMundo are run by the tourism offices of Taipei and Tao
   - [Taipei 101 from Bishanyan](app:#taiwan/taipei/4): the tower from further away in the northeast.
   - [Dadaocheng Wharf](app:#taiwan/taipei/1): known for sunsets over the Tamsui River.
   - [Zhinan Temple at Maokong](app:#taiwan/taipei/2) and the [Jiantanshan lookout](app:#taiwan/taipei/3): views over the city from the hills.
-- **Taoyuan**: [Daxi Old Street](app:#taiwan/taoyuan/0), [Cihu](app:#taiwan/taoyuan/1), the [Shimen Reservoir](app:#taiwan/taoyuan/3), the [Xiaowulai skywalk](app:#taiwan/taoyuan/4) and the [Lalashan visitor centre](app:#taiwan/taoyuan/5) in the mountains.
+- **Taoyuan**: [Daxi Old Street](app:#taiwan/taoyuan/0), [Cihu](app:#taiwan/taoyuan/1), the [Shimen Reservoir](app:#taiwan/taoyuan/3) and the [Xiaowulai skywalk](app:#taiwan/taoyuan/4) in the mountains.
 
 ## When to watch
 
@@ -24,4 +24,4 @@ Taiwan is on UTC+8 with no daylight saving time, one hour behind Korea. Dadaoche
 
 - **Is Taipei 101 in cloud?** On wet days the top of the tower disappears. If you were planning to go up to the observatory, check the Xiangshan cam first.
 - **Afternoon storms**: in summer, a darkening sky over the hills on the Maokong cam usually means rain in the city within an hour or two.
-- **Mountain roads**: before driving to Lalashan or Xiaowulai, check the cams for fog. The weather box on the live page adds the temperature and the next four days.
+- **Mountain roads**: before driving to Lalashan or Xiaowulai, check the [Xiaowulai skywalk](app:#taiwan/taoyuan/4) cam for fog; it is on the same mountain road. The weather box on the live page adds the temperature and the next four days.
