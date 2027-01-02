@@ -1,0 +1,99 @@
+{
+  "_note": "행사 라이브캠 페이지. start/end는 현지 시각(오프셋 포함). 본문은 content/events/{id}.{en|ko}.md. cams의 k/i는 feeds.json의 나라/도시와 카메라 번호.",
+  "events": [
+    {
+      "id": "sapporo-snow-festival-2027",
+      "emoji": "❄️",
+      "start": "2027-02-04T00:00:00+09:00",
+      "end": "2027-02-11T23:59:59+09:00",
+      "tz": "Asia/Tokyo",
+      "article": "sapporo-snow-festival-and-hokkaido-winter",
+      "name": ["2027 삿포로 눈축제", "Sapporo Snow Festival 2027"],
+      "dates": ["2월 4일(목)~11일(목)", "4–11 February"],
+      "cams": [
+        { "k": "japan/sapporo", "i": 2, "note": ["높은 곳에서 오도리 공원을 따라 TV 타워 쪽을 봅니다. 눈 조각은 멀리 보이고, 눈 내리는 모습과 공원의 분위기를 보기 좋습니다.", "Looks along Odori Park towards the TV Tower from high up. The sculptures are far away, but it is good for snowfall and the mood of the park."] },
+        { "k": "japan/sapporo", "i": 0, "note": ["축제 기간 역 앞 인파와 길가에 쌓인 눈.", "Crowds and roadside snow outside the station during the festival."] },
+        { "k": "japan/sapporo", "i": 1, "note": ["맑은 밤이면 눈 덮인 시내 야경.", "On clear nights, the snow-covered city lights."] },
+        { "k": "japan/sapporo", "i": 3, "note": ["올림픽 스키 점프대에서 본 시내와 하늘.", "The city and sky from the Olympic ski jump."] }
+      ]
+    },
+    {
+      "id": "lunar-new-year-2027",
+      "emoji": "🧧",
+      "start": "2027-02-05T00:00:00+09:00",
+      "end": "2027-02-08T23:59:59+09:00",
+      "tz": "Asia/Seoul",
+      "article": "lunar-new-year-travel-asia",
+      "name": ["2027 설날 라이브캠 (서울·타이베이·홍콩)", "Lunar New Year 2027 live cams (Seoul, Taipei, Hong Kong)"],
+      "dates": ["2월 6일(토) 설날, 한국 연휴 2월 5~8일 예상", "New Year's Day 6 February; Korean holiday expected 5–8 February"],
+      "cams": [
+        { "k": "korea/seoul", "i": 0, "note": ["설 연휴에는 고궁에서 민속놀이 같은 행사가 자주 열립니다.", "Palaces often host traditional games and events over the Seollal holiday."] },
+        { "k": "korea/seoul", "i": 1, "note": ["연휴 첫날 고향으로 떠나는 귀성객으로 붐빕니다.", "Busy on the first day of the holiday as people travel home."] },
+        { "k": "taiwan/taipei", "i": 4, "note": ["춘절 연휴의 타이베이 101과 도시 전경.", "Taipei 101 and the city over the Spring Festival holiday."] },
+        { "k": "hong-kong/hong-kong-city", "i": 0, "note": ["홍콩은 보통 음력 새해 둘째 날 빅토리아 항구에서 불꽃놀이를 엽니다. 공식 발표를 확인하세요.", "Hong Kong usually holds fireworks over Victoria Harbour on the second day of the new year. Check the official announcement."] }
+      ]
+    },
+    {
+      "id": "venice-carnival-2027",
+      "emoji": "🎭",
+      "start": "2027-01-23T00:00:00+01:00",
+      "end": "2027-02-09T23:59:59+01:00",
+      "tz": "Europe/Rome",
+      "article": "venice-carnival-2027",
+      "name": ["2027 베네치아 카니발", "Venice Carnival 2027"],
+      "dates": ["1월 하순 개막(1월 23일로 알려짐)~2월 9일(화)", "Opens late January (23 January widely reported) to Tuesday 9 February"],
+      "cams": [
+        { "k": "italy/venice", "i": 1, "note": ["산마르코 만과 리바 델리 스키아보니. 가면과 의상을 입은 사람들이 아침에 많이 모입니다.", "St Mark's Basin and the Riva degli Schiavoni, where costumed figures gather in the morning."] },
+        { "k": "italy/venice", "i": 0, "note": ["리알토 다리의 인파로 그날 붐비는 정도를 봅니다.", "The crowd on the Rialto Bridge shows how busy the day is."] },
+        { "k": "italy/venice", "i": 7, "note": ["개막 물 위 퍼레이드가 열리는 카나레조 지역 입구.", "The edge of Cannaregio, where the opening water parade is held."] },
+        { "k": "italy/venice", "i": 2, "note": ["대운하를 오가는 곤돌라와 배.", "Gondolas and boats on the Grand Canal."] }
+      ]
+    },
+    {
+      "id": "rio-carnival-2027",
+      "emoji": "🥁",
+      "start": "2027-02-05T00:00:00-03:00",
+      "end": "2027-02-13T23:59:59-03:00",
+      "tz": "America/Sao_Paulo",
+      "article": "rio-carnival-2027",
+      "name": ["2027 리우 카니발", "Rio Carnival 2027"],
+      "dates": ["2월 5~10일 본 행사, 13일 챔피언 퍼레이드", "Main days 5–10 February, Champions' Parade 13 February"],
+      "cams": [
+        { "k": "brazil/rio", "i": 0, "note": ["삼보드로무는 카메라에 없지만, 해변 길의 거리 축제(블로코)와 인파를 볼 수 있습니다.", "The Sambadrome isn't on camera, but street parties (blocos) and crowds along the beach road are."] },
+        { "k": "brazil/rio", "i": 1, "note": ["코파카바나 포스투 3 앞 해변.", "The beach at Copacabana's Posto 3."] },
+        { "k": "brazil/rio", "i": 2, "note": ["코파카바나 해변 전체와 날씨.", "All of Copacabana beach and the weather."] }
+      ]
+    },
+    {
+      "id": "mardi-gras-2027",
+      "emoji": "🎺",
+      "start": "2027-02-03T00:00:00-06:00",
+      "end": "2027-02-09T23:59:59-06:00",
+      "tz": "America/Chicago",
+      "article": "mardi-gras-new-orleans-2027",
+      "name": ["2027 뉴올리언스 마디그라", "Mardi Gras 2027 in New Orleans"],
+      "dates": ["2월 3~9일 매일 밤 퍼레이드, 9일(화) 마디그라 당일", "Parades nightly 3–9 February, Mardi Gras Day Tuesday 9 February"],
+      "cams": [
+        { "k": "usa/new-orleans", "i": 0, "note": ["프렌치 쿼터 거리 높이에서 인파의 밀도를 봅니다. 큰 꽃수레 퍼레이드는 대부분 세인트찰스 거리와 커낼 거리로 다닙니다.", "Street level in the French Quarter, good for judging the crowd. Most big float parades follow St. Charles Avenue and Canal Street instead."] },
+        { "k": "usa/new-orleans", "i": 1, "note": ["발코니에서 내려다본 프렌치 쿼터. 마디그라 당일 의상을 입은 사람들로 가득합니다.", "The Quarter from a balcony; on Mardi Gras Day it fills with people in costume."] }
+      ]
+    },
+    {
+      "id": "cherry-blossom-2027",
+      "emoji": "🌸",
+      "start": "2027-03-20T00:00:00+09:00",
+      "end": "2027-04-20T23:59:59+09:00",
+      "tz": "Asia/Tokyo",
+      "article": "cherry-blossom-season-japan-korea",
+      "name": ["2027 벚꽃 라이브캠 (일본·한국)", "Cherry blossom live cams 2027 (Japan & Korea)"],
+      "dates": ["보통 3월 하순~4월 중순 (도시마다 다름)", "Usually late March to mid-April, depending on the city"],
+      "cams": [
+        { "k": "japan/kyoto", "i": 1, "note": ["벚나무가 늘어선 수로, 교토의 대표적인 봄 산책길.", "A canal lined with cherry trees, one of Kyoto's classic spring walks."] },
+        { "k": "japan/kyoto", "i": 3, "note": ["다리 뒤 산자락이 연분홍으로 물듭니다.", "The hillside behind the bridge turns pale pink."] },
+        { "k": "japan/osaka", "i": 1, "note": ["오사카성 주변 강변은 인기 있는 꽃구경 장소입니다.", "The riverside around Osaka Castle is a popular viewing area."] },
+        { "k": "japan/fuji", "i": 10, "note": ["도쿄보다 늦게 피는 벚꽃과 맑은 아침의 후지산.", "Later blossoms with Mt Fuji behind on clear mornings."] },
+        { "k": "korea/seoul", "i": 2, "note": ["호수를 둘러싼 벚나무. 만개 때는 아주 붐빕니다.", "Ringed with cherry trees and very busy at full bloom."] }
+      ]
+    }
+  ]
+}

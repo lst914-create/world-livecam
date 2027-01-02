@@ -21,6 +21,7 @@ const korea = existsSync('korea.json') ? read('korea.json') : null;
 const views = existsSync('views.json') ? read('views.json').targets : [];
 const wx = existsSync('weather.json') ? read('weather.json') : null; // 배포 워크플로가 바로 앞에서 만든다
 const tripG = existsSync('trip-guide.json') ? read('trip-guide.json') : null;
+const EVENTS = existsSync('events.json') ? read('events.json').events : [];
 // 언어: 영어(기본)·한국어는 원본 데이터, 일본어·스페인어는 i18n/{ja,es}.json 번역 (없는 항목은 영어로)
 const LANGS = ['en', 'ko', 'ja', 'es'];
 const LNAME = { en: 'EN', ko: '한국어', ja: '日本語', es: 'Español' };
@@ -603,6 +604,72 @@ ${credit({ type: 'aurora' })}`;
     }
   }
 
+  // 행사 라이브캠 (한·영)
+  const evPages = [];
+  if (full) for (const ev of EVENTS) {
+    const root = up + '../../../';
+    const t = readMd(`content/events/${ev.id}.${L.lang}.md`);
+    if (!t) continue;
+    const cams = ev.cams.map(cm => {
+      const [cid, ciid] = cm.k.split('/');
+      const c = feeds.countries.find(x => x.id === cid), ci = c && c.cities.find(x => x.id === ciid), s = ci && ci.spots[cm.i];
+      if (!s || !s.video || s.off) return null;
+      return { flag: c.flag, city: L.city(c, ci), spot: L.spot(s), v: s.video, href: app(root, `#${cm.k}/${cm.i}`), note: L.t(cm.note[0], cm.note[1]) };
+    }).filter(Boolean);
+    if (!cams.length) continue;
+    const name = L.t(ev.name[0], ev.name[1]), dates = L.t(ev.dates[0], ev.dates[1]);
+    const s0 = Date.parse(ev.start), e0 = Date.parse(ev.end);
+    evPages.push({ ev, name, dates, desc: t.meta.desc || '', s0, e0 });
+    const rel = ev.article && articleSet.has(ev.article) ? article(ev.article) : null;
+    const lk = linker(root, '../../');
+    const body = `${crumb(L, [[L.t('홈', 'Home'), app(root)], [L.t('여행지 안내', 'Travel guide'), '../../'], [L.t('행사 라이브캠', 'Event live cams'), '../'], [name]])}
+<h1>${ev.emoji} ${esc(t.meta.title)}</h1>
+<p class="g-meta"><b>${esc(dates)}</b> · <span id="ev-st" data-s="${s0}" data-e="${e0}"></span></p>
+<section class="ny-live" id="ny">
+  <div class="ny-head"><div><p class="ny-k">${L.t('라이브 카메라', 'Live cam')}</p><h2 id="ny-city">${esc(cams[0].flag + ' ' + cams[0].city)}</h2><p class="ny-spot" id="ny-spot">${esc(cams[0].spot)}</p></div></div>
+  <div class="ny-player"><iframe id="ny-frame" title="${L.t('라이브 카메라', 'Live cam')}" src="https://www.youtube-nocookie.com/embed/${cams[0].v}?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  <p class="ny-note" id="ny-note">${esc(cams[0].note)}</p>
+  <p class="ny-ctl"><small>${L.t('영상은 각 채널의 YouTube 플레이어로 재생됩니다. 행사 중에는 방송사가 영상을 바꾸거나 멈출 수 있습니다.', 'Streams play in each channel\'s own YouTube player. Broadcasters may switch or pause streams during events.')}</small></p>
+</section>
+<h2 class="ny-h2">${L.t('이 행사를 볼 카메라', 'Cams for this event')}</h2>
+<ul class="g-spots">${cams.map(c => `<li><button type="button" class="ny-play" data-v="${c.v}" data-city="${esc(c.flag + ' ' + c.city)}" data-spot="${esc(c.spot)}" data-note="${esc(c.note)}" aria-label="${esc(L.t(`${c.spot} 재생`, `Play ${c.spot}`))}">▶</button><a href="${c.href}">${c.flag} ${esc(c.city)} — ${esc(c.spot)}</a><span style="flex-basis:100%">${esc(c.note)}</span></li>`).join('')}</ul>
+<article class="g-article">
+${md(t.body, lk)}
+${rel ? `<p>${L.t('더 읽기', 'Read more')}: <a href="../../articles/${ev.article}/">${esc(rel.meta.title)}</a></p>` : ''}
+<p><a href="../">${L.t('← 다른 행사 라이브캠', '← More event live cams')}</a></p>
+</article>
+<script>
+(function () {
+  var st = document.getElementById('ev-st'), s = +st.dataset.s, e = +st.dataset.e, now = Date.now(), d = Math.ceil((s - now) / 864e5);
+  st.textContent = now < s ? ${JSON.stringify(L.t('시작까지 ', 'Starts in '))} + d + (d === 1 ? ${JSON.stringify(L.t('일', ' day'))} : ${JSON.stringify(L.t('일', ' days'))}) : now <= e ? ${JSON.stringify(L.t('지금 진행 중', 'Happening now'))} : ${JSON.stringify(L.t('올해 행사는 끝났습니다', 'This year\'s event has ended'))};
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.ny-play'); if (!b) return;
+    document.getElementById('ny-frame').src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.v + '?autoplay=1&mute=1&playsinline=1&rel=0';
+    document.getElementById('ny-city').textContent = b.dataset.city; document.getElementById('ny-spot').textContent = b.dataset.spot; document.getElementById('ny-note').textContent = b.dataset.note;
+    document.getElementById('ny').scrollIntoView({ behavior: 'smooth' });
+  });
+})();
+</script>`;
+    write(`${P}guide/events/${ev.id}/index.html`, page(L, { path: `guide/events/${ev.id}/`, root, noAds: true, langs: ['en', 'ko'],
+      title: `${t.meta.title} | ${SITE}`, desc: (t.meta.desc || '').slice(0, 155), body: body + shareBar(L, `${BASE}${P}guide/events/${ev.id}/`, t.meta.title) + copyScript }));
+  }
+  if (evPages.length) {
+    const root = up + '../../';
+    const nowMs = Date.now();
+    const up2 = evPages.filter(x => x.e0 >= nowMs).sort((a, b) => a.s0 - b.s0), past = evPages.filter(x => x.e0 < nowMs);
+    const li = x => `<li><a href="${x.ev.id}/"><b>${x.ev.emoji} ${esc(x.name)}</b></a><span>${esc(x.dates)}</span><p>${esc(x.desc)}</p></li>`;
+    const body = `${crumb(L, [[L.t('홈', 'Home'), app(root)], [L.t('여행지 안내', 'Travel guide'), '../'], [L.t('행사 라이브캠', 'Event live cams')]])}
+<h1>${L.t('행사 라이브캠: 축제와 명절을 실시간으로', 'Event live cams: festivals and holidays, live')}</h1>
+<p class="guide">${L.t('세계의 큰 축제와 명절 기간에, 그 행사가 열리는 곳의 공식 라이브 카메라를 모았습니다. 행사마다 날짜, 카메라로 보이는 것과 보이지 않는 것, 한국에서 보기 좋은 시간을 정리했습니다.', 'Official live cams from the places where the world\'s big festivals and holidays happen. For each event we list the dates, what the cams do and don\'t show, and the best time to watch from elsewhere.')}</p>
+<section class="g-city"><h2>${L.t('다가오는 행사', 'Coming up')}</h2><ul class="g-list">${up2.map(li).join('')}</ul></section>
+${past.length ? `<section class="g-city"><h2>${L.t('지난 행사', 'Past events')}</h2><ul class="g-list">${past.map(li).join('')}</ul></section>` : ''}
+<section class="g-city"><h2>🎆 ${L.t('새해 카운트다운', 'New Year countdown')}</h2><p><a href="../new-year/">${L.t('세계의 자정을 따라가는 새해 라이브캠 →', 'Follow midnight around the world →')}</a></p></section>`;
+    write(`${P}guide/events/index.html`, page(L, { path: 'guide/events/', root, langs: ['en', 'ko'],
+      title: L.t(`행사 라이브캠 — 삿포로 눈축제, 설날, 카니발, 벚꽃 | ${SITE}`, `Event live cams — Sapporo Snow Festival, Lunar New Year, carnivals, cherry blossoms | ${SITE}`),
+      desc: L.t('세계의 큰 축제와 명절을 공식 라이브 카메라로 보세요. 삿포로 눈축제, 설날, 베네치아·리우 카니발, 마디그라, 벚꽃 시즌의 날짜와 볼 카메라를 정리했습니다.', 'Watch the world\'s big festivals on official live cams: Sapporo Snow Festival, Lunar New Year, Venice and Rio carnivals, Mardi Gras and cherry blossom season.'), body }));
+  }
+  L.evPages = evPages;
+
   // 안내 첫 화면
   {
     const root = up + '../';
@@ -612,6 +679,7 @@ ${credit({ type: 'aurora' })}`;
 <p class="guide">${L.t('가기 전에 지금 그곳의 날씨와 붐비는 정도를 눈으로 확인해 보세요. 나라마다 시차와 여행하기 좋은 철, 카메라로 보기 좋은 시간을 정리했습니다.',
   'See the weather and the crowds with your own eyes before you go. For each country we note the time difference, the best season to visit and the best time to watch the cams.', '出かける前に、現地の天気や混み具合を自分の目で確かめましょう。国ごとに時差、旅行に良い季節、カメラを見るのにおすすめの時間をまとめました。', 'Mira con tus propios ojos el tiempo y la gente antes de ir. Para cada país indicamos la diferencia horaria, la mejor época para viajar y el mejor momento para ver las cámaras.')}</p>
 <section class="g-city"><h2>🎆 ${L.t('새해 카운트다운 라이브', 'New Year countdown live', '新年カウントダウン ライブ', 'Cuenta atrás de Año Nuevo en vivo')}</h2><p>${L.t('시드니에서 호놀룰루까지, 자정을 맞는 도시의 라이브 카메라를 순서대로 따라갑니다.', 'From Sydney to Honolulu, follow midnight around the world on live cams.', 'シドニーからホノルルまで、0時を迎える都市のライブカメラを順番に追いかけます。', 'De Sídney a Honolulu, sigue la medianoche por el mundo en cámaras en vivo.')} <a href="new-year/">${L.t('카운트다운 보기 →', 'Open the countdown →', 'カウントダウンを見る →', 'Abrir la cuenta atrás →')}</a></p></section>
+${full && L.evPages && L.evPages.length ? `<section class="g-city"><h2>🎉 ${L.t('행사 라이브캠', 'Event live cams')}</h2><ul class="g-list">${L.evPages.filter(x => x.e0 >= Date.now()).sort((a, b) => a.s0 - b.s0).slice(0, 4).map(x => `<li><a href="events/${x.ev.id}/"><b>${x.ev.emoji} ${esc(x.name)}</b></a><span>${esc(x.dates)}</span></li>`).join('')}</ul><p><a href="events/">${L.t('모든 행사 보기 →', 'All events →')}</a></p></section>` : ''}
 ${views.length ? `<section class="g-city"><h2>${L.t('오늘 보일까?', 'Visible today?', '今日は見える？', '¿Se verá hoy?')}</h2><p>${L.t('후지산, 타이베이 101, 금문교, 오로라처럼 보여야 의미 있는 명소가 오늘 보일지 구름 예보로 매시간 계산합니다.', 'Hourly forecasts of whether landmarks such as Mt. Fuji, Taipei 101, the Golden Gate and the northern lights will be visible today.', '富士山、台北101、ゴールデンゲートブリッジ、オーロラなど「見えてこそ」の名所が今日見えるかを、雲の予報から毎時計算します。', 'Previsión por horas de si lugares como el monte Fuji, Taipei 101, el Golden Gate o la aurora boreal se verán hoy.')} <a href="visibility/">${L.t('명소별 예보 보기 →', 'See the forecasts →', '名所ごとの予報を見る →', 'Ver las previsiones →')}</a></p></section>` : ''}
 ${full && articleSlugs.length ? `<section class="g-city" id="articles"><h2>${L.t('읽을거리', 'Articles', '読みもの', 'Artículos')}</h2><ul class="g-list">${articleSlugs.map(slug => { const a = article(slug); return a ? `<li><a href="articles/${slug}/"><b>${esc(a.meta.title)}</b></a><p>${esc(a.meta.desc || '')}</p></li>` : ''; }).join('')}</ul></section>` : ''}
 ${regions.map(r => `<section class="g-city"><h2>${esc(L.region(r))}</h2><ul class="g-list">${feeds.countries.filter(c => c.region === r).map(c =>
@@ -628,8 +696,8 @@ for (const l of LANGS) build(makeLang(l));
 
 // 사이트맵·robots
 const urls = ['', 'about.html', 'privacy.html', ...pages];
-const prio = u => (u === '' ? '1.0' : /new-year|visibility\/$/.test(u) ? '0.9' : /visibility\/[^/]+\/$/.test(u) ? '0.85' : u === 'guide/' || u === 'ko/guide/' ? '0.8' : /guide\/[^/]+\/[^/]+\/$/.test(u) ? '0.75' : '0.6');
-const freq = u => (u === '' || /visibility|new-year/.test(u) ? 'hourly' : /guide\/[^/]+\/[^/]+\/$/.test(u) ? 'daily' : 'weekly');
+const prio = u => (u === '' ? '1.0' : /new-year|visibility\/$|events\/[^/]+\/$/.test(u) ? '0.9' : /visibility\/[^/]+\/$/.test(u) ? '0.85' : u === 'guide/' || u === 'ko/guide/' ? '0.8' : /guide\/[^/]+\/[^/]+\/$/.test(u) ? '0.75' : '0.6');
+const freq = u => (u === '' || /visibility|new-year|events\//.test(u) ? 'hourly' : /guide\/[^/]+\/[^/]+\/$/.test(u) ? 'daily' : 'weekly');
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod><changefreq>${freq(u)}</changefreq><priority>${prio(u)}</priority></url>`).join('\n')}
@@ -653,7 +721,9 @@ for (const f of ['index.html', 'about.html', 'privacy.html', '404.html']) {
   // 첫 화면: 스크립트 없이 읽는 검색엔진·심사 크롤러도 최신 글을 찾을 수 있게 정적 목록을 넣는다(앱이 그리면 바뀜).
   if (f === 'index.html' && h.includes('<!--LATEST-ARTICLES-->')) {
     const items = articleSlugs.slice(0, 8).map(slug => { const a = readMd(`content/articles/${slug}.en.md`); return a ? `      <li><a href="guide/articles/${slug}/">${esc(a.meta.title)}</a><br><small>${esc(a.meta.date || '')} · ${esc((a.meta.desc || '').slice(0, 140))}</small></li>` : ''; }).join('\n');
-    h = h.replace('<!--LATEST-ARTICLES-->', items ? `<h2>Latest articles</h2>\n    <ul>\n${items}\n    </ul>\n    <p><a href="guide/#articles">All articles</a> · <a href="ko/guide/">한국어 읽을거리</a></p>` : '');
+    const evs = EVENTS.filter(e => Date.parse(e.end) >= Date.now() && existsSync(`content/events/${e.id}.en.md`)).sort((a, b) => Date.parse(a.start) - Date.parse(b.start)).slice(0, 4);
+    const evHtml = evs.length ? `<h2>Upcoming event live cams</h2>\n    <ul>\n${evs.map(e => `      <li><a href="guide/events/${e.id}/">${e.emoji} ${esc(e.name[1])}</a> · ${esc(e.dates[1])}</li>`).join('\n')}\n    </ul>\n    ` : '';
+    h = h.replace('<!--LATEST-ARTICLES-->', evHtml + (items ? `<h2>Latest articles</h2>\n    <ul>\n${items}\n    </ul>\n    <p><a href="guide/#articles">All articles</a> · <a href="ko/guide/">한국어 읽을거리</a></p>` : ''));
   }
   if (adMeta && !h.includes('google-adsense-account') && !h.includes('naver-site-verification')) h = h.replace('</head>', `${adMeta}\n</head>`);
   if (analyticsTag && !h.includes('static.cloudflareinsights.com') && !h.includes('gc.zgo.at')) {
